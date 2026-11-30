@@ -538,7 +538,7 @@ body{background:var(--paper);letter-spacing:0}
 <body data-theme="light" data-palette="violet">
 <header class="topbar">
 <button class="brand" id="brandHome" aria-label="IQGambit home"><span class="brand-mark">IQ</span><span>IQ<span>Gambit</span></span></button>
-<div class="top-actions"><span class="streak" id="headerProgress">0 lessons · 0 puzzles</span><button class="profile-button" id="profileBtn" aria-label="Settings">⚙</button></div>
+<div class="top-actions"><span class="streak" id="headerProgress">0 lessons · 0 puzzles</span><button class="profile-button" id="accountBtn" aria-label="Account" title="Account">☺</button><button class="profile-button" id="profileBtn" aria-label="Settings">⚙</button></div>
 </header>
 <nav class="nav" aria-label="Main navigation">
 <div class="nav-label">YOUR CHESS CLUB</div>
@@ -549,6 +549,7 @@ body{background:var(--paper);letter-spacing:0}
 <button data-page="puzzles"><span class="nav-icon" aria-hidden="true">✦</span>Puzzles</button>
 <div class="nav-divider"></div><div class="nav-label">EXPLORE</div>
 <button data-page="community"><span class="nav-icon" aria-hidden="true">♙</span>Community</button>
+<button data-page="leaderboard"><span class="nav-icon" aria-hidden="true">♛</span>Leaderboard</button>
 <button data-page="settings"><span class="nav-icon" aria-hidden="true">⚙</span>Settings</button>
 <div class="sidebar-note"><span class="sidebar-note-mark">✦</span><strong>Make your next move count.</strong><span>Play a game or solve a quick puzzle.</span><button type="button" data-page="puzzles">Start training <span aria-hidden="true">→</span></button></div>
 </nav>
@@ -622,10 +623,17 @@ body{background:var(--paper);letter-spacing:0}
 </div>
 </section>
 
+<section class="panel" id="leaderboard">
+<div class="section-head"><div><div class="eyebrow">CLUB RANKINGS</div><h1>Leaderboard</h1><p>Ranked by IQGambit Elo from solved puzzles. Link your chess.com account to show your official Rapid rating.</p></div></div>
+<section class="card" style="padding:18px;overflow-x:auto">
+<div id="leaderboardBody"><p style="color:var(--muted)">Loading rankings…</p></div>
+</section>
+</section>
+
 <section class="panel" id="settings">
 <div class="section-head"><div><div class="eyebrow">YOUR PREFERENCES</div><h1>Settings</h1><p>Make IQGambit comfortable to use, and keep a backup of your club progress.</p></div></div>
 <div class="settings-grid">
-<section class="card settings-card"><h2>Player profile</h2><p>This version keeps your practice on this device.</p><div class="account-state"><div class="account-avatar">♙</div><div class="account-copy"><strong id="accountName">Guest player</strong><span id="accountDescription">Saved in this browser</span></div></div><div class="setup-note">There are no member accounts or shared club scores yet. Download a backup before changing browsers or devices; members currently keep separate progress on their own devices.</div></section>
+<section class="card settings-card"><h2>Player profile</h2><p>Sign in to save progress to your account and appear on the leaderboard.</p><div class="account-state"><div class="account-avatar">♙</div><div class="account-copy"><strong id="accountName">Guest player</strong><span id="accountDescription">Saved in this browser</span></div></div><div class="data-actions" style="margin-top:12px"><button class="btn primary" type="button" id="openAccountFromSettings">Sign in / Account</button></div><div class="setup-note">Without an account, progress stays in this browser. Sign in with Google or email to sync across devices and join the leaderboard.</div></section>
 <section class="card settings-card"><h2>Display</h2><p>Choose a mode and accent palette that is easy to read.</p><div class="theme-toggle"><div><strong>Dark mode</strong><span>Use a darker boardroom at night.</span></div><label class="switch"><input id="darkModeToggle" type="checkbox" aria-label="Dark mode"><span class="switch-track"></span></label></div><div class="theme-toggle"><div><strong>Board sounds</strong><span>Play a quiet sound when pieces are picked up, moved, or captured.</span></div><label class="switch"><input id="boardSoundsToggle" type="checkbox" aria-label="Board sounds"><span class="switch-track"></span></label></div><div style="padding-top:15px"><strong style="font-size:14px">Color schemes</strong><div class="palette-list" id="paletteList">
 <button class="palette-choice active" data-palette-choice="violet"><span class="swatches"><i style="background:#3c7048"></i><i style="background:#d6b15e"></i></span><span>Forest &amp; gold</span><span class="checkmark">✓</span></button>
 <button class="palette-choice" data-palette-choice="ocean"><span class="swatches"><i style="background:#316add"></i><i style="background:#39c6d0"></i></span><span>Blue &amp; aqua</span><span class="checkmark">✓</span></button>
@@ -653,9 +661,54 @@ body{background:var(--paper);letter-spacing:0}
 <aside class="coach-insights-panel" aria-label="Move feedback"><section class="coach-focus-card"><div class="coach-focus-top"><span class="eyebrow">COACH NOTE</span><span class="coach-grade" id="coachFocusGrade">Reviewing</span></div><h3 id="coachFocusTitle">Let’s replay the game</h3><p class="coach-focus-san" id="coachFocusMove"></p><p id="coachFocusNote">Your board will update as you step through each move.</p></section><div class="coach-timeline-head"><strong>Move timeline</strong><span id="coachTimelineCount">0 moves</span><button class="btn small coach-next-key" id="coachNextKeyBtn" type="button" disabled>Next key moment →</button></div><div class="coach-timeline" id="coachMoveTimeline"><div class="coach-loading">Loading game…</div></div><div class="coach-review-legend"><span class="coach-legend-item"><i class="brilliant"></i>Brilliant / great</span><span class="coach-legend-item"><i class="best"></i>Best / good</span><span class="coach-legend-item"><i class="inaccuracy"></i>Inaccuracy</span><span class="coach-legend-item"><i class="blunder"></i>Mistake / blunder</span></div></aside>
 </div><p class="coach-review-disclaimer">Move grades are quick engine estimates. Select any move in the timeline to see it on the board.</p>
 </div></dialog>
+<dialog class="dialog" id="accountDialog" aria-labelledby="accountTitle">
+<div class="dialog-inner">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+<div><div class="eyebrow">YOUR IQGAMBIT ACCOUNT</div><h2 id="accountTitle">Sign in</h2></div>
+<button class="btn small" type="button" id="closeAccount">Close</button>
+</div>
+<div id="accountSignedOut">
+<button class="btn primary" type="button" id="googleSignIn" style="width:100%;margin:6px 0 4px">Continue with Google</button>
+<div style="text-align:center;color:var(--quiet);font-size:12px;margin:10px 0">or use email</div>
+<form id="emailAuthForm" style="display:grid;gap:10px">
+<input id="authEmail" type="email" placeholder="Email" autocomplete="email" required style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink)">
+<input id="authPassword" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" required style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink)">
+<div style="display:flex;gap:8px">
+<button class="btn primary" type="submit">Sign in</button>
+<button class="btn" type="button" id="emailSignUp">Create account</button>
+</div>
+</form>
+<p id="authMessage" style="font-size:13px;color:var(--muted);min-height:18px;margin:8px 0 0"></p>
+</div>
+<div id="accountSignedIn" hidden>
+<div class="account-state"><div class="account-avatar" id="accountAvatar">♙</div><div class="account-copy"><strong id="accountEmail">—</strong><span id="accountStatus">—</span></div></div>
+<div id="verifyNotice" hidden style="margin:10px 0 0">
+<p style="font-size:13px;color:var(--muted);margin:0 0 8px">Please verify your email before your progress can sync or appear on the leaderboard.</p>
+<button class="btn" type="button" id="resendVerify">Resend verification email</button>
+</div>
+<form id="profileForm" style="display:grid;gap:10px;margin-top:12px">
+<label style="font-size:12px;color:var(--quiet)">Leaderboard username</label>
+<input id="profileUsername" maxlength="20" placeholder="Your display name" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink)">
+<label style="font-size:12px;color:var(--quiet)">Chess.com username</label>
+<input id="profileChessCom" maxlength="50" placeholder="e.g. hikaru" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink)">
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn primary" type="submit" id="saveProfile">Save profile</button>
+<button class="btn" type="button" id="syncChessCom">Sync chess.com rating</button>
+<button class="btn" type="button" id="verifyChessCom">Verify ownership</button>
+</div>
+<p id="profileMessage" style="font-size:13px;color:var(--muted);min-height:18px;margin:0"></p>
+</form>
+<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn" type="button" id="syncNow">Sync progress now</button>
+<button class="btn" type="button" id="signOut">Sign out</button>
+</div>
+</div>
+</div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="./puzzle-bank.js"></script>
 <script src="./openings-data.js"></script>
+<script src="./firebase-config.js"></script>
 <script type="module">
 const lib = await import("https://esm.sh/chess.js@1.4.0").catch(() => null);
 const boardEl = document.getElementById("board");
@@ -789,6 +842,7 @@ const stats = {
   draws: Number(bootData.draws) || 0
 };
 let savedGames=cleanSavedGames(bootData.savedGames);
+let elo=Math.max(100,Math.round(Number(bootData.elo)||800));
 if(Array.isArray(bootData.solvedPuzzles))stats.puzzles=stats.solvedPuzzles.length;
 let theme = bootData.visualVersion===2&&bootData.theme==="dark" ? "dark" : "light";
 let palette = ["violet","ocean","coral","sunset"].includes(bootData.palette) ? bootData.palette : "violet";
@@ -929,8 +983,18 @@ function selectPuzzlePack(index){
   loadPuzzle(target);
 }
 function save(){
-  try{localStorage.setItem(DATA_KEY,JSON.stringify({lessons:stats.lessons,solvedPuzzles:stats.solvedPuzzles,puzzles:stats.puzzles,games:stats.games,wins:stats.wins,losses:stats.losses,draws:stats.draws,savedGames:savedGames,level:level,theme:theme,visualVersion:2,palette:palette,boardSoundsOn:boardSoundsOn,puzzleIndex:puzzleIndex,puzzlePackIndex:puzzlePackIndex,puzzlePackProgress:puzzlePackProgress,puzzlePackVersion:2,puzzleCoachHidden:puzzleCoachHidden,openingIndex:openingIndex,openingVariationIndex:openingVariationIndex,openingPly:openingPly,openingAdvanced:openingAdvanced}))}catch(error){}
+  try{
+    const data={lessons:stats.lessons,solvedPuzzles:stats.solvedPuzzles,puzzles:stats.puzzles,games:stats.games,wins:stats.wins,losses:stats.losses,draws:stats.draws,savedGames:savedGames,level:level,theme:theme,visualVersion:2,palette:palette,boardSoundsOn:boardSoundsOn,puzzleIndex:puzzleIndex,puzzlePackIndex:puzzlePackIndex,puzzlePackProgress:puzzlePackProgress,puzzlePackVersion:2,puzzleCoachHidden:puzzleCoachHidden,openingIndex:openingIndex,openingVariationIndex:openingVariationIndex,openingPly:openingPly,openingAdvanced:openingAdvanced,elo:elo};
+    localStorage.setItem(DATA_KEY,JSON.stringify(data));
+    try{window.dispatchEvent(new CustomEvent("iqgambit:progress-saved",{detail:data}))}catch(error){}
+  }catch(error){}
 }
+window.IQGambit={
+  getProgressData(){try{return JSON.parse(localStorage.getItem(DATA_KEY)||"{}")}catch(error){return {}}},
+  applyProgressData(data){try{localStorage.setItem(DATA_KEY,JSON.stringify(data))}catch(error){}},
+  getElo(){return elo},
+  save:save,toast:toast,nav:nav
+};
 function setPuzzleCoachHidden(hidden){
   puzzleCoachHidden=hidden;
   const info=el("puzzleInfo"),button=el("puzzleGuideToggle");
@@ -1869,7 +1933,7 @@ function updateProgress(){
   el("progressFill").style.width=(complete/lessons.length*100)+"%";
   el("progressText").textContent=stats.games+" games · "+stats.puzzles+" puzzles solved";
   el("learnStat").textContent=complete+" of "+lessons.length+" complete";
-  el("headerProgress").textContent=complete+" lessons · "+stats.puzzles+" puzzles";
+  el("headerProgress").textContent=complete+" lessons · "+stats.puzzles+" puzzles · "+elo+" Elo";
   el("puzzleScore").textContent=stats.puzzles+" solved";
   renderLessonCards();renderSavedGames()
 }
@@ -2098,7 +2162,12 @@ function continuePuzzleLine(){
   if(puzzleStep>=puzzleLine.length){
     puzzleSolved=true;puzzleAnimating=false;puzzleSelected=null;drawPuzzle();
     const target=puzzles[puzzleIndex];
-    if(!stats.solvedPuzzles.includes(target.id)){stats.solvedPuzzles.push(target.id);stats.puzzles=stats.solvedPuzzles.length}
+    if(!stats.solvedPuzzles.includes(target.id)){
+      stats.solvedPuzzles.push(target.id);stats.puzzles=stats.solvedPuzzles.length;
+      const puzzleRating=Number(target.rating)||1200;
+      const expected=1/(1+Math.pow(10,(puzzleRating-elo)/400));
+      elo=Math.max(100,Math.round(elo+24*(1-expected)));
+    }
     const pack=puzzlePacks[puzzlePackIndex];
     const nextInPack=puzzles.findIndex((item,index)=>index>puzzleIndex&&index<pack.end&&!stats.solvedPuzzles.includes(item.id));
     puzzlePackProgress[puzzlePackIndex]=nextInPack>=0?nextInPack:pack.start;
@@ -2158,7 +2227,7 @@ document.querySelectorAll("[data-palette-choice]").forEach(button=>button.onclic
 });
 el("exportDataBtn").onclick=()=>{
   save();
-  const data={product:"IQGambit",version:1,exportedAt:new Date().toISOString(),progress:{lessons:stats.lessons,solvedPuzzles:stats.solvedPuzzles,puzzles:stats.puzzles,games:stats.games,wins:stats.wins,losses:stats.losses,draws:stats.draws,savedGames:savedGames,level:level,puzzleIndex:puzzleIndex,puzzlePackIndex:puzzlePackIndex,puzzlePackProgress:puzzlePackProgress,puzzlePackVersion:2,puzzleCoachHidden:puzzleCoachHidden,theme:theme,palette:palette,boardSoundsOn:boardSoundsOn,openingIndex:openingIndex,openingVariationIndex:openingVariationIndex,openingPly:openingPly,openingAdvanced:openingAdvanced}};
+  const data={product:"IQGambit",version:1,exportedAt:new Date().toISOString(),progress:{lessons:stats.lessons,solvedPuzzles:stats.solvedPuzzles,puzzles:stats.puzzles,games:stats.games,wins:stats.wins,losses:stats.losses,draws:stats.draws,elo:elo,savedGames:savedGames,level:level,puzzleIndex:puzzleIndex,puzzlePackIndex:puzzlePackIndex,puzzlePackProgress:puzzlePackProgress,puzzlePackVersion:2,puzzleCoachHidden:puzzleCoachHidden,theme:theme,palette:palette,boardSoundsOn:boardSoundsOn,openingIndex:openingIndex,openingVariationIndex:openingVariationIndex,openingPly:openingPly,openingAdvanced:openingAdvanced}};
   const link=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
   link.href=url;link.download="iqgambit-progress.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Progress backup downloaded")
 };
@@ -2171,7 +2240,7 @@ el("importDataFile").onchange=async event=>{
     stats.lessons=cleanIds(p.lessons,lessons.map(x=>x.id));
     stats.solvedPuzzles=cleanIds(p.solvedPuzzles,puzzles.map(x=>x.id));
     stats.puzzles=stats.solvedPuzzles.length;stats.games=Math.max(0,Number(p.games)||0);savedGames=cleanSavedGames(p.savedGames);
-    stats.wins=Math.max(0,Number(p.wins)||0);stats.losses=Math.max(0,Number(p.losses)||0);stats.draws=Math.max(0,Number(p.draws)||0);
+    stats.wins=Math.max(0,Number(p.wins)||0);stats.losses=Math.max(0,Number(p.losses)||0);stats.draws=Math.max(0,Number(p.draws)||0);elo=Math.max(100,Math.round(Number(p.elo)||800));
     if(["casual","club","expert"].includes(p.level))level=p.level;
     if(["light","dark"].includes(p.theme))theme=p.theme;
     if(["violet","ocean","coral","sunset"].includes(p.palette))palette=p.palette;
@@ -2194,7 +2263,7 @@ el("importDataFile").onchange=async event=>{
 };
 el("resetDataBtn").onclick=()=>{
   if(!window.confirm("Reset this device’s IQGambit progress and settings?"))return;
-  stats.lessons=[];stats.solvedPuzzles=[];stats.puzzles=0;stats.games=0;stats.wins=0;stats.losses=0;stats.draws=0;savedGames=[];level="casual";theme="light";palette="violet";boardSoundsOn=true;puzzleCoachHidden=false;setPuzzleCoachHidden(false);puzzlePackIndex=0;puzzlePacks.forEach(pack=>puzzlePackProgress[pack.index]=pack.start);puzzleIndex=0;openingIndex=0;openingVariationIndex=0;openingPly=0;openingAdvanced=false;openingPractice=false;
+  stats.lessons=[];stats.solvedPuzzles=[];stats.puzzles=0;stats.games=0;stats.wins=0;stats.losses=0;stats.draws=0;elo=800;savedGames=[];level="casual";theme="light";palette="violet";boardSoundsOn=true;puzzleCoachHidden=false;setPuzzleCoachHidden(false);puzzlePackIndex=0;puzzlePacks.forEach(pack=>puzzlePackProgress[pack.index]=pack.start);puzzleIndex=0;openingIndex=0;openingVariationIndex=0;openingPly=0;openingAdvanced=false;openingPractice=false;
   applyPreferences();document.querySelector('[data-level="casual"]').click();rebuildOpeningPosition();drawOpeningPage();updateProgress();loadPuzzle(0);save();toast("Local progress reset")
 };
 document.querySelectorAll("[data-promotion]").forEach(button=>button.onclick=()=>{
@@ -2210,5 +2279,6 @@ document.querySelector('[data-level="'+level+'"]').click();
 rebuildOpeningPosition();drawOpeningPage();updateProgress();draw();loadPuzzle(puzzleIndex);
 
 </script>
+<script type="module" src="./account.js"></script>
 </body>
 </html>
