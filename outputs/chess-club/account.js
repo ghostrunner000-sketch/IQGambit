@@ -539,26 +539,32 @@ async function waitForApp() {
   wire();
   if (!CONFIGURED) return;
 
-  // Leftover from an interrupted Google redirect in an older version. Ignore the
-  // resulting "missing initial state" noise instead of alarming the user.
+  // Leftover from Google sign-in. If a full-page sign-in was interrupted, say so
+  // instead of failing silently (which looks like the button did nothing).
+  let redirectFailed = false;
   try {
     await getRedirectResult(auth);
   } catch (e) {
     const code = (e && e.code) || "";
-    if (!/initial-state|missing-initial-state/i.test(code + " " + (e && e.message))) {
-      console.warn("IQGambit: Google redirect sign-in failed.", e);
-    }
+    redirectFailed = true;
+    console.warn("IQGambit: full-page Google sign-in did not complete.", e);
+    setText("authMessage", "Full-page sign-in didn't complete. Use “Continue with Google” above, or sign in with email.");
   }
 
+  let firstAuthEvent = true;
   onAuthStateChanged(auth, async (user) => {
+    const isFirst = firstAuthEvent;
+    firstAuthEvent = false;
     currentUser = user;
     if (!user) {
       userDoc = null;
       pulledForUid = null;
       renderUI();
       loadLeaderboard();
+      if (redirectFailed) openAccountDialog();
       return;
     }
+    if (!isFirst) bridge()?.toast?.("Signed in as " + (user.email || "your account"));
     try { await user.reload(); } catch (e) {}
     currentUser = auth.currentUser;
     renderUI();
