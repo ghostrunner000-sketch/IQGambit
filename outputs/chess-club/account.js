@@ -14,7 +14,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, serverTimestamp,
-  collection, query, orderBy, limit, getDocs
+  collection, query, orderBy, limit, getDocs, where
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const cfg = window.IQGAMBIT_FIREBASE_CONFIG || {};
@@ -101,6 +101,20 @@ function mergeProgress(local, remote) {
   return out;
 }
 
+/* Canonical (key-sorted) comparison so a reload never loops on key order alone. */
+function canon(v) {
+  if (Array.isArray(v)) return v.map(canon);
+  if (v && typeof v === "object") {
+    const o = {};
+    Object.keys(v).sort().forEach((k) => { o[k] = canon(v[k]); });
+    return o;
+  }
+  return v;
+}
+function sameProgress(a, b) {
+  return JSON.stringify(canon(a)) === JSON.stringify(canon(b));
+}
+
 /* ---------- Firestore ---------- */
 async function loadUserDoc(user) {
   const ref = doc(db, "users", user.uid);
@@ -124,7 +138,6 @@ async function loadUserDoc(user) {
 async function pushProgress(user, data) {
   if (!user || !user.emailVerified) return;
   data = data || bridge()?.getProgressData?.() || {};
-  try { await user.getIdToken(true); } catch (e) {}
   await setDoc(doc(db, "users", user.uid, "private", "progress"), { data, updatedAt: serverTimestamp() });
   await setDoc(doc(db, "users", user.uid), {
     elo: num(data.elo) || 800,
@@ -144,7 +157,7 @@ async function pullProgress(user) {
   }
   const remote = (snap.data() || {}).data || {};
   const merged = mergeProgress(local, remote);
-  const changed = JSON.stringify(merged) !== JSON.stringify(local);
+  const changed = !sameProgress(merged, local);
   if (!changed) return false;
   // Save the merged result both places so every device agrees, then let caller reload.
   await bridge()?.applyProgressData?.(merged);
@@ -224,7 +237,8 @@ async function handleEmailSignUp() {
   try {
     const cred = await createUserWithEmailAndPassword(auth, email, pw);
     await sendEmailVerification(cred.user);
-    setText("authMessage", "Account created. Check your inbox for the verification link, then sign in.", true);
+    setText("profileMessage", "Account created. Check your inbox for the verification link, then reload.", true);
+    bridge()?.toast?.("Account created — verify your email to start syncing.");
   } catch (e) {
     setText("authMessage", friendlyError(e));
   }
@@ -271,10 +285,16 @@ async function handleSignOut() {
 /* ---------- profile / chess.com ---------- */
 async function handleSaveProfile() {
   if (!currentUser) return;
+  if (!currentUser.emailVerified) return setText("profileMessage", "Please verify your email first (check your inbox), then reload the page.");
   const username = ($("profileUsername").value || "").trim().replace(/[^a-zA-Z0-9_ -]/g, "").slice(0, 20);
   const chessCom = ($("profileChessCom").value || "").trim();
   if (username.length < 3) return setText("profileMessage", "Username needs at least 3 characters.");
   try {
+    // Best-effort uniqueness check (fires for real at this scale).
+    const taken = await getDocs(query(collection(db, "users"), where("username", "==", username), limit(1)));
+    if (!taken.empty && taken.docs[0].id !== currentUser.uid) {
+      return setText("profileMessage", "That username is already taken. Please choose another.");
+    }
     await currentUser.getIdToken(true);
     await setDoc(doc(db, "users", currentUser.uid), {
       username,
@@ -301,6 +321,7 @@ async function fetchChessComStats(username) {
 
 async function handleSyncChessCom() {
   if (!currentUser) return;
+  if (!currentUser.emailVerified) return setText("profileMessage", "Please verify your email first (check your inbox), then reload the page.");
   const username = ($("profileChessCom").value || userDoc?.chessComUsername || "").trim();
   if (!username) return setText("profileMessage", "Enter your chess.com username first.");
   try {
@@ -322,6 +343,7 @@ async function handleSyncChessCom() {
 
 async function handleVerifyChessCom() {
   if (!currentUser) return;
+  if (!currentUser.emailVerified) return setText("profileMessage", "Please verify your email first (check your inbox), then reload the page.");
   const username = ($("profileChessCom").value || userDoc?.chessComUsername || "").trim();
   if (!username) return setText("profileMessage", "Enter your chess.com username first.");
   try {
@@ -456,6 +478,7 @@ async function waitForApp() {
     if (!currentUser.emailVerified) return;
     if (pulledForUid === currentUser.uid) return;
     pulledForUid = currentUser.uid;
+    try { await currentUser.getIdToken(true); } catch (e) {}
     try {
       await loadUserDoc(currentUser);
       renderUI();
