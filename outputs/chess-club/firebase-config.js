@@ -1,22 +1,20 @@
 /* IQGambit — Firebase configuration
  *
- * Paste your real config below. You get it from the Firebase console:
- *   Project settings (gear icon) → Your apps → Web app → "SDK setup and configuration" → Config
+ * These values identify your Firebase project to the browser. They are not
+ * secrets and are safe to commit (that is how all Firebase web apps work).
  *
- * Until you replace the PASTE_... placeholders, IQGambit runs in guest mode:
- * progress is saved in this browser only and accounts/leaderboard stay disabled.
+ * Project: iqgambit-ec8e2
+ * To change projects, replace the values below with the ones from
+ *   Firebase console → Project settings (gear) → Your apps → Web app → Config
  *
- * Safe to share: these values are not secrets. They identify your project to the browser.
+ * If apiKey starts with "PASTE_", IQGambit runs in guest mode: progress is kept
+ * in this browser only and accounts/leaderboard are disabled.
  */
 window.IQGAMBIT_FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyAru9s8rgbtvOVD-zcCXTF5q8779g6lxZ0",
+  authDomain: "iqgambit-ec8e2.firebaseapp.com",
+  projectId: "iqgambit-ec8e2",
+  storageBucket: "iqgambit-ec8e2.firebasestorage.app",
+  messagingSenderId: "842804957047",
+  appId: "1:842804957047:web:0f7846df751e9289ec9b72"
 };
-
-/* Where the leaderboard / chess.com lookups call from.
- * Leave this as-is unless you move the site to a different domain. */
-window.IQGAMBIT_CHESSCOM_CONTACT = "contact@iqgambit.org";

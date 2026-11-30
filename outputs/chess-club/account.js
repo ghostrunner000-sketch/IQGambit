@@ -9,7 +9,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
-  signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider,
+  signInWithEmailAndPassword, signInWithPopup, getRedirectResult, GoogleAuthProvider,
   signOut, sendEmailVerification, reload
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {
@@ -20,7 +20,6 @@ import {
 const cfg = window.IQGAMBIT_FIREBASE_CONFIG || {};
 const CONFIGURED = !!cfg.apiKey && !String(cfg.apiKey).startsWith("PASTE_");
 const DATA_KEY = "iqgambit-progress-v1";
-const CHESSCOM_CONTACT = window.IQGAMBIT_CHESSCOM_CONTACT || "contact@iqgambit.org";
 
 let app = null, auth = null, db = null;
 if (CONFIGURED) {
@@ -67,6 +66,10 @@ function friendlyError(e) {
   if (code.includes("wrong-password") || code.includes("invalid-credential")) return "Wrong email or password.";
   if (code.includes("user-not-found")) return "No account found for that email.";
   if (code.includes("popup-closed-by-user") || code.includes("cancelled-popup-request")) return "Google sign-in was cancelled.";
+  if (code.includes("popup-blocked")) return "Your browser blocked the Google popup. Allow popups for this site, or use email sign-in.";
+  if (code.includes("operation-not-supported-in-this-environment")) return "This browser can't open the Google sign-in popup. Try a normal browser tab.";
+  if (code.includes("network-request-failed")) return "Network problem — check your connection and try again.";
+  if (code.includes("too-many-requests")) return "Too many attempts. Wait a minute and try again.";
   if (code.includes("operation-not-allowed")) return "That sign-in method isn't enabled in Firebase yet.";
   if (code.includes("permission-denied")) return "Firebase blocked the write. Check your security rules and that your email is verified.";
   if (code.includes("unauthorized-domain")) return "This domain isn't authorised for Google sign-in in Firebase.";
@@ -180,8 +183,27 @@ function renderUI() {
   if (so) so.hidden = signedIn;
   if (si) si.hidden = !signedIn;
 
+  const displayName = signedIn ? ((userDoc && userDoc.username) || defaultUsername(currentUser)) : "";
+  const initial = (String(displayName).trim()[0] || "♙").toUpperCase();
+
   const btn = $("accountBtn");
-  if (btn) btn.textContent = signedIn ? (defaultUsername(currentUser)[0] || "A").toUpperCase() : "☺";
+  if (btn) {
+    btn.textContent = signedIn ? initial : "☺";
+    btn.title = signedIn ? (currentUser.email || "Account") : "Sign in or create an account";
+  }
+
+  // Keep the Settings card in step with the real account state.
+  const settingsAvatar = $("settingsAvatar");
+  if (settingsAvatar) settingsAvatar.textContent = signedIn ? initial : "♙";
+  setText("accountName", signedIn ? displayName : "Guest player");
+  setText("accountDescription", signedIn
+    ? (currentUser.email || "") + (currentUser.emailVerified ? " · synced to the cloud" : " · email not verified")
+    : "Saved in this browser only");
+  const manageBtn = $("openAccountFromSettings");
+  if (manageBtn) manageBtn.textContent = signedIn ? "Manage account" : "Sign in / Create account";
+  setText("settingsProfileCopy", signedIn
+    ? "Your progress is saved to your account and follows you to any device."
+    : "Sign in to save progress to your account and appear on the leaderboard.");
 
   if (!CONFIGURED) {
     setText("authMessage", "Accounts aren't connected yet. See SETUP.md to plug in Firebase.");
@@ -200,7 +222,7 @@ function renderUI() {
   if (vn) vn.hidden = verified;
 
   const avatar = $("accountAvatar");
-  if (avatar) avatar.textContent = (defaultUsername(currentUser)[0] || "♙").toUpperCase();
+  if (avatar) avatar.textContent = initial;
 
   const nameInput = $("profileUsername");
   if (nameInput && document.activeElement !== nameInput) {
@@ -463,6 +485,17 @@ async function waitForApp() {
   await waitForApp();
   wire();
   if (!CONFIGURED) return;
+
+  // Leftover from an interrupted Google redirect in an older version. Ignore the
+  // resulting "missing initial state" noise instead of alarming the user.
+  try {
+    await getRedirectResult(auth);
+  } catch (e) {
+    const code = (e && e.code) || "";
+    if (!/initial-state|missing-initial-state/i.test(code + " " + (e && e.message))) {
+      console.warn("IQGambit: Google redirect sign-in failed.", e);
+    }
+  }
 
   onAuthStateChanged(auth, async (user) => {
     currentUser = user;

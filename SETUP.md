@@ -3,13 +3,18 @@
 This adds free user accounts (Google + email), cloud progress sync, an Elo leaderboard,
 and chess.com rating linking to the static IQGambit site.
 
-The code is already in place. You only need to connect a free Firebase project.
+The code is already in place.
+
+> **Status: connected and verified.** This site runs against Firebase project
+> `iqgambit-ec8e2`, and the security rules are published. Steps 1–7 below are kept
+> as a record of how it was set up, and as instructions if you ever rebuild the
+> project or move to a new one.
 
 Files that were added / changed:
 
 | File | What it is |
 |---|---|
-| `outputs/chess-club/firebase-config.js` | Paste your Firebase config here (step 4) |
+| `outputs/chess-club/firebase-config.js` | The Firebase project config (project `iqgambit-ec8e2`) |
 | `outputs/chess-club/account.js` | Sign-in, sync, leaderboard, chess.com logic |
 | `outputs/chess-club/index.html` | Account button, Leaderboard page, Elo tracking |
 | `firestore.rules` | Security rules (step 7) |
