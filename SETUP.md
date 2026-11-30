@@ -126,6 +126,33 @@ instructions. `iqgambit.org` must also be listed in Firebase's authorized domain
 
 ---
 
+## Troubleshooting
+
+**A blank tab with "Unable to process request due to missing initial state" stays open
+after Google sign-in.** Some browsers (notably in-app browsers and browsers with
+partitioned storage) block the popup from talking back to the page, so the popup can't
+close itself. The sign-in itself still completes. Close the extra tab. If Google sign-in
+refuses to work at all, use the **“Trouble with the popup? Use full-page sign-in”** link
+under the Google button, which uses a normal page redirect.
+
+**"This domain isn't authorised for Google sign-in."** Add the domain under
+Authentication → Settings → Authorized domains.
+
+**Leaderboard is empty.** It only lists accounts that have verified email and have saved
+a profile. Solve one puzzle or save a username to appear.
+
+**A user changed the theme on one device and it changed everywhere.** Local settings win
+during a merge; the last device to save decides. Progress itself (puzzles, lessons, Elo)
+is always combined, never overwritten.
+
+## Housekeeping
+
+- A throwaway account `probe-...@iqgambit.org` was created while testing that unverified
+  accounts are blocked by the security rules. You can delete it in
+  **Authentication → Users** (it was never verified and holds no data).
+
+---
+
 ## How chess.com linking works
 
 - There is no "Log in with Chess.com". The user types their chess.com username.

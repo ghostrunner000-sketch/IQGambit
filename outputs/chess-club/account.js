@@ -9,7 +9,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
-  signInWithEmailAndPassword, signInWithPopup, getRedirectResult, GoogleAuthProvider,
+  signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider,
   signOut, sendEmailVerification, reload
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {
@@ -70,6 +70,7 @@ function friendlyError(e) {
   if (code.includes("operation-not-supported-in-this-environment")) return "This browser can't open the Google sign-in popup. Try a normal browser tab.";
   if (code.includes("network-request-failed")) return "Network problem — check your connection and try again.";
   if (code.includes("too-many-requests")) return "Too many attempts. Wait a minute and try again.";
+  if (/initial-state/i.test(code)) return "This browser blocked the sign-in popup. Try the full-page sign-in link below.";
   if (code.includes("operation-not-allowed")) return "That sign-in method isn't enabled in Firebase yet.";
   if (code.includes("permission-denied")) return "Firebase blocked the write. Check your security rules and that your email is verified.";
   if (code.includes("unauthorized-domain")) return "This domain isn't authorised for Google sign-in in Firebase.";
@@ -264,6 +265,21 @@ async function handleGoogle() {
   if (!CONFIGURED) return setText("authMessage", "Accounts aren't connected yet. See SETUP.md.");
   try {
     await signInWithPopup(auth, new GoogleAuthProvider());
+  } catch (e) {
+    const code = (e && e.code) || "";
+    if (/initial-state/i.test(code + " " + (e && e.message))) {
+      setText("authMessage", "This browser blocked the popup. Close the extra tab it opened, then use “Full-page sign-in” below.");
+      return;
+    }
+    setText("authMessage", friendlyError(e));
+  }
+}
+
+async function handleGoogleRedirect() {
+  if (!CONFIGURED) return setText("authMessage", "Accounts aren't connected yet. See SETUP.md.");
+  setText("authMessage", "Taking you to Google…");
+  try {
+    await signInWithRedirect(auth, new GoogleAuthProvider());
   } catch (e) {
     setText("authMessage", friendlyError(e));
   }
@@ -488,6 +504,7 @@ function wire() {
   on("openAccountFromSettings", "click", openAccountDialog);
   on("closeAccount", "click", () => { const d = $("accountDialog"); if (d && d.open) d.close(); });
   on("googleSignIn", "click", handleGoogle);
+  on("googleRedirect", "click", handleGoogleRedirect);
   on("emailSignUp", "click", handleEmailSignUp);
   on("resendVerify", "click", handleResendVerify);
   on("refreshVerify", "click", handleRefreshVerify);
