@@ -684,7 +684,10 @@ body{background:var(--paper);letter-spacing:0}
 <div class="account-state"><div class="account-avatar" id="accountAvatar">♙</div><div class="account-copy"><strong id="accountEmail">—</strong><span id="accountStatus">—</span></div></div>
 <div id="verifyNotice" hidden style="margin:10px 0 0">
 <p style="font-size:13px;color:var(--muted);margin:0 0 8px">Please verify your email before your progress can sync or appear on the leaderboard.</p>
-<button class="btn" type="button" id="resendVerify">Resend verification email</button>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn" type="button" id="refreshVerify">I've verified — refresh</button>
+<button class="btn" type="button" id="resendVerify">Resend email</button>
+</div>
 </div>
 <form id="profileForm" style="display:grid;gap:10px;margin-top:12px">
 <label style="font-size:12px;color:var(--quiet)">Leaderboard username</label>

@@ -177,6 +177,24 @@ function schedulePush() {
 }
 
 /* ---------- UI ---------- */
+async function syncAccount(user) {
+  if (!user || !user.emailVerified) return;
+  if (pulledForUid === user.uid) return;
+  pulledForUid = user.uid;
+  try { await user.getIdToken(true); } catch (e) {}
+  try {
+    await loadUserDoc(user);
+    renderUI();
+    const applied = await pullProgress(user);
+    if (applied) { location.reload(); return; }
+    loadLeaderboard();
+  } catch (e) {
+    console.warn("IQGambit: could not load your synced profile.", e);
+    setText("profileMessage", friendlyError(e));
+    pulledForUid = null; // allow a later retry
+  }
+}
+
 function renderUI() {
   const signedIn = !!currentUser;
   const so = $("accountSignedOut"), si = $("accountSignedIn");
@@ -284,6 +302,23 @@ async function handleResendVerify() {
   try {
     await sendEmailVerification(currentUser);
     setText("profileMessage", "Verification email sent. Check your inbox (and spam).", true);
+  } catch (e) {
+    setText("profileMessage", friendlyError(e));
+  }
+}
+
+async function handleRefreshVerify() {
+  if (!currentUser) return;
+  try {
+    await currentUser.reload();
+    currentUser = auth.currentUser;
+    if (currentUser && currentUser.emailVerified) {
+      setText("profileMessage", "Email verified — syncing your progress…", true);
+      renderUI();
+      await syncAccount(currentUser);
+    } else {
+      setText("profileMessage", "Still not verified. Open the link in your inbox first, then click again.");
+    }
   } catch (e) {
     setText("profileMessage", friendlyError(e));
   }
@@ -455,6 +490,7 @@ function wire() {
   on("googleSignIn", "click", handleGoogle);
   on("emailSignUp", "click", handleEmailSignUp);
   on("resendVerify", "click", handleResendVerify);
+  on("refreshVerify", "click", handleRefreshVerify);
   on("signOut", "click", handleSignOut);
   on("syncChessCom", "click", handleSyncChessCom);
   on("verifyChessCom", "click", handleVerifyChessCom);
@@ -501,6 +537,7 @@ async function waitForApp() {
     currentUser = user;
     if (!user) {
       userDoc = null;
+      pulledForUid = null;
       renderUI();
       loadLeaderboard();
       return;
@@ -509,18 +546,6 @@ async function waitForApp() {
     currentUser = auth.currentUser;
     renderUI();
     if (!currentUser.emailVerified) return;
-    if (pulledForUid === currentUser.uid) return;
-    pulledForUid = currentUser.uid;
-    try { await currentUser.getIdToken(true); } catch (e) {}
-    try {
-      await loadUserDoc(currentUser);
-      renderUI();
-      const applied = await pullProgress(currentUser);
-      if (applied) { location.reload(); return; }
-      loadLeaderboard();
-    } catch (e) {
-      console.warn("IQGambit: could not load your synced profile.", e);
-      setText("profileMessage", friendlyError(e));
-    }
+    await syncAccount(currentUser);
   });
 })();
