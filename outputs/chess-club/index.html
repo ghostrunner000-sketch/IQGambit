@@ -580,7 +580,7 @@ body{background:var(--paper);letter-spacing:0}
 <div class="controls"><button class="btn" id="undoBtn">↶ &nbsp;Take back</button><button class="btn" id="hintBtn">✦ &nbsp;Find a move</button><button class="btn" id="resignBtn" type="button" disabled>Resign</button><button class="btn primary" id="newBtn">New game</button><button class="btn max-move" id="botMoveNowBtn" type="button" hidden>Play best move now</button></div>
 </section>
 <aside class="side-stack">
-<section class="card side-card"><h3>Choose your opponent</h3><p>Meet a practice partner at a level that feels right.</p><div class="opponent-card"><div class="opponent-card-top"><div class="opponent-card-mark" id="selectedBotMark" aria-hidden="true">SA</div><div class="opponent-card-copy"><strong id="selectedBotName">Sam</strong><span id="selectedBotDetail">Easygoing practice opponent</span></div><span class="opponent-card-rating" id="selectedBotRating">≈600</span></div><button class="btn primary" type="button" id="exploreBotsBtn">Explore bots <span aria-hidden="true">→</span></button></div><p class="engine-credit">Powered by <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.1" target="_blank" rel="noopener noreferrer">Stockfish.js 19.0.1</a> · <a href="engine/stockfish/Copying.txt" target="_blank" rel="noopener noreferrer">GPL v3 license</a></p></section>
+<section class="card side-card"><h3>Choose your opponent</h3><div class="opponent-card"><div class="opponent-card-top"><div class="opponent-card-mark" id="selectedBotMark" aria-hidden="true">SA</div><div class="opponent-card-copy"><strong id="selectedBotName">Sam</strong><span id="selectedBotDetail">Easygoing practice opponent</span></div><span class="opponent-card-rating" id="selectedBotRating">≈600</span></div><button class="btn primary" type="button" id="exploreBotsBtn">Explore bots <span aria-hidden="true">→</span></button></div><p class="engine-credit"><a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.1" target="_blank" rel="noopener noreferrer">Stockfish.js</a> · <a href="engine/stockfish/Copying.txt" target="_blank" rel="noopener noreferrer">GPL v3</a></p></section>
 <section class="card side-card"><div class="moves-head"><h3 class="side-title">Move list</h3><span id="moveCount">0 moves</span></div><div class="move-list" id="moveList"><div class="empty">Your first move starts the game.</div></div><div class="captures-block"><div class="capture-head"><span>Material taken</span><strong id="materialScore">Even</strong></div><div class="capture-line"><span>You captured</span><div class="capture-pieces" id="youCaptured" aria-label="Pieces captured by you">—</div></div><div class="capture-line"><span>Bot captured</span><div class="capture-pieces" id="botCaptured" aria-label="Pieces captured by bot">—</div></div></div></section>
 <section class="card side-card"><div class="progress-head"><div class="progress-icon">✦</div><div class="progress-copy"><strong>Your progress</strong><span id="progressText">A lesson or puzzle is a good place to start.</span></div><div class="progress-count" id="progressCount">0/8</div></div><div class="track"><div class="fill" id="progressFill"></div></div></section>
 <section class="card side-card saved-games-card"><div class="moves-head"><h3>Recent games</h3><span id="savedGamesCount">0 saved</span></div><p>Finished games stay on this device. Reopen a review or download the PGN.</p><div class="saved-games-list" id="savedGamesList"><div class="empty">Finish a game to see it here.</div></div></section>
@@ -653,7 +653,7 @@ body{background:var(--paper);letter-spacing:0}
 
 <dialog class="dialog" id="promotionDialog"><div class="dialog-inner"><h2>Choose your new piece</h2><p>Your pawn reached the far side of the board.</p><div class="promotion-options"><button data-promotion="q"><span>♛</span><small>Queen</small></button><button data-promotion="r"><span>♜</span><small>Rook</small></button><button data-promotion="b"><span>♝</span><small>Bishop</small></button><button data-promotion="n"><span>♞</span><small>Knight</small></button></div><button class="btn" id="cancelPromotion">Cancel</button></div></dialog>
 <dialog class="dialog" id="resignDialog" aria-labelledby="resignTitle"><div class="dialog-inner"><div class="eyebrow">END THIS GAME</div><h2 id="resignTitle">Resign this game?</h2><p>Your opponent will be recorded as the winner. You can start a new game whenever you’re ready.</p><div class="dialog-actions"><button class="btn" id="cancelResign" type="button">Keep playing</button><button class="btn primary" id="confirmResign" type="button">Yes, resign</button></div></div></dialog>
-<dialog class="dialog bot-picker-dialog" id="botPickerDialog" aria-labelledby="botPickerTitle"><div class="dialog-inner"><div class="bot-picker-head"><div><div class="eyebrow">CHOOSE A PRACTICE PARTNER</div><h2 id="botPickerTitle">Find your next opponent</h2><p>Pick a style and strength that feels right for your game.</p></div><button class="btn small" type="button" id="closeBotPicker">Close</button></div><div class="bot-picker-grid" id="botPickerGrid"></div><p class="bot-picker-foot">Ratings are approximate practice targets, not verified player ratings. Actual strength varies with the engine and device. Stockfish Max loads a roughly 95 MB engine on first use and analyzes until you ask it to move; no chess engine can guarantee a perfect move in every position.</p></div></dialog>
+<dialog class="dialog bot-picker-dialog" id="botPickerDialog" aria-labelledby="botPickerTitle"><div class="dialog-inner"><div class="bot-picker-head"><div><div class="eyebrow">PRACTICE PARTNERS</div><h2 id="botPickerTitle">Choose a bot</h2><p>Pick a rating to play.</p></div><button class="btn small" type="button" id="closeBotPicker">Close</button></div><div class="bot-picker-grid" id="botPickerGrid"></div><p class="bot-picker-foot">Ratings are estimates. Max uses the full engine and loads on first use.</p></div></dialog>
 <dialog class="dialog coach-dialog coach-review-dialog" id="coachReviewDialog" aria-labelledby="coachReviewTitle"><div class="dialog-inner">
 <div class="coach-head"><div class="coach-review-titleline"><span class="coach-review-mark" aria-hidden="true">♞</span><div class="coach-review-titlecopy"><div class="eyebrow">GAME REVIEW</div><h2 id="coachReviewTitle">Your game, move by move</h2><span class="coach-review-result"><i></i><span id="coachReviewResult">Stockfish coach · local analysis</span></span></div></div><button class="btn small" type="button" id="closeCoachReview" aria-label="Close game review">Close</button></div>
 <details class="coach-audio-details"><summary>Listen to this review <small>Optional · uses a voice available on this device</small></summary><section class="coach-audio-player" aria-label="Coach audio controls"><span class="coach-audio-icon" aria-hidden="true">♫</span><div class="coach-audio-copy"><strong>Move-by-move audio</strong><small id="coachAudioStatus" aria-live="polite">Audio stays off until you choose Listen.</small></div><label class="coach-voice">Voice<select id="coachVoiceSelect" aria-label="Coach voice"><option value="">Device default</option></select></label><div class="coach-audio-actions"><button class="btn primary" type="button" id="coachAudioPlayBtn">▶ Listen</button><button class="btn" type="button" id="coachAudioPauseBtn" disabled>Ⅱ Pause</button><button class="btn" type="button" id="coachAudioStopBtn" disabled>■ Stop</button></div></section></details>
@@ -662,10 +662,18 @@ body{background:var(--paper);letter-spacing:0}
 <aside class="coach-insights-panel" aria-label="Move feedback"><section class="coach-focus-card"><div class="coach-focus-top"><span class="eyebrow">COACH NOTE</span><span class="coach-grade" id="coachFocusGrade">Reviewing</span></div><h3 id="coachFocusTitle">Let’s replay the game</h3><p class="coach-focus-san" id="coachFocusMove"></p><p id="coachFocusNote">Your board will update as you step through each move.</p></section><div class="coach-timeline-head"><strong>Move timeline</strong><span id="coachTimelineCount">0 moves</span><button class="btn small coach-next-key" id="coachNextKeyBtn" type="button" disabled>Next key moment →</button></div><div class="coach-timeline" id="coachMoveTimeline"><div class="coach-loading">Loading game…</div></div><div class="coach-review-legend"><span class="coach-legend-item"><i class="brilliant"></i>Brilliant / great</span><span class="coach-legend-item"><i class="best"></i>Best / good</span><span class="coach-legend-item"><i class="inaccuracy"></i>Inaccuracy</span><span class="coach-legend-item"><i class="blunder"></i>Mistake / blunder</span></div></aside>
 </div><p class="coach-review-disclaimer">Move grades are quick engine estimates. Select any move in the timeline to see it on the board.</p>
 </div></dialog>
+<dialog class="dialog welcome-dialog" id="welcomeDialog" aria-labelledby="welcomeTitle">
+<div class="welcome-inner">
+<button class="welcome-close" id="welcomeClose" type="button" aria-label="Continue without an account">×</button>
+<div class="eyebrow">IQGAMBIT CLUB</div><h2 id="welcomeTitle">Keep your chess progress.</h2>
+<p>Make a free account to save games, puzzles, and lessons.</p>
+<button class="btn primary welcome-create" id="welcomeCreate" type="button">Create a free account <span aria-hidden="true">→</span></button>
+</div>
+</dialog>
 <dialog class="dialog" id="accountDialog" aria-labelledby="accountTitle">
 <div class="dialog-inner">
 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
-<div><div class="eyebrow">YOUR IQGAMBIT ACCOUNT</div><h2 id="accountTitle">Sign in</h2></div>
+<div><div class="eyebrow">IQGAMBIT ACCOUNT</div><h2 id="accountTitle">Sign in or create an account</h2></div>
 <button class="btn small" type="button" id="closeAccount">Close</button>
 </div>
 <div id="accountSignedOut">
@@ -922,15 +930,15 @@ let pointerDrag = null;
 let ignoreBoardClickUntil = 0;
 let moveGroups = new Set();
 const botModes = {
-  beginner:{name:"Riley",detail:"A friendly first opponent who keeps things simple.",mark:"RI",rating:"≈400",skill:0,think:180,fallbackDepth:1,searchLimit:180,spread:.7,options:5},
-  casual:{name:"Sam",detail:"Plays at an easygoing pace and gives you room to learn.",mark:"SA",rating:"≈600",skill:2,think:220,fallbackDepth:1,searchLimit:250,spread:.56,options:5},
-  learner:{name:"Jordan",detail:"Develops pieces and starts spotting basic tactics.",mark:"JO",rating:"≈800",skill:4,think:260,fallbackDepth:2,searchLimit:350,spread:.4,options:4},
-  club:{name:"Casey",detail:"A steady club-level test with tactical ideas.",mark:"CA",rating:"≈1000",skill:6,think:300,fallbackDepth:2,searchLimit:500,spread:.3,options:4},
-  challenging:{name:"Morgan",detail:"Watches for forks and punishes loose pieces.",mark:"MO",rating:"≈1200",skill:9,think:350,fallbackDepth:4,searchLimit:700,spread:.2,options:3},
-  advanced:{name:"Avery",detail:"Creates active plans and calculates combinations.",mark:"AV",rating:"≈1500",skill:12,think:400,fallbackDepth:4,searchLimit:900,spread:.1,options:3},
-  expert:{name:"Taylor",detail:"A tough opponent with strong tactical vision.",mark:"TA",rating:"≈1800",skill:16,think:450,fallbackDepth:5,searchLimit:1200,spread:.04,options:2},
-  master:{name:"Alex",detail:"The strongest club challenge, with no deliberate weakening.",mark:"AL",rating:"≈2200",skill:20,think:600,fallbackDepth:6,searchLimit:1600,spread:0,options:2},
-  max:{name:"Stockfish Max",detail:"Full Stockfish, no strength handicap. Requires the site hosted over HTTPS; analyzes until you ask it to move.",mark:"SF",rating:"MAX",skill:20,think:0,fallbackDepth:6,searchLimit:1600,spread:0,infinite:true}
+  beginner:{name:"Riley",detail:"Friendly first game",mark:"RI",rating:"≈400",skill:0,think:180,fallbackDepth:1,searchLimit:180,spread:.7,options:5},
+  casual:{name:"Sam",detail:"Easygoing practice",mark:"SA",rating:"≈600",skill:2,think:220,fallbackDepth:1,searchLimit:250,spread:.56,options:5},
+  learner:{name:"Jordan",detail:"Learning the basics",mark:"JO",rating:"≈800",skill:4,think:260,fallbackDepth:2,searchLimit:350,spread:.4,options:4},
+  club:{name:"Casey",detail:"Club-level challenge",mark:"CA",rating:"≈1000",skill:6,think:300,fallbackDepth:2,searchLimit:500,spread:.3,options:4},
+  challenging:{name:"Morgan",detail:"Sharp tactics",mark:"MO",rating:"≈1200",skill:9,think:350,fallbackDepth:4,searchLimit:700,spread:.2,options:3},
+  advanced:{name:"Avery",detail:"Strong positional play",mark:"AV",rating:"≈1500",skill:12,think:400,fallbackDepth:4,searchLimit:900,spread:.1,options:3},
+  expert:{name:"Taylor",detail:"Expert challenge",mark:"TA",rating:"≈1800",skill:16,think:450,fallbackDepth:5,searchLimit:1200,spread:.04,options:2},
+  master:{name:"Alex",detail:"Master-level challenge",mark:"AL",rating:"≈2200",skill:20,think:600,fallbackDepth:6,searchLimit:1600,spread:0,options:2},
+  max:{name:"Max",detail:"Full engine · choose when it moves",mark:"SF",rating:"MAX",skill:20,think:0,fallbackDepth:6,searchLimit:1600,spread:0,infinite:true}
 };
 function renderBotPicker(){
   const grid=el("botPickerGrid");if(!grid)return;
@@ -1485,7 +1493,7 @@ async function getStockfishMove(){
     const timeout=setup.infinite?null:setTimeout(()=>{if(stockfishWaitMove){stockfishWaitMove=null;reject(new Error("Stockfish search timed out"))}},1800);
     stockfishWaitMove={resolve:value=>{clearTimeout(timeout);resolve(value)},reject:error=>{clearTimeout(timeout);reject(error)}};
     worker.postMessage("position fen "+fen);
-    if(setup.infinite){maxBotAnalyzing=true;el("botMoveNowBtn").hidden=false;el("botMoveNowBtn").disabled=false;el("gameStatus").textContent="Stockfish Max is analyzing…";el("boardTip").textContent="Full engine analysis · choose when to play its current best move.";worker.postMessage("go infinite")}
+    if(setup.infinite){maxBotAnalyzing=true;el("botMoveNowBtn").hidden=false;el("botMoveNowBtn").disabled=false;el("gameStatus").textContent="Max is analyzing…";el("boardTip").textContent="Choose when to play.";worker.postMessage("go infinite")}
     else worker.postMessage("go movetime "+setup.think)
   });
   if(!token)return null;
@@ -1497,12 +1505,12 @@ async function botMove(){
   if(game.isGameOver()){busy=false;draw();finishGame();return}
   const turnVersion=gameEpoch;
   const setup=botModes[level]||botModes.casual,depth=setup.fallbackDepth;
-  if(setup.infinite){el("gameStatus").textContent="Loading Stockfish Max…";el("boardTip").textContent="Loading the full engine for this device. First load is about 95 MB."}
+  if(setup.infinite){el("gameStatus").textContent="Loading Max…";el("boardTip").textContent="First load · about 95 MB."}
   let move=null;
   try{move=await getStockfishMove()}catch(error){if(turnVersion===gameEpoch){stockfishUnavailable=true;stopStockfish();if(setup.infinite)toast("Full Stockfish could not load here; using the local practice engine instead.")}}
   if(turnVersion!==gameEpoch||game.turn()!=="b"||game.isGameOver())return;
   maxBotAnalyzing=false;el("botMoveNowBtn").hidden=true;
-  if(setup.infinite&&location.protocol==="file:")toast("Stockfish Max needs the site hosted over HTTPS; using the local practice engine in this preview.");
+  if(setup.infinite&&location.protocol==="file:")toast("Max needs the live site to load. Using the practice engine in this preview.");
   if(!move)move=chooseBotMove(depth);
   if(!move){busy=false;draw();finishGame();return}
   animatePiece(boardEl,game,move,()=>{
@@ -2282,6 +2290,27 @@ applyPreferences();
 setPuzzleCoachHidden(puzzleCoachHidden);
 document.querySelector('[data-level="'+level+'"]').click();
 rebuildOpeningPosition();drawOpeningPage();updateProgress();draw();loadPuzzle(puzzleIndex);
+(()=>{
+  const dialog=el("welcomeDialog"),key="iqgambit-welcome-dismissed-v1";
+  if(!dialog)return;
+  const dismissed=()=>{try{return localStorage.getItem(key)==="1"}catch{return false}};
+  const remember=()=>{try{localStorage.setItem(key,"1")}catch{}};
+  let authKnown=false,showTimer=null;
+  const show=signedIn=>{if(signedIn||dismissed()||dialog.open)return;try{dialog.showModal()}catch{}};
+  window.addEventListener("iqgambit:auth-state",event=>{
+    authKnown=true;clearTimeout(showTimer);
+    if(event.detail?.signedIn){if(dialog.open)dialog.close();return}
+    showTimer=setTimeout(()=>show(false),650);
+  });
+  setTimeout(()=>{if(!authKnown)show(!el("accountSignedIn")?.hidden)},1800);
+  el("welcomeClose").addEventListener("click",()=>{remember();dialog.close()});
+  el("welcomeCreate").addEventListener("click",()=>{
+    remember();dialog.close();
+    const account=el("accountDialog");if(account&&!account.open)account.showModal();
+    el("googleSignIn")?.focus();
+  });
+  dialog.addEventListener("cancel",remember);
+})();
 
 </script>
 <script type="module" src="./account.js"></script>
