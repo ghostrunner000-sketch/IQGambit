@@ -1,0 +1,53 @@
+/* Center the dashboard hero in the space remaining below the header. */
+body.iq-sunset:has(#home.active) {
+  display: flex !important;
+  flex-direction: column;
+  height: 100dvh !important;
+  min-height: 0 !important;
+}
+body.iq-sunset:has(#home.active) .topbar {
+  flex: 0 0 auto;
+}
+body.iq-sunset:has(#home.active) .layout {
+  flex: 1 1 0;
+  display: grid !important;
+  place-items: center;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 16px clamp(16px, 3vw, 40px) 24px !important;
+  overflow: visible !important;
+}
+body.iq-sunset:has(#home.active) #home.active {
+  display: grid !important;
+  place-items: center;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+body.iq-sunset:has(#home.active) #home .landing-copy {
+  position: static !important;
+  transform: none !important;
+  width: 100%;
+  text-align: center;
+}
+body.iq-sunset:has(#home.active) #home .landing-copy h1 {
+  font-size: clamp(32px, min(7vw, 10dvh), 96px) !important;
+  line-height: 1.08 !important;
+  text-wrap: balance;
+  margin: 0 0 20px !important;
+}
+body.iq-sunset:has(#home.active) #home .sunset-actions {
+  display: flex;
+  justify-content: center;
+}
+@media (max-height: 480px) {
+  body.iq-sunset:has(#home.active) .layout {
+    padding-top: 8px !important;
+    padding-bottom: 12px !important;
+  }
+  body.iq-sunset:has(#home.active) #home .landing-copy h1 {
+    margin-bottom: 12px !important;
+  }
+}
