@@ -1,0 +1,56 @@
+
+/* Navigation and account */
+body.iq-sunset[data-theme][data-palette] .topbar {
+ display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;
+}
+body.iq-sunset[data-theme][data-palette] .topbar .brand {grid-column:1;grid-row:1}
+body.iq-sunset[data-theme][data-palette] .topbar .nav {grid-column:2;grid-row:1;justify-self:center}
+body.iq-sunset[data-theme][data-palette] .topbar .settings-trigger {
+ grid-column:3;grid-row:1;justify-self:end;display:grid;place-items:center;
+ width:40px;height:40px;padding:9px;border-radius:50%;cursor:pointer;
+ color:var(--ink);background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.32);
+ backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:none;
+ transition:background-color .15s,border-color .15s;
+}
+body.iq-sunset[data-theme][data-palette]:has(#home.active) .topbar .settings-trigger {color:#244b3d;border-color:rgba(36,75,61,.4)}
+body.iq-sunset .settings-trigger svg {width:22px;height:22px}
+body.iq-sunset .settings-trigger:is(:hover,.active) {background:rgba(255,255,255,.22)!important}
+body.iq-sunset .settings-trigger:focus-visible {outline:2px solid var(--accent-strong);outline-offset:3px}
+body.iq-sunset[data-theme][data-palette] #settings .settings-card {
+ box-shadow:none!important;border-color:var(--line)!important;
+}
+body.iq-sunset #settings .settings-card::before,
+body.iq-sunset #settings .settings-card::after {content:none!important}
+body.iq-sunset[data-theme][data-palette] #accountDialog {
+ border:1px solid var(--line)!important;border-radius:22px!important;
+ background:var(--surface)!important;color:var(--ink)!important;
+ box-shadow:0 12px 32px rgba(30,23,19,.18)!important;
+}
+body.iq-sunset[data-theme][data-palette] #accountDialog .dialog-inner {
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ padding:clamp(20px,3vw,30px)!important;
+}
+body.iq-sunset #accountDialog :is(input[type="email"],input[type="password"],#profileUsername,#profileChessCom) {
+ border-radius:12px!important;border:1px solid var(--line)!important;
+ background:var(--surface-2)!important;color:var(--ink)!important;
+}
+body.iq-sunset #accountDialog .btn {
+ border-radius:12px!important;box-shadow:none!important;
+}
+body.iq-sunset #accountDialog :is(button,input):focus-visible {outline:2px solid var(--accent-strong)!important;outline-offset:2px}
+body.iq-sunset[data-theme][data-palette] #puzzles .puzzle-turn-pill {
+ display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;
+ border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.09)!important;
+ color:var(--ink)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+ box-shadow:none!important;font-size:12px;font-weight:600;
+}
+body.iq-sunset #puzzles .puzzle-turn-pill::before {
+ content:"";width:11px;height:11px;border-radius:3px;box-sizing:border-box;
+ background:#fff8e9;border:1px solid #766858;
+}
+body.iq-sunset #puzzles .puzzle-turn-pill[data-turn="b"]::before {background:#332b28;border-color:#b8a897}
+@media(max-width:700px){
+ body.iq-sunset[data-theme][data-palette] .topbar {grid-template-columns:1fr auto!important;height:auto!important;gap:8px}
+ body.iq-sunset[data-theme][data-palette] .topbar .settings-trigger {grid-column:2;grid-row:1;width:36px;height:36px;padding:7px}
+ body.iq-sunset[data-theme][data-palette] .topbar .nav {grid-column:1/-1;grid-row:2;max-width:100%}
+}

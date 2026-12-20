@@ -540,7 +540,7 @@ body{background:var(--paper);letter-spacing:0}
 <link rel="stylesheet" href="./ui.css">
 <link rel="stylesheet" href="./sunset-app.css">
 <link rel="stylesheet" href="./glass-materials.css">
-<link rel="stylesheet" href="./dune-theme.css"><link rel="stylesheet" href="./reading-rhythm.css"><link rel="stylesheet" href="./type-contrast.css"><link rel="stylesheet" href="./open-layout.css"><link rel="stylesheet" href="./quiet-dividers.css"><link rel="stylesheet" href="./section-grouping.css"><link rel="stylesheet" href="./interaction-feedback.css"><link rel="stylesheet" href="./board-contrast.css"><link rel="stylesheet" href="./page-polish.css"><link rel="stylesheet" href="./clear-glass.css"><link rel="stylesheet" href="./brand-color.css"><link rel="stylesheet" href="./knight-mark.css"><link rel="stylesheet" href="./board-frame.css"><link rel="stylesheet" href="./board-labels.css"></head>
+<link rel="stylesheet" href="./dune-theme.css"><link rel="stylesheet" href="./reading-rhythm.css"><link rel="stylesheet" href="./type-contrast.css"><link rel="stylesheet" href="./open-layout.css"><link rel="stylesheet" href="./quiet-dividers.css"><link rel="stylesheet" href="./section-grouping.css"><link rel="stylesheet" href="./interaction-feedback.css"><link rel="stylesheet" href="./board-contrast.css"><link rel="stylesheet" href="./page-polish.css"><link rel="stylesheet" href="./clear-glass.css"><link rel="stylesheet" href="./brand-color.css"><link rel="stylesheet" href="./knight-mark.css"><link rel="stylesheet" href="./board-frame.css"><link rel="stylesheet" href="./board-labels.css"><link rel="stylesheet" href="./puzzle-library.css"><link rel="stylesheet" href="./navigation-settings.css"></head>
 <body class="iq-sunset" data-theme="dark" data-palette="violet">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></g></symbol>
@@ -565,8 +565,14 @@ body{background:var(--paper);letter-spacing:0}
     <button class="active" type="button" data-page="home" aria-current="page"><span class="nav-long">Dashboard</span></button>
     <button type="button" data-page="play"><span class="nav-long">Play</span></button>
     <button type="button" data-page="puzzles"><span class="nav-long">Puzzles</span></button>
-    <button type="button" data-page="community"><span class="nav-long">Club</span></button>
+    <button type="button" data-page="leaderboard"><span class="nav-long">Leaderboard</span></button>
   </nav>
+  <button class="settings-trigger" type="button" data-page="settings" aria-label="Settings and account" title="Settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 3h4l.6 2.5 2 .9 2.2-1.4 2.8 2.8-1.4 2.2.9 2L23 12.5v3l-2.5.6-.9 2 1.4 2.2-2.8 2.8-2.2-1.4-2 .9L13.5 25h-3l-.6-2.5-2-.9-2.2 1.4-2.8-2.8 1.4-2.2-.9-2L1 15.4v-3l2.5-.6.9-2L3 7.6l2.8-2.8L8 6.2l2-.9z" transform="translate(2 0) scale(.83)"/>
+      <circle cx="12" cy="12" r="3.2"/>
+    </svg>
+  </button>
 </header>
 <main class="layout">
 <section class="panel active" id="home">
@@ -627,21 +633,21 @@ body{background:var(--paper);letter-spacing:0}
 <div class="section-head"><div><div class="eyebrow" id="puzzleBankStat">TACTICS TRAINING · 3,607 PUZZLES</div><h1>Tactics practice</h1></div><span class="section-stat" id="puzzleCount">Puzzle 1 of 3,607</span></div>
 <div class="puzzle-layout">
 
-<section class="card puzzle-card"><div class="puzzle-top"><span id="puzzleTurn">White to move</span><span class="puzzle-difficulty" id="puzzleDifficulty">900 · CLUB</span></div><div class="board-wrap"><div class="board-stage"><div class="board" id="puzzleBoard" role="group" aria-label="Puzzle chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="board-meta"><span>Drag to move or tap a piece</span><span id="puzzleScore">0 solved</span></div><div class="puzzle-actions"><button class="btn" id="puzzlePrevious">← Previous</button><button class="btn" id="puzzleReset">Reset puzzle</button><button class="btn" id="puzzleHint">Hint</button><button class="btn primary next-puzzle" id="puzzleNext">Skip puzzle &nbsp;→</button></div></section>
-<section class="card puzzle-packs" aria-label="Puzzle difficulty packs"><div class="puzzle-pack-heading"><div><h2>Choose your level</h2></div><div class="puzzle-pack-summary" id="puzzlePackSummary" aria-live="polite"></div></div><div class="puzzle-levels" id="puzzleLevelFilters" role="group" aria-label="Filter puzzles by difficulty"></div><div class="puzzle-pack-grid" id="puzzlePackGrid" role="group" aria-label="Puzzle packs"></div></section>
+<section class="card puzzle-card"><div class="puzzle-top"><span class="puzzle-turn-pill" id="puzzleTurn" data-turn="w">White to move</span><span class="puzzle-difficulty" id="puzzleDifficulty">900 · CLUB</span></div><div class="board-wrap"><div class="board-stage"><div class="board" id="puzzleBoard" role="group" aria-label="Puzzle chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="board-meta"><span>Drag to move or tap a piece</span><span id="puzzleScore">0 solved</span></div><div class="puzzle-actions"><button class="btn" id="puzzlePrevious">← Previous</button><button class="btn" id="puzzleReset">Reset puzzle</button><button class="btn" id="puzzleHint">Hint</button><button class="btn primary next-puzzle" id="puzzleNext">Skip puzzle &nbsp;→</button></div></section>
+<section class="card puzzle-packs" aria-label="Puzzle difficulty packs"><div class="puzzle-pack-heading"><div><h2>Choose your level</h2></div></div><div class="puzzle-levels" id="puzzleLevelFilters" role="group" aria-label="Filter puzzles by difficulty"></div><div class="puzzle-pack-grid" id="puzzlePackGrid" role="group" aria-label="Numbered puzzles"></div><div class="puzzle-number-pager" id="puzzleNumberPager"></div></section>
 <aside class="card puzzle-info" id="puzzleInfo"><div class="puzzle-info-head"><div class="eyebrow" id="puzzleTopic">COACHING · LICHESS PUZZLE</div><button class="btn" id="puzzleGuideToggle" type="button" aria-controls="puzzleInfoContent" aria-expanded="true">Hide guide</button></div><div class="puzzle-info-content" id="puzzleInfoContent"><h2 id="puzzleTitle">What to look for</h2><p id="puzzleDescription">Take a moment to scan the whole board. Look for checks, captures, and threats, then calculate the opponent’s strongest reply.</p><div class="puzzle-feedback" id="puzzleFeedback" aria-live="polite">Take your time. The opponent’s replies will play automatically.</div><a class="puzzle-source" id="puzzleSource" href="https://database.lichess.org/" target="_blank" rel="noreferrer">Lichess puzzle data · CC0 ↗</a></div></aside>
 </div>
 </section>
 
 <section class="panel" id="leaderboard">
-<div class="section-head"><div><div class="eyebrow">CLUB RANKINGS</div><h1>Leaderboard</h1><p>Rankings are based on solved puzzles.</p></div></div>
+<div class="section-head"><div><h1>Leaderboard</h1><p>Rankings are based on solved puzzles.</p></div></div>
 <section class="card" style="padding:18px;overflow-x:auto">
 <div id="leaderboardBody"><p style="color:var(--muted)">Loading rankings…</p></div>
 </section>
 </section>
 
 <section class="panel" id="settings">
-<div class="section-head"><div><div class="eyebrow">YOUR PREFERENCES</div><h1>Settings</h1></div></div>
+<div class="section-head"><div><h1>Settings</h1></div></div>
 <div class="settings-grid">
 <section class="card settings-card"><h2>Player profile</h2><p id="settingsProfileCopy">Sign in to save progress to your account and appear on the leaderboard.</p><div class="account-state"><div class="account-avatar" id="settingsAvatar">G</div><div class="account-copy"><strong id="accountName">Guest player</strong><span id="accountDescription">Saved in this browser</span></div></div><div class="data-actions" style="margin-top:12px"><button class="btn primary" type="button" id="openAccountFromSettings">Sign in / Account</button></div><div class="setup-note">Without an account, progress stays in this browser. Sign in with Google or email to sync across devices and join the leaderboard.</div></section>
 <section class="card settings-card"><h2>Display</h2><div class="theme-toggle"><div><strong>Dark mode</strong><span></span></div><label class="switch"><input id="darkModeToggle" type="checkbox" aria-label="Dark mode"><span class="switch-track"></span></label></div><div class="theme-toggle"><div><strong>Board sounds</strong><span>Play sounds during games.</span></div><label class="switch"><input id="boardSoundsToggle" type="checkbox" aria-label="Board sounds"><span class="switch-track"></span></label></div><div style="padding-top:15px"><strong style="font-size:14px">Color schemes</strong><div class="palette-list" id="paletteList">
@@ -682,12 +688,12 @@ body{background:var(--paper);letter-spacing:0}
 <dialog class="dialog" id="accountDialog" aria-labelledby="accountTitle">
 <div class="dialog-inner">
 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
-<div><div class="eyebrow">YOUR IQGAMBIT ACCOUNT</div><h2 id="accountTitle">Sign in</h2></div>
+<div><h2 id="accountTitle">Sign in</h2></div>
 <button class="btn small" type="button" id="closeAccount">Close</button>
 </div>
 <div id="accountSignedOut">
 <button class="btn primary" type="button" id="googleSignIn" style="width:100%;margin:6px 0 4px">Continue with Google</button>
-<button type="button" id="googleRedirect" style="display:block;width:100%;background:none;border:0;color:var(--quiet);font-size:12px;text-decoration:underline;cursor:pointer;padding:2px 0 6px">Trouble with the popup? Use full-page sign-in</button>
+<button type="button" id="googleRedirect" style="display:block;width:100%;background:none;border:0;color:var(--quiet);font-size:12px;text-decoration:underline;cursor:pointer;padding:2px 0 6px">Use full-page sign-in</button>
 <div style="text-align:center;color:var(--quiet);font-size:12px;margin:10px 0">or use email</div>
 <form id="emailAuthForm" style="display:grid;gap:10px">
 <input id="authEmail" type="email" placeholder="Email" autocomplete="email" required style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink)">
@@ -825,20 +831,17 @@ const puzzles = (window.IQGambitPuzzleBank || []).map(row => {
   const difficulty=rating<800?"BEGINNER":rating<1200?"DEVELOPING":rating<1600?"CLUB":rating<2000?"ADVANCED":rating<2400?"EXPERT":"MASTER";
   return {id,fen,moves:String(moveText).split(" "),rating,popularity,plays,themes,url,title:"Find the winning move",topic:motif.topic,difficulty,description:"A position from a real game. Find the strongest move and solve the full line; forced replies play automatically.",hint:motif.hint};
 }).filter(puzzle=>!puzzle.moves.some(move=>move.length===5&&move[4]!=="q"));
-const PUZZLE_PACK_COUNT=30;
+
 const puzzleDifficultyLevels=[
-  {name:"Beginner",min:0,max:800},{name:"Developing",min:800,max:1200},{name:"Club",min:1200,max:1600},
-  {name:"Advanced",min:1600,max:2000},{name:"Expert",min:2000,max:2400},{name:"Master",min:2400,max:Infinity}
+  {name:"Beginner",min:0,max:1200},{name:"Advanced",min:1200,max:2000},
+  {name:"Expert",min:2000,max:2400},{name:"Master",min:2400,max:Infinity}
 ];
-const puzzlePacks=puzzleDifficultyLevels.flatMap((tier,tierIndex)=>{
-  const start=puzzles.findIndex(item=>item.rating>=tier.min);
-  const end=tier.max===Infinity?puzzles.length:puzzles.findIndex(item=>item.rating>=tier.max);
-  const safeStart=start<0?puzzles.length:start,safeEnd=end<0?puzzles.length:end;
-  const count=Math.max(0,safeEnd-safeStart);
-  return Array.from({length:5},(_,packNumber)=>{
-    const packStart=safeStart+Math.floor(packNumber*count/5),packEnd=safeStart+Math.floor((packNumber+1)*count/5),items=puzzles.slice(packStart,packEnd);
-    return {index:tierIndex*5+packNumber,tierIndex,tier:tier.name,number:packNumber+1,start:packStart,end:packEnd,count:items.length,min:items[0]?.rating||tier.min,max:items[items.length-1]?.rating||tier.min};
-  });
+const PUZZLE_PACK_COUNT=puzzleDifficultyLevels.length;
+const puzzlePacks=puzzleDifficultyLevels.map((tier,index)=>{
+  const first=puzzles.findIndex(item=>item.rating>=tier.min);
+  const next=Number.isFinite(tier.max)?puzzles.findIndex(item=>item.rating>=tier.max):-1;
+  const start=first<0?puzzles.length:first,end=next<0?puzzles.length:next;
+  return {index,tierIndex:index,tier:tier.name,start,end,count:Math.max(0,end-start)};
 });
 const bootData = (() => {
   try {
@@ -909,20 +912,31 @@ let coachAudioGeneration = 0;
 let coachVoiceChoiceMade = false;
 let activeLesson = null;
 let lessonAnswer = null;
-const savedPuzzleIndex=Number(bootData.puzzleIndex);
-const starterPuzzleIndex=Math.max(0,puzzles.findIndex(item=>item.rating>=900));
-const savedPackProgress=bootData.puzzlePackProgress&&typeof bootData.puzzlePackProgress==="object"?bootData.puzzlePackProgress:{};
-const puzzlePackProgress={};
-puzzlePacks.forEach(pack=>{
-  const saved=bootData.puzzlePackVersion===2?Number(savedPackProgress[pack.index]):NaN;
-  const firstUnsolved=puzzles.findIndex((item,index)=>index>=pack.start&&index<pack.end&&!stats.solvedPuzzles.includes(item.id));
-  puzzlePackProgress[pack.index]=Number.isInteger(saved)&&saved>=pack.start&&saved<pack.end?saved:(firstUnsolved>=0?firstUnsolved:pack.start);
-});
+
 const puzzlePackForIndex=index=>Math.max(0,puzzlePacks.findIndex(pack=>index>=pack.start&&index<pack.end));
-const legacyPuzzleIndex=bootData.puzzlePackVersion===1&&Number.isInteger(savedPuzzleIndex)&&savedPuzzleIndex>=0&&savedPuzzleIndex<puzzles.length?savedPuzzleIndex:(stats.solvedPuzzles.length&&Number.isInteger(savedPuzzleIndex)&&savedPuzzleIndex>=0&&savedPuzzleIndex<puzzles.length?savedPuzzleIndex:starterPuzzleIndex);
-let puzzlePackIndex=bootData.puzzlePackVersion===2&&Number.isInteger(Number(bootData.puzzlePackIndex))?Math.min(PUZZLE_PACK_COUNT-1,Math.max(0,Number(bootData.puzzlePackIndex))):puzzlePackForIndex(legacyPuzzleIndex);
-let puzzleIndex=(bootData.puzzlePackVersion===2?puzzlePackProgress[puzzlePackIndex]:legacyPuzzleIndex)%Math.max(1,puzzles.length);
-let puzzleDifficultyIndex=puzzlePacks[puzzlePackIndex]?.tierIndex||0;
+function restorePuzzlePositions(data){
+  const solved=new Set(stats.solvedPuzzles),positions={};
+  for(const pack of puzzlePacks){
+    let first=pack.start;
+    while(first<pack.end&&solved.has(puzzles[first].id))first++;
+    positions[pack.index]=first<pack.end?first:pack.start;
+    const saved=Number(data.puzzlePackProgress?.[pack.index]);
+    if(data.puzzlePackVersion===3&&Number.isInteger(saved)&&saved>=pack.start&&saved<pack.end&&!solved.has(puzzles[saved].id))positions[pack.index]=saved;
+  }
+  const previous=Number(data.puzzleIndex);
+  if(data.puzzlePackVersion!==3&&Number.isInteger(previous)&&previous>=0&&previous<puzzles.length&&!solved.has(puzzles[previous].id)){
+    positions[puzzlePackForIndex(previous)]=previous;
+  }
+  return positions;
+}
+const puzzlePackProgress=restorePuzzlePositions(bootData);
+const previousPuzzle=Number(bootData.puzzleIndex);
+let puzzlePackIndex=Number.isInteger(previousPuzzle)&&previousPuzzle>=0&&previousPuzzle<puzzles.length?puzzlePackForIndex(previousPuzzle):0;
+if(bootData.puzzlePackVersion===3&&Number.isInteger(Number(bootData.puzzlePackIndex))&&Number(bootData.puzzlePackIndex)>=0&&Number(bootData.puzzlePackIndex)<PUZZLE_PACK_COUNT)puzzlePackIndex=Number(bootData.puzzlePackIndex);
+let puzzleIndex=puzzlePackProgress[puzzlePackIndex]||0;
+let puzzleDifficultyIndex=puzzlePackIndex;
+let puzzleNumberPage=0;
+const PUZZLES_PER_PAGE=60;
 let puzzleCoachHidden=bootData.puzzleCoachHidden===true;
 let puzzle = new Chess();
 let puzzleSelected = null;
@@ -970,44 +984,50 @@ function selectBot(key,announce=false){
 }
 function el(id){return document.getElementById(id)}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function nextUnsolvedInLevel(index,levelIndex=puzzlePackIndex){
+  const pack=puzzlePacks[levelIndex];if(!pack||!pack.count)return -1;
+  const solved=new Set(stats.solvedPuzzles);
+  for(let offset=1;offset<=pack.count;offset++){
+    const candidate=pack.start+((index-pack.start+offset)%pack.count+pack.count)%pack.count;
+    if(!solved.has(puzzles[candidate].id))return candidate;
+  }
+  return -1;
+}
 function renderPuzzlePacks(){
   const grid=el("puzzlePackGrid"),filters=el("puzzleLevelFilters");if(!grid||!filters)return;
-  filters.innerHTML=puzzleDifficultyLevels.map((tier,index)=>'<button class="puzzle-level'+(index===puzzleDifficultyIndex?' active':'')+'" type="button" data-puzzle-level="'+index+'" aria-pressed="'+(index===puzzleDifficultyIndex)+'">'+tier.name+'</button>').join("");
-  filters.querySelectorAll("[data-puzzle-level]").forEach(button=>button.addEventListener("click",()=>selectPuzzleLevel(Number(button.dataset.puzzleLevel))));
-  const visiblePacks=puzzlePacks.filter(pack=>pack.tierIndex===puzzleDifficultyIndex);
-  grid.innerHTML=visiblePacks.map(pack=>{
-    const solved=puzzles.slice(pack.start,pack.end).reduce((count,item)=>count+(stats.solvedPuzzles.includes(item.id)?1:0),0);
-    const active=pack.index===puzzlePackIndex;
-    return '<button class="puzzle-pack'+(active?' active':'')+(solved===pack.count?' complete':'')+'" type="button" data-puzzle-pack="'+pack.index+'" aria-pressed="'+active+'"><span class="pack-number">'+String(pack.number).padStart(2,'0')+'</span><span class="pack-rating">'+pack.min+'–'+pack.max+' rating</span><span class="pack-progress">'+solved+'/'+pack.count+' solved</span></button>'
+  const solved=new Set(stats.solvedPuzzles);
+  filters.innerHTML=puzzlePacks.map(pack=>{
+    const done=puzzles.slice(pack.start,pack.end).filter(item=>solved.has(item.id)).length;
+    return '<button class="puzzle-level'+(pack.index===puzzleDifficultyIndex?' active':'')+'" type="button" data-puzzle-level="'+pack.index+'" aria-pressed="'+(pack.index===puzzleDifficultyIndex)+'"><strong>'+pack.tier+'</strong><small>'+done.toLocaleString()+' done</small></button>';
   }).join("");
-  const selected=puzzlePacks[puzzlePackIndex];
-  const solved=selected?puzzles.slice(selected.start,selected.end).reduce((count,item)=>count+(stats.solvedPuzzles.includes(item.id)?1:0),0):0;
-  el("puzzlePackSummary").textContent=selected?selected.tier.toUpperCase()+" · PACK "+String(selected.number).padStart(2,"0")+" · "+selected.min+"–"+selected.max+" rating · "+solved+"/"+selected.count+" solved":"";
-  grid.querySelectorAll("[data-puzzle-pack]").forEach(button=>button.addEventListener("click",()=>selectPuzzlePack(Number(button.dataset.puzzlePack))));
+  filters.querySelectorAll("[data-puzzle-level]").forEach(button=>button.addEventListener("click",()=>selectPuzzleLevel(Number(button.dataset.puzzleLevel))));
+  const pack=puzzlePacks[puzzleDifficultyIndex];if(!pack)return;
+  const pages=Math.max(1,Math.ceil(pack.count/PUZZLES_PER_PAGE));
+  puzzleNumberPage=Math.max(0,Math.min(pages-1,puzzleNumberPage));
+  const start=puzzleNumberPage*PUZZLES_PER_PAGE,end=Math.min(pack.count,start+PUZZLES_PER_PAGE);
+  grid.innerHTML=Array.from({length:end-start},(_,offset)=>{
+    const number=start+offset+1,index=pack.start+number-1,done=solved.has(puzzles[index].id);
+    return '<button type="button" class="puzzle-number'+(index===puzzleIndex?' active':'')+(done?' complete':'')+'" data-puzzle-index="'+index+'" aria-label="Puzzle '+number+(done?', completed':'')+'" aria-pressed="'+(index===puzzleIndex)+'">'+number+(done?'<span aria-hidden="true">✓</span>':'')+'</button>';
+  }).join("");
+  grid.querySelectorAll("[data-puzzle-index]").forEach(button=>button.addEventListener("click",()=>loadPuzzle(Number(button.dataset.puzzleIndex))));
+
+  const pager=el("puzzleNumberPager");
+  pager.innerHTML=pages>1?'<button class="btn" type="button" data-page-step="-1" '+(puzzleNumberPage===0?'disabled':'')+' aria-label="Previous page">←</button><span>Page '+(puzzleNumberPage+1)+' of '+pages+'</span><button class="btn" type="button" data-page-step="1" '+(puzzleNumberPage===pages-1?'disabled':'')+' aria-label="Next page">→</button>':"";
+  pager.querySelectorAll("[data-page-step]").forEach(button=>button.addEventListener("click",()=>{puzzleNumberPage+=Number(button.dataset.pageStep);renderPuzzlePacks()}));
 }
 function selectPuzzleLevel(index){
-  if(!puzzleDifficultyLevels[index])return;
+  const pack=puzzlePacks[index];if(!pack||!pack.count)return;
   if(index===puzzleDifficultyIndex){renderPuzzlePacks();return}
-  puzzleDifficultyIndex=index;
-  const packs=puzzlePacks.filter(pack=>pack.tierIndex===index);
-  const pack=packs.find(item=>puzzles.slice(item.start,item.end).some(p=>!stats.solvedPuzzles.includes(p.id)))||packs[0];
-  renderPuzzlePacks();
-  if(pack)selectPuzzlePack(pack.index);
-}
-function selectPuzzlePack(index){
-  const pack=puzzlePacks[index];if(!pack)return;
-  puzzlePackIndex=index;
-  puzzleDifficultyIndex=pack.tierIndex;
   let target=puzzlePackProgress[index];
   if(!(target>=pack.start&&target<pack.end)||stats.solvedPuzzles.includes(puzzles[target]?.id)){
-    target=puzzles.findIndex((item,itemIndex)=>itemIndex>=pack.start&&itemIndex<pack.end&&!stats.solvedPuzzles.includes(item.id));
-    if(target<0)target=pack.start;
+    target=nextUnsolvedInLevel(pack.start-1,index);if(target<0)target=pack.start;
   }
   loadPuzzle(target);
 }
 function save(){
   try{
-    const data={lessons:stats.lessons,solvedPuzzles:stats.solvedPuzzles,puzzles:stats.puzzles,games:stats.games,wins:stats.wins,losses:stats.losses,draws:stats.draws,savedGames:savedGames,level:level,theme:theme,visualVersion:2,palette:palette,boardSoundsOn:boardSoundsOn,puzzleIndex:puzzleIndex,puzzlePackIndex:puzzlePackIndex,puzzlePackProgress:puzzlePackProgress,puzzlePackVersion:2,puzzleCoachHidden:puzzleCoachHidden,openingIndex:openingIndex,openingVariationIndex:openingVariationIndex,openingPly:openingPly,openingAdvanced:openingAdvanced,elo:elo};
+    const data={lessons:stats.lessons,solvedPuzzles:stats.solvedPuzzles,puzzles:stats.puzzles,games:stats.games,wins:stats.wins,losses:stats.losses,draws:stats.draws,savedGames:savedGames,level:level,theme:theme,visualVersion:2,palette:palette,boardSoundsOn:boardSoundsOn,puzzleIndex:puzzleIndex,puzzlePackIndex:puzzlePackIndex,puzzlePackProgress:puzzlePackProgress,puzzlePackVersion:3,puzzleCoachHidden:puzzleCoachHidden,openingIndex:openingIndex,openingVariationIndex:openingVariationIndex,openingPly:openingPly,openingAdvanced:openingAdvanced,elo:elo};
     localStorage.setItem(DATA_KEY,JSON.stringify(data));
     try{window.dispatchEvent(new CustomEvent("iqgambit:progress-saved",{detail:data}))}catch(error){}
   }catch(error){}
@@ -2111,8 +2131,9 @@ function loadPuzzle(index){
   clearTimeout(puzzleReplyTimer);puzzleReplyTimer=null;
   cancelMoveAnimations(puzzleBoard);
   let chosen=null;
-  for(let attempts=0;attempts<puzzles.length;attempts++){
-    const candidateIndex=((index+attempts)%puzzles.length+puzzles.length)%puzzles.length;
+  const requestedPack=puzzlePacks[puzzlePackForIndex(index)];
+  for(let attempts=0;attempts<requestedPack.count;attempts++){
+    const candidateIndex=requestedPack.start+((index-requestedPack.start+attempts)%requestedPack.count+requestedPack.count)%requestedPack.count;
     const candidate=puzzles[candidateIndex];
     let validation,validLine=false;
     try{
@@ -2132,12 +2153,14 @@ function loadPuzzle(index){
   }
   if(!chosen){el("puzzleFeedback").textContent="The puzzle bank could not load a playable position.";return}
   puzzlePackIndex=puzzlePackForIndex(puzzleIndex);
+  puzzleDifficultyIndex=puzzlePackIndex;
+  puzzleNumberPage=Math.floor((puzzleIndex-puzzlePacks[puzzlePackIndex].start)/PUZZLES_PER_PAGE);
   puzzlePackProgress[puzzlePackIndex]=puzzleIndex;
   puzzleSide=puzzle.turn();puzzleStep=1;puzzleSolutionSan=[];puzzleSelected=null;puzzleSolved=false;puzzleAnimating=false;puzzle.hints=[];
   el("puzzleBankStat").textContent="TACTICS TRAINING · "+puzzles.length.toLocaleString()+" PUZZLES";el("homePuzzleCount").textContent=puzzles.length.toLocaleString();
-  el("puzzleCount").textContent="Puzzle "+(puzzleIndex+1).toLocaleString()+" of "+puzzles.length.toLocaleString();
-  el("puzzleTopic").textContent=chosen.difficulty+" · PUZZLE "+(puzzleIndex+1).toLocaleString();
-  el("puzzleDifficulty").textContent=chosen.rating+" · "+chosen.difficulty;
+  el("puzzleCount").textContent="";
+  el("puzzleTopic").textContent=puzzlePacks[puzzlePackIndex].tier;
+  el("puzzleDifficulty").textContent="Puzzle "+(puzzleIndex-puzzlePacks[puzzlePackIndex].start+1).toLocaleString();
   el("puzzleTitle").textContent="What to look for";
   el("puzzleDescription").textContent=puzzleCoachingText(chosen);
   el("puzzleTurn").textContent=(puzzleSide==="w"?"White":"Black")+" to move";
@@ -2151,6 +2174,7 @@ function loadPuzzle(index){
 function drawPuzzle(){
   const active=puzzleSelected?puzzle.moves({square:puzzleSelected,verbose:true}).map(move=>move.to):[];
   renderBoard(puzzleBoard,puzzle,{orientation:puzzleSide==="w"?"white":"black",selected:puzzleSelected,active,last:lastMove(puzzle),hints:puzzle.hints||[],dragMoves:square=>!puzzleAnimating&&!puzzleSolved&&puzzle.turn()===puzzleSide?puzzle.moves({square:square,verbose:true}).map(move=>move.to):[],drop:puzzleDrop,click:puzzleClick});
+  el("puzzleTurn").dataset.turn=puzzle.turn();
   el("puzzleTurn").textContent=puzzleAnimating?"Playing the line…":(puzzleSide==="w"?"White":"Black")+" to move";
   el("puzzleScore").textContent=stats.puzzles+" solved";
 }
@@ -2192,8 +2216,9 @@ function continuePuzzleLine(){
       elo=Math.max(100,Math.round(elo+24*(1-expected)));
     }
     const pack=puzzlePacks[puzzlePackIndex];
-    const nextInPack=puzzles.findIndex((item,index)=>index>puzzleIndex&&index<pack.end&&!stats.solvedPuzzles.includes(item.id));
-    puzzlePackProgress[puzzlePackIndex]=nextInPack>=0?nextInPack:pack.start;
+
+    const nextInPack=nextUnsolvedInLevel(puzzleIndex);
+    puzzlePackProgress[puzzlePackIndex]=nextInPack>=0?nextInPack:puzzleIndex;
     renderPuzzlePacks();save();updateProgress();el("puzzleTopic").textContent="PUZZLE COMPLETE · "+target.topic;
     el("puzzleTitle").textContent="Why it worked";
     el("puzzleDescription").textContent=puzzleTakeaway(target);
@@ -2230,8 +2255,8 @@ function attemptPuzzleMove(from,to){
   puzzleAnimating=true;puzzleSelected=null;
   playPuzzlePly(puzzleLine[puzzleStep],continuePuzzleLine)
 }
-el("puzzlePrevious").onclick=()=>{if(puzzleIndex>0)loadPuzzle(puzzleIndex-1);else toast("You’re at the first puzzle in the bank.")};
-el("puzzleNext").onclick=()=>loadPuzzle(puzzleIndex+1);
+el("puzzlePrevious").onclick=()=>{const start=puzzlePacks[puzzlePackIndex].start;if(puzzleIndex>start)loadPuzzle(puzzleIndex-1);else toast("First puzzle in this level.")};
+el("puzzleNext").onclick=()=>{const next=nextUnsolvedInLevel(puzzleIndex);if(next>=0)loadPuzzle(next);else if(puzzlePackIndex<PUZZLE_PACK_COUNT-1)selectPuzzleLevel(puzzlePackIndex+1);else loadPuzzle(puzzlePacks[puzzlePackIndex].start)};
 el("puzzleReset").onclick=()=>loadPuzzle(puzzleIndex);
 el("puzzleGuideToggle").onclick=()=>{setPuzzleCoachHidden(!puzzleCoachHidden);save()};
 el("puzzleHint").onclick=()=>{
@@ -2250,7 +2275,7 @@ document.querySelectorAll("[data-palette-choice]").forEach(button=>button.onclic
 });
 el("exportDataBtn").onclick=()=>{
   save();
-  const data={product:"IQGambit",version:1,exportedAt:new Date().toISOString(),progress:{lessons:stats.lessons,solvedPuzzles:stats.solvedPuzzles,puzzles:stats.puzzles,games:stats.games,wins:stats.wins,losses:stats.losses,draws:stats.draws,elo:elo,savedGames:savedGames,level:level,puzzleIndex:puzzleIndex,puzzlePackIndex:puzzlePackIndex,puzzlePackProgress:puzzlePackProgress,puzzlePackVersion:2,puzzleCoachHidden:puzzleCoachHidden,theme:theme,palette:palette,boardSoundsOn:boardSoundsOn,openingIndex:openingIndex,openingVariationIndex:openingVariationIndex,openingPly:openingPly,openingAdvanced:openingAdvanced}};
+  const data={product:"IQGambit",version:1,exportedAt:new Date().toISOString(),progress:{lessons:stats.lessons,solvedPuzzles:stats.solvedPuzzles,puzzles:stats.puzzles,games:stats.games,wins:stats.wins,losses:stats.losses,draws:stats.draws,elo:elo,savedGames:savedGames,level:level,puzzleIndex:puzzleIndex,puzzlePackIndex:puzzlePackIndex,puzzlePackProgress:puzzlePackProgress,puzzlePackVersion:3,puzzleCoachHidden:puzzleCoachHidden,theme:theme,palette:palette,boardSoundsOn:boardSoundsOn,openingIndex:openingIndex,openingVariationIndex:openingVariationIndex,openingPly:openingPly,openingAdvanced:openingAdvanced}};
   const link=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
   link.href=url;link.download="iqgambit-progress.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Progress backup downloaded")
 };
@@ -2273,11 +2298,12 @@ el("importDataFile").onchange=async event=>{
     if(Number.isInteger(Number(p.openingPly)))openingPly=Math.max(0,Number(p.openingPly));
     if(typeof p.openingAdvanced==="boolean")openingAdvanced=p.openingAdvanced;
     if(Number.isFinite(Number(p.puzzleIndex)))puzzleIndex=Math.max(0,Number(p.puzzleIndex))%puzzles.length;
-    if(Number.isInteger(Number(p.puzzlePackIndex)))puzzlePackIndex=Math.min(PUZZLE_PACK_COUNT-1,Math.max(0,Number(p.puzzlePackIndex)));
-    if(p.puzzlePackVersion===2&&p.puzzlePackProgress&&typeof p.puzzlePackProgress==="object"){
-      puzzlePacks.forEach(pack=>{const saved=Number(p.puzzlePackProgress[pack.index]);if(Number.isInteger(saved)&&saved>=pack.start&&saved<pack.end)puzzlePackProgress[pack.index]=saved});
-      puzzleIndex=puzzlePackProgress[puzzlePackIndex];
-    }
+
+    const restored=restorePuzzlePositions(p);
+    Object.assign(puzzlePackProgress,restored);
+    if(p.puzzlePackVersion===3&&Number.isInteger(Number(p.puzzlePackIndex))&&Number(p.puzzlePackIndex)>=0&&Number(p.puzzlePackIndex)<PUZZLE_PACK_COUNT)puzzlePackIndex=Number(p.puzzlePackIndex);
+    else puzzlePackIndex=puzzlePackForIndex(puzzleIndex);
+    puzzleIndex=puzzlePackProgress[puzzlePackIndex];
     if(typeof p.puzzleCoachHidden==="boolean")puzzleCoachHidden=p.puzzleCoachHidden;
     setPuzzleCoachHidden(puzzleCoachHidden);
     applyPreferences();selectBot(level,false);rebuildOpeningPosition();drawOpeningPage();updateProgress();loadPuzzle(puzzleIndex);save();toast("Progress restored")

@@ -1,0 +1,15 @@
+
+/* Numbered puzzle library */
+body.iq-sunset #puzzles .puzzle-packs {min-width:0}
+body.iq-sunset #puzzles .puzzle-levels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;margin:14px 0!important}
+body.iq-sunset #puzzles .puzzle-level {display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px!important;min-height:54px!important}
+body.iq-sunset #puzzles .puzzle-level small {font-size:11px;font-weight:500;color:var(--muted)}
+body.iq-sunset #puzzles .puzzle-pack-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px!important;max-height:220px;overflow:auto;padding:2px}
+body.iq-sunset #puzzles .puzzle-number {position:relative;min-height:32px;padding:5px 2px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.06);color:var(--ink);font:600 12px/1.2 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}
+body.iq-sunset #puzzles .puzzle-number.active {border-color:var(--accent-strong);background:rgba(255,255,255,.2)}
+body.iq-sunset #puzzles .puzzle-number.complete {color:var(--accent-strong)}
+body.iq-sunset #puzzles .puzzle-number span {font-size:9px;margin-left:2px}
+body.iq-sunset #puzzles .puzzle-number-pager {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)}
+body.iq-sunset #puzzles .puzzle-number-pager:empty {display:none}
+body.iq-sunset #puzzles .puzzle-number-pager button {min-height:28px;padding:3px 9px}
+body.iq-sunset #puzzles .section-stat:empty {display:none}
