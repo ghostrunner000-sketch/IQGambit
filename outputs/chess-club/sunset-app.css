@@ -1,0 +1,207 @@
+/* IQGambit sunset interface */
+body.iq-sunset[data-theme][data-palette]{
+  --paper:#281d18!important;--surface:#35251e!important;--surface-2:#433025!important;
+  --ink:#fff1dd!important;--muted:#e3c7ad!important;--quiet:#c49f82!important;
+  --line:rgba(255,221,184,.2)!important;--accent:#e4ae76!important;--accent-strong:#ffd19b!important;
+  --accent-soft:#573a28!important;--accent-2:#e4ae76!important;--accent-2-strong:#ffd19b!important;
+  --on-accent:#352016!important;--board-light:#eed0a7!important;--board-dark:#946a49!important;
+  --shadow:none!important;--shadow-soft:none!important;color-scheme:dark;
+  background:#281d18!important;color:var(--ink)!important;
+}
+body.iq-sunset:has(#home.active){min-height:100svh;background:#513625!important;background-image:linear-gradient(180deg,rgba(43,25,16,.35),rgba(48,27,16,.22) 28%,rgba(43,24,14,.28) 62%,rgba(32,20,16,.52)),url('./assets/sunset-landscape.jpg')!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important;overflow-x:hidden}
+body.iq-sunset .topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;height:70px;padding:0 clamp(16px,3vw,48px);background:rgba(43,27,19,.78)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(18px)}
+body.iq-sunset:has(#home.active) .topbar{background:transparent!important;border:0!important;backdrop-filter:none}
+body.iq-sunset .brand{color:var(--ink)!important;gap:10px;justify-self:start}
+body.iq-sunset .brand-mark{background:#e8bb87!important;color:#392317!important;border:1px solid #f8d4a7;border-radius:8px!important}
+body.iq-sunset .brand-word{font:600 20px/1 'Segoe UI',Arial,sans-serif!important;letter-spacing:-.06em!important}
+body.iq-sunset .nav{position:static!important;display:flex!important;align-items:center;justify-content:center;gap:2px;width:auto!important;height:auto!important;padding:5px!important;border:1px solid var(--line)!important;border-radius:999px!important;background:rgba(58,36,25,.68)!important;backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,237,209,.15),0 4px 14px rgba(40,22,14,.18)!important;overflow:visible!important}
+body.iq-sunset .nav button{width:auto!important;height:34px!important;padding:0 clamp(10px,1.1vw,18px)!important;border:0!important;border-radius:999px!important;color:var(--muted)!important;background:transparent!important;font:500 13px/1 'Segoe UI',Arial,sans-serif!important;white-space:nowrap;transform:none!important}
+body.iq-sunset .nav button .icon,body.iq-sunset .nav button::after,body.iq-sunset .nav-abbr{display:none!important}
+body.iq-sunset .nav button.active{color:#fff1dd!important;background:rgba(255,214,161,.2)!important;box-shadow:inset 0 1px 0 rgba(255,239,213,.19)!important}
+body.iq-sunset .nav button:hover{color:#fff1dd!important;background:rgba(255,214,161,.12)!important}
+body.iq-sunset .top-actions{justify-self:end;gap:8px}
+body.iq-sunset #headerProgress{display:none!important}
+body.iq-sunset .profile-button{width:36px;height:36px;border:1px solid var(--line)!important;border-radius:50%!important;background:rgba(58,36,25,.58)!important;color:var(--ink)!important}
+body.iq-sunset .layout{width:100%!important;max-width:1500px;margin:0 auto!important;padding:clamp(20px,3vw,48px)!important}
+body.iq-sunset:has(#home.active) .layout{padding:0!important;max-width:none;min-height:calc(100svh - 70px);display:grid;place-items:center}
+body.iq-sunset #home.active{display:grid;place-items:center;width:100%;min-height:calc(100svh - 70px)}
+body.iq-sunset #home .sunset-hero{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:950px;padding:20px 20px 8vh}
+body.iq-sunset #home h1{font:300 clamp(52px,min(8vw,13vh),120px)/.99 'Segoe UI',Arial,sans-serif!important;letter-spacing:-.075em!important;color:#fff1dd!important;margin:0 0 24px;text-shadow:0 2px 25px rgba(50,24,12,.27)}
+body.iq-sunset #home h1 span{display:block;color:#ffd19a!important}
+body.iq-sunset #home .sunset-lead{max-width:470px;margin:0 0 30px;color:#fff0dd!important;font:400 clamp(15px,1.4vw,21px)/1.55 'Segoe UI',Arial,sans-serif!important;text-wrap:balance;text-shadow:0 1px 8px rgba(39,21,14,.48)}
+body.iq-sunset .sunset-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+body.iq-sunset .sunset-action,body.iq-sunset .btn.primary{min-height:46px;padding:11px 20px;border:1px solid #ffe2b6!important;border-radius:13px!important;background:#efc28c!important;color:#382318!important;font:600 14px/1.3 'Segoe UI',Arial,sans-serif!important;box-shadow:inset 0 1px 0 #ffe9c9,0 3px 0 #aa7043,0 8px 18px rgba(43,22,13,.25)!important;transition:transform .15s,box-shadow .15s}
+body.iq-sunset .sunset-action.secondary{background:rgba(70,42,28,.72)!important;color:#fff0dd!important;border-color:var(--line)!important;box-shadow:inset 0 1px 0 rgba(255,229,195,.22),0 3px 0 #422719,0 8px 18px rgba(43,22,13,.25)!important}
+body.iq-sunset .sunset-action:hover,body.iq-sunset .btn.primary:hover{transform:translateY(-2px)}
+body.iq-sunset .sunset-action:active,body.iq-sunset .btn.primary:active{transform:translateY(2px);box-shadow:inset 0 1px 3px rgba(45,23,12,.25)!important}
+body.iq-sunset .sunset-actions .icon{width:16px;height:16px;margin-left:8px}
+body.iq-sunset:has(#home.active) .site-footer{display:none!important}
+body.iq-sunset .panel:not(#home) .section-head{border-color:var(--line)!important}
+body.iq-sunset .panel:not(#home) .section-head h1,body.iq-sunset .panel:not(#home) h2,body.iq-sunset .panel:not(#home) h3{color:var(--ink)!important}
+body.iq-sunset .panel:not(#home) .card,body.iq-sunset .dialog-inner{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:14px!important}
+body.iq-sunset .panel:not(#home) .eyebrow{color:var(--accent)!important}
+body.iq-sunset .btn:not(.primary){background:var(--surface-2)!important;border-color:var(--line)!important;color:var(--ink)!important}
+@media(max-width:950px){body.iq-sunset .topbar{grid-template-columns:auto 1fr auto;gap:8px;padding:0 12px}body.iq-sunset .nav{justify-self:center}body.iq-sunset .nav button{padding:0 9px!important;font-size:12px!important}}
+@media(max-width:700px){body.iq-sunset .topbar{height:auto;grid-template-columns:1fr auto;padding:12px 10px;gap:10px}body.iq-sunset .nav{grid-column:1/-1;grid-row:2;width:100%!important;justify-content:space-between;gap:0;overflow-x:auto!important}body.iq-sunset .nav button{padding:0 7px!important;height:30px!important;font-size:11px!important}body.iq-sunset .top-actions{grid-column:2;grid-row:1}body.iq-sunset #home.active,body.iq-sunset:has(#home.active) .layout{min-height:calc(100svh - 108px)}body.iq-sunset #home .sunset-hero{padding-bottom:5vh}body.iq-sunset #home h1{font-size:clamp(45px,11vw,74px)!important}body.iq-sunset .sunset-action{padding:10px 14px;min-height:42px;font-size:13px!important}}
+@media(prefers-reduced-motion:reduce){body.iq-sunset *{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Keep the existing display preferences available in the study screens. */
+body.iq-sunset[data-theme][data-palette="ocean"]{--accent:#87b9cc!important;--accent-strong:#b2dce8!important;--accent-soft:#314953!important;--accent-2:#87b9cc!important;--board-light:#dce9e7!important;--board-dark:#66838a!important}
+body.iq-sunset[data-theme][data-palette="coral"]{--accent:#d7a1a0!important;--accent-strong:#f1c6c0!important;--accent-soft:#573b3c!important;--accent-2:#d7a1a0!important;--board-light:#f1d9cb!important;--board-dark:#a37370!important}
+body.iq-sunset[data-theme][data-palette="sunset"]{--accent:#eab66d!important;--accent-strong:#ffd19b!important;--accent-soft:#594027!important;--board-light:#f1d7aa!important;--board-dark:#a27a46!important}
+body.iq-sunset[data-theme="light"][data-palette]{--paper:#f5eadb!important;--surface:#fff6e9!important;--surface-2:#e9d8c4!important;--ink:#38271c!important;--muted:#6f5341!important;--quiet:#806751!important;--line:rgba(79,51,32,.2)!important;--accent:#9c5c32!important;--accent-strong:#80421e!important;--accent-soft:#eedac4!important;color-scheme:light}
+body.iq-sunset[data-theme="light"]:not(:has(#home.active)){background:var(--paper)!important;color:var(--ink)!important}
+body.iq-sunset[data-theme="light"]:not(:has(#home.active)) .topbar,body.iq-sunset[data-theme="light"]:not(:has(#home.active)) .nav{background:var(--surface)!important}
+body.iq-sunset .sq.light{background:var(--board-light)!important}
+body.iq-sunset .sq.dark{background:var(--board-dark)!important}
+body.iq-sunset[data-theme="light"] .nav button.active,body.iq-sunset[data-theme="light"] .nav button:hover{color:var(--ink)!important;background:var(--accent-soft)!important}
+body.iq-sunset[data-theme="light"]:has(#home.active){--ink:#fff1dd!important;--muted:#e3c7ad!important;--line:rgba(255,221,184,.2)!important;color-scheme:dark}
+body.iq-sunset[data-theme="light"]:has(#home.active) .nav button.active{color:#fff1dd!important;background:rgba(255,214,161,.2)!important}
+
+/* Keep the navigation and type sized to their contents. */
+body.iq-sunset:has(#home.active){background:#211915!important;padding:0;overflow-x:clip}
+body.iq-sunset:has(#home.active)::before{content:"";position:fixed;inset:clamp(8px,1.5vw,22px);border-radius:clamp(18px,2.5vw,36px);background:linear-gradient(180deg,rgba(43,25,16,.35),rgba(48,27,16,.22) 28%,rgba(43,24,14,.28) 62%,rgba(32,20,16,.52)),url('./assets/sunset-landscape.jpg') center / cover no-repeat;pointer-events:none;z-index:0}
+body.iq-sunset:has(#home.active)::after{content:"";position:fixed;inset:clamp(8px,1.5vw,22px);border:1px solid rgba(255,222,182,.3);border-radius:clamp(18px,2.5vw,36px);pointer-events:none;z-index:1}
+body.iq-sunset:has(#home.active) .topbar,body.iq-sunset:has(#home.active) .layout{position:relative;z-index:2}
+body.iq-sunset .topbar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);height:auto;min-height:70px;gap:16px;align-items:center}
+body.iq-sunset:has(#home.active) .topbar{padding:clamp(22px,3vw,48px) clamp(24px,4.5vw,72px) 0;min-height:0}
+body.iq-sunset .brand{display:inline-flex;align-items:center;justify-content:flex-start;gap:11px;min-width:0;width:max-content;max-width:100%}
+body.iq-sunset .brand-mark{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%!important;background:transparent!important;color:#ffdbad!important;border:1px solid #e8bb87;font-size:0!important}
+body.iq-sunset .brand-mark::after{content:"";width:11px;height:11px;background:#ffdbad;transform:rotate(45deg)}
+body.iq-sunset .brand-word{font:500 19px/1.2 'Segoe UI',Arial,sans-serif!important;letter-spacing:-.045em!important}
+body.iq-sunset .topbar .nav{grid-column:2;grid-row:1;display:flex!important;align-items:center;gap:3px;width:max-content!important;max-width:100%;padding:5px!important;justify-content:center;overflow:visible!important}
+body.iq-sunset .topbar .nav button{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;width:auto!important;min-width:0;height:auto!important;min-height:34px;padding:7px clamp(10px,1.15vw,19px)!important;font:500 clamp(12px,.95vw,14px)/1.2 'Segoe UI',Arial,sans-serif!important;letter-spacing:0!important;white-space:nowrap;box-sizing:border-box}
+body.iq-sunset .topbar .nav .nav-long{display:inline!important}
+body.iq-sunset:has(#home.active) .layout,body.iq-sunset:has(#home.active) #home.active{min-height:calc(100svh - clamp(75px,9vw,135px))}
+body.iq-sunset #home .sunset-hero{width:100%;padding:20px 24px 8vh;gap:0}
+body.iq-sunset #home h1{font-size:clamp(48px,min(8vw,13vh),120px)!important;line-height:.99!important;letter-spacing:-.065em!important}
+body.iq-sunset #home .sunset-lead{line-height:1.55!important;letter-spacing:0!important}
+body.iq-sunset #home .sunset-actions{align-items:center;gap:12px;max-width:100%}
+body.iq-sunset #home .sunset-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;height:auto;max-width:100%;padding:11px 20px!important;white-space:normal;line-height:1.3!important;text-align:center}
+body.iq-sunset #home .sunset-action .icon{flex:0 0 16px;margin:0}
+
+/* Feature screens retain their own layout with consistent text sizing. */
+body.iq-sunset .panel:not(#home){min-width:0;overflow-wrap:break-word}
+body.iq-sunset .panel:not(#home) :is(.play-grid,.side-stack,.puzzle-layout,.opening-workspace,.opening-content,.opening-study-grid,.opening-board-layout,.lesson-grid,.settings-grid,.community-grid,.controls,.puzzle-actions,.opening-controls,.moves-head,.game-heading,.player-line,.opponent-card-top,.section-head,.opening-overview-top,.puzzle-top,.lesson-card-top,.account-state,.saved-game-row)>*{min-width:0}
+body.iq-sunset .panel:not(#home) .section-head{align-items:flex-end;gap:16px;flex-wrap:wrap}
+body.iq-sunset .panel:not(#home) .section-head>div{flex:1 1 280px;min-width:0}
+body.iq-sunset .panel:not(#home) .section-head h1,body.iq-sunset .lesson-cover h1{font:500 clamp(30px,4vw,58px)/1.08 'Segoe UI',Arial,sans-serif!important;letter-spacing:-.045em!important;text-transform:none!important;overflow-wrap:break-word}
+body.iq-sunset .panel:not(#home) :is(h2,h3,h4){font-family:'Segoe UI',Arial,sans-serif!important;font-weight:600!important;line-height:1.25!important;letter-spacing:-.025em!important;overflow-wrap:break-word}
+body.iq-sunset .panel:not(#home) :is(p,li,.player-meta,.opponent-card-copy,.lesson-meta,.opening-note,.puzzle-feedback){line-height:1.5!important;letter-spacing:0!important;overflow-wrap:break-word}
+body.iq-sunset :is(.btn,.text-link,.back-link,.tab-action,.opening-explorer-link,.community-link){height:auto!important;min-height:36px;max-width:100%;white-space:normal!important;overflow-wrap:break-word;line-height:1.35!important;text-align:center;vertical-align:middle}
+body.iq-sunset .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px!important;font:600 13px/1.35 'Segoe UI',Arial,sans-serif!important;letter-spacing:0!important}
+body.iq-sunset .btn .icon,body.iq-sunset .btn svg{flex:0 0 auto}
+body.iq-sunset :is(.controls,.puzzle-actions,.opening-controls,.data-actions,.article-actions,.lesson-practice-actions){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+body.iq-sunset :is(.section-stat,.game-status,.rating,.opening-level,.puzzle-difficulty,.opening-count,.lesson-meta,.opponent-card-rating,.puzzle-pack-summary){display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;max-width:100%;height:auto;min-height:0;padding:5px 9px;white-space:normal!important;overflow-wrap:break-word;line-height:1.3!important;letter-spacing:0!important;font-size:12px!important;text-align:center;font-variant-numeric:tabular-nums}
+body.iq-sunset :is(.moves-head,.game-heading,.player-line,.opponent-card-top,.opening-overview-top,.puzzle-top,.block-head){flex-wrap:wrap;align-items:center;gap:8px}
+body.iq-sunset .club-account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:850px){
+  body.iq-sunset .topbar{grid-template-columns:minmax(0,1fr) auto}
+  body.iq-sunset .topbar .nav{grid-column:1/-1;grid-row:2;justify-self:center}
+  body.iq-sunset:has(#home.active) .topbar{padding:22px 22px 0;gap:12px}
+  body.iq-sunset .topbar .nav button{padding:7px 11px!important}
+  body.iq-sunset:has(#home.active) .layout,body.iq-sunset:has(#home.active) #home.active{min-height:calc(100svh - 120px)}
+}
+@media(max-width:480px){
+  body.iq-sunset .topbar .nav{gap:0;padding:3px!important;width:max-content!important}
+  body.iq-sunset .topbar .nav button{font-size:11px!important;padding:7px 7px!important;min-height:30px}
+  body.iq-sunset:has(#home.active) .topbar{padding:18px 14px 0}
+  body.iq-sunset #home .sunset-hero{padding:16px 18px 6vh}
+  body.iq-sunset #home h1{font-size:clamp(40px,11vw,58px)!important}
+  body.iq-sunset #home .sunset-action{font-size:12px!important;padding:10px 12px!important;min-height:40px}
+  body.iq-sunset .panel:not(#home) .section-head h1{font-size:30px!important}
+}
+body.iq-sunset [hidden]{display:none!important}
+body.iq-sunset[data-theme="dark"]:not(:has(#home.active)){background:linear-gradient(rgba(36,23,17,.88),rgba(36,23,17,.94)),url('./assets/sunset-landscape.jpg') center / cover fixed #281d18!important}
+body.iq-sunset[data-theme="dark"]:not(:has(#home.active)) .panel .card{background:rgba(49,33,25,.88)!important;backdrop-filter:blur(12px)}
+body.iq-sunset .panel:not(#home) :is(.section-head p,.lesson-card p,.puzzle-pack-heading p,.opening-intro-strip p,.side-card > p,.settings-card > p,#openingSummary){display:block!important}
+body.iq-sunset .panel:not(#home) .section-head p{max-width:64ch;margin:8px 0 0;font-size:15px;line-height:1.55!important;color:var(--muted)}
+body.iq-sunset .panel:not(#home) :is(.puzzle-levels,.lesson-card-top,.opening-overview-bottom,.opening-intro-actions){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+body.iq-sunset :is(.puzzle-level,.puzzle-pack,.opening-choice,.bot-choice,.palette-choice,.lesson-link){height:auto;min-height:36px;max-width:100%;white-space:normal!important;line-height:1.35!important;overflow-wrap:break-word}
+body.iq-sunset :is(.opening-choice,.bot-choice,.palette-choice,.community-link,.lesson-link){text-align:left!important}
+body.iq-sunset :is(.opening-choice,.bot-choice,.community-link,.saved-game-row)>*{min-width:0}
+body.iq-sunset .club-account-card{padding:20px;margin-bottom:16px}
+
+/* Landing page */
+body.iq-sunset:has(#home.active)::before{background:linear-gradient(180deg,rgba(48,27,18,.23),rgba(48,27,18,.13) 40%,rgba(32,20,16,.38)),url('./assets/sunset-landscape.jpg') center / cover no-repeat}
+body.iq-sunset:has(#home.active) .layout{display:block;min-height:0}
+body.iq-sunset #home.active{display:flex;justify-content:center;align-items:flex-start;min-height:calc(100svh - 100px);padding:clamp(70px,13vh,150px) 24px 32px}
+body.iq-sunset #home .landing-copy{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:900px}
+body.iq-sunset #home .landing-copy h1{font:300 clamp(50px,min(8.2vw,11.5vh),116px)/1.02 'Segoe UI',Arial,sans-serif!important;letter-spacing:-.065em!important;color:#fff3de!important;margin:0 0 20px;text-shadow:0 2px 22px rgba(61,32,17,.24)}
+body.iq-sunset #home .landing-copy h1 span{display:block;color:#ffce95!important}
+body.iq-sunset #home .landing-copy .sunset-lead{max-width:450px;font:400 clamp(15px,1.35vw,20px)/1.55 'Segoe UI',Arial,sans-serif!important;color:#fff1de!important;margin:0 0 26px;text-wrap:balance}
+body.iq-sunset #home .landing-copy .sunset-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+body.iq-sunset #home .landing-copy .sunset-action{min-height:48px;padding:12px 22px!important;border-radius:999px!important;font-size:14px!important;gap:10px}
+body.iq-sunset #home .landing-copy .sunset-action:not(.secondary){background:#f6d1a0!important;color:#352218!important;border-color:#ffe4bd!important;box-shadow:inset 0 1px 0 #fff1d8,0 3px 0 #a87348,0 8px 18px rgba(43,22,13,.24)!important}
+body.iq-sunset #home .landing-copy .sunset-action.secondary{background:rgba(62,37,25,.72)!important;color:#fff1de!important;border-color:rgba(255,222,183,.4)!important;box-shadow:inset 0 1px 0 rgba(255,232,199,.18),0 3px 0 rgba(49,27,17,.8),0 8px 18px rgba(43,22,13,.22)!important}
+body.iq-sunset:has(#home.active) .topbar .nav{padding:5px!important;background:rgba(56,36,25,.65)!important;border:1px solid rgba(255,224,184,.3)!important}
+body.iq-sunset:has(#home.active) .topbar .nav button.active{background:#f3d1a6!important;color:#38271b!important;box-shadow:inset 0 1px 0 #fff0d6,0 2px 5px rgba(45,25,15,.18)!important}
+@media(max-width:600px){body.iq-sunset #home.active{min-height:calc(100svh - 110px);padding:clamp(56px,12vh,110px) 15px 24px}body.iq-sunset #home .landing-copy h1{font-size:clamp(42px,11vw,70px)!important}body.iq-sunset #home .landing-copy .sunset-action{padding:10px 15px!important;min-height:42px;font-size:12px!important}}
+
+/* Minimal landing */
+body.iq-sunset:has(#home.active)::before,body.iq-sunset:has(#home.active)::after{inset:8px;border-radius:20px}
+body.iq-sunset:has(#home.active) .topbar{padding:22px 32px 0;gap:12px}
+body.iq-sunset #home.active{padding:clamp(48px,9vh,100px) 16px 24px;min-height:calc(100svh - 85px)}
+body.iq-sunset #home .landing-copy{gap:0}
+body.iq-sunset #home .landing-copy h1{font-size:clamp(42px,min(6.7vw,10vh),92px)!important;line-height:1.06!important;letter-spacing:-.06em!important;margin:0 0 22px}
+body.iq-sunset #home .landing-copy h1 span{display:inline}
+body.iq-sunset #home .landing-copy .sunset-actions{gap:0}
+body.iq-sunset #home .landing-copy .sunset-action{min-height:42px;padding:10px 19px!important;font-size:14px!important}
+body.iq-sunset:has(#home.active) .topbar .nav button.active{background:rgba(255,219,171,.22)!important;color:#fff3de!important;box-shadow:inset 0 1px 0 rgba(255,239,213,.18)!important}
+@media(max-width:600px){body.iq-sunset:has(#home.active) .topbar{padding:18px 12px 0}body.iq-sunset #home.active{padding:clamp(40px,9vh,85px) 12px 24px}body.iq-sunset #home .landing-copy h1{font-size:clamp(37px,9vw,58px)!important}}
+
+/* Dashboard contains only the scene and navigation. */
+html:has(body.iq-sunset #home.active),body.iq-sunset:has(#home.active){height:100%;height:100dvh;overflow:hidden!important;overscroll-behavior:none}
+body.iq-sunset:has(#home.active) .layout{display:none!important}
+body.iq-sunset:has(#home.active) .topbar{position:relative;z-index:2}
+@media(max-width:480px){body.iq-sunset:has(#home.active) .topbar .nav button{padding:7px 6px!important;font-size:10px!important}}
+
+/* The hero stays visible within the fixed dashboard viewport. */
+body.iq-sunset:has(#home.active) .layout{display:grid!important;place-items:center;position:relative;height:calc(100dvh - 95px);min-height:0!important;padding:0 16px 8vh!important;overflow:hidden}
+body.iq-sunset #home.active{display:grid!important;place-items:center;width:100%;height:100%;min-height:0!important;padding:0!important}
+body.iq-sunset #home .landing-copy h1{margin:0 0 22px;font-size:clamp(38px,min(7vw,10vh),96px)!important;line-height:1.08!important}
+@media(max-width:850px){body.iq-sunset:has(#home.active) .layout{height:calc(100dvh - 125px)}}
+
+/* Section IDs in the older styles set display on some inactive panels. */
+body.iq-sunset .layout > .panel:not(.active){display:none!important}
+body.iq-sunset:has(#home.active) .layout > .panel:not(#home){display:none!important}
+
+/* Consistent space between content and the edges of every feature panel. */
+body.iq-sunset .layout .panel .card{padding:clamp(16px,2vw,28px)!important;box-sizing:border-box;min-width:0}
+body.iq-sunset .layout .panel .card :is(h2,h3,h4){margin:0;line-height:1.25!important}
+body.iq-sunset .layout .panel .card :is(.game-heading,.moves-head,.puzzle-top,.opening-board-head,.opening-overview-top,.puzzle-pack-heading,.lesson-card-top){gap:12px;margin-bottom:14px;align-items:center}
+body.iq-sunset .layout .panel .card :is(.game-heading,.moves-head,.opening-overview-top) :is(h2,h3){margin:0}
+body.iq-sunset .layout .panel .side-card > p{margin:8px 0 14px;line-height:1.5!important}
+body.iq-sunset .layout .panel :is(.play-grid,.puzzle-layout,.opening-workspace,.opening-study-grid,.lesson-grid,.settings-grid,.community-grid,.side-stack){gap:clamp(14px,1.7vw,24px)}
+body.iq-sunset .layout .panel .opponent-card{padding:14px!important;margin-top:12px}
+body.iq-sunset .layout .panel :is(.player-line,.board-meta,.controls,.puzzle-actions,.opening-controls,.article-actions){gap:10px;margin-top:12px}
+body.iq-sunset .layout .panel .player-line{padding:8px 0}
+body.iq-sunset .layout .panel .board-wrap{margin:8px 0}
+body.iq-sunset .layout .panel .section-head{padding:0 0 16px!important;margin:0 0 22px!important}
+body.iq-sunset .dialog-inner{padding:clamp(18px,2.5vw,30px)!important}
+@media(max-width:600px){body.iq-sunset .layout .panel .card{padding:16px!important}body.iq-sunset .layout .panel :is(.play-grid,.puzzle-layout,.opening-workspace,.opening-study-grid,.lesson-grid,.settings-grid,.community-grid,.side-stack){gap:12px}}
+
+/* Feature screens share the dashboard's landscape and materials. */
+body.iq-sunset[data-theme="dark"]:not(:has(#home.active)){
+  background:linear-gradient(180deg,rgba(43,26,17,.48),rgba(36,22,15,.72) 45%,rgba(32,20,14,.82)),url('./assets/sunset-landscape.jpg') center / cover fixed #281d18!important;
+}
+body.iq-sunset:not(:has(#home.active))::after{content:"";position:fixed;inset:8px;border:1px solid rgba(255,222,182,.25);border-radius:20px;pointer-events:none;z-index:30}
+body.iq-sunset:not(:has(#home.active)) .topbar{width:calc(100% - 16px);margin:8px 8px 0;padding:0 clamp(18px,3vw,44px);min-height:62px;border:1px solid var(--line)!important;border-radius:16px;background:rgba(47,29,20,.66)!important;backdrop-filter:blur(22px)}
+body.iq-sunset:not(:has(#home.active)) .topbar .nav{background:rgba(56,36,25,.6)!important;border-color:rgba(255,224,184,.26)!important;box-shadow:inset 0 1px 0 rgba(255,239,213,.14)!important}
+body.iq-sunset:not(:has(#home.active)) .topbar .nav button.active{background:rgba(255,219,171,.22)!important;color:#fff3de!important;box-shadow:inset 0 1px 0 rgba(255,239,213,.18)!important}
+body.iq-sunset:not(:has(#home.active)) .layout{max-width:1480px;padding:clamp(24px,3.5vw,56px) clamp(24px,4vw,64px) 48px!important}
+body.iq-sunset .layout .panel:not(#home) .section-head{border:0!important;padding:0!important;margin:0 0 clamp(22px,3vw,42px)!important;align-items:flex-end}
+body.iq-sunset .layout .panel:not(#home) .section-head h1{font:400 clamp(34px,4.3vw,66px)/1.08 'Segoe UI',Arial,sans-serif!important;letter-spacing:-.06em!important;color:var(--ink)!important;margin:0}
+body.iq-sunset .layout .panel:not(#home) .section-head p{max-width:60ch;color:var(--muted)!important;font-size:clamp(14px,1.15vw,17px);margin:10px 0 0;line-height:1.55!important}
+body.iq-sunset .layout .panel:not(#home) .card{border-radius:20px!important;border:1px solid rgba(255,220,180,.22)!important;box-shadow:inset 0 1px 0 rgba(255,239,213,.07),0 8px 24px rgba(22,13,8,.13)!important}
+body.iq-sunset[data-theme="dark"] .layout .panel:not(#home) .card{background:rgba(47,30,21,.76)!important;backdrop-filter:blur(20px)}
+body.iq-sunset[data-theme="light"] .layout .panel:not(#home) .card{background:var(--surface)!important}
+body.iq-sunset .layout .panel:not(#home) .card :is(h2,h3,h4){font-weight:500!important;letter-spacing:-.035em!important}
+body.iq-sunset .layout .panel:not(#home) .card :is(.game-heading,.moves-head,.puzzle-top,.opening-board-head){border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+body.iq-sunset .layout .panel:not(#home) :is(.opponent-card,.opening-note,.puzzle-feedback,.opening-feedback){border:1px solid var(--line);border-radius:12px;background:rgba(255,221,180,.06)!important}
+body.iq-sunset .layout .panel:not(#home) :is(.btn,.puzzle-level,.puzzle-pack,.opening-choice,.bot-choice){border-radius:12px!important}
+body.iq-sunset .layout .panel:not(#home) .btn.primary{box-shadow:inset 0 1px 0 #ffe9c9,0 3px 0 #aa7043,0 8px 18px rgba(43,22,13,.2)!important}
+body.iq-sunset .layout .panel:not(#home) .board-stage{border-radius:10px;overflow:hidden}
+@media(max-width:850px){body.iq-sunset:not(:has(#home.active)) .topbar{padding:12px 14px;min-height:0}body.iq-sunset:not(:has(#home.active)) .layout{padding:22px 18px 36px!important}}
+@media(max-width:600px){body.iq-sunset:not(:has(#home.active)) .layout{padding:18px 14px 30px!important}body.iq-sunset .layout .panel:not(#home) .card{border-radius:15px!important}}
+

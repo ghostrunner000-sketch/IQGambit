@@ -1,0 +1,29 @@
+
+/* Open layouts */
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) .card,
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) :is(.learn-banner,.opening-intro-strip,.community-welcome,.opponent-card,.opening-note,.puzzle-feedback,.opening-feedback) {
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ border-radius:0!important;
+}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) .card{padding:0!important}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) .card :is(.game-heading,.moves-head,.puzzle-top,.opening-board-head,.opening-index-head,.opening-overview-top,.puzzle-pack-heading,.lesson-card-top,.lesson-cover-meta,.article-quiz,.opening-structure,.bot-picker-foot) {
+ border:0!important;box-shadow:none!important;padding-bottom:0!important;
+}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) :is(.play-grid,.puzzle-layout,.opening-workspace,.opening-study-grid,.lesson-grid,.settings-grid,.community-grid) {
+ gap:clamp(28px,4.5vw,72px)!important;align-items:start;
+}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) .side-stack{gap:clamp(28px,3.5vw,52px)!important}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) :is(.opponent-card,.opening-note,.puzzle-feedback,.opening-feedback){padding:0!important;margin-top:14px}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) :is(.side-card,.settings-card,.lesson-card,.puzzle-info,.opening-theory-card) > :is(h2,h3){margin:0 0 12px!important}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) .lesson-grid .lesson-card,
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) .settings-grid > *,
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) .community-grid > * {margin:0!important;min-width:0}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) :is(.opening-list,.move-list,.saved-games-list,.lesson-options) :is(button,.empty,.saved-game-item) {
+ border:0!important;box-shadow:none!important;
+}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) :is(.opening-list,.move-list,.saved-games-list){border:0!important}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) :is(.opening-list,.lesson-options) button{border-radius:10px!important}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) :is(.board-stage,.board){border-radius:10px;overflow:hidden}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) .section-head{margin-bottom:clamp(40px,5vw,80px)!important}
+@media(max-width:700px){body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) :is(.play-grid,.puzzle-layout,.opening-workspace,.opening-study-grid,.lesson-grid,.settings-grid,.community-grid){gap:28px!important}}

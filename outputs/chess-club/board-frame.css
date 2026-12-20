@@ -1,0 +1,20 @@
+
+/* Shared chessboard frame */
+body.iq-sunset .board-stage {
+ --frame-width:clamp(5px,.85vw,10px);
+ --frame-radius:clamp(13px,2.15vw,24px);
+ box-sizing:border-box!important;
+ border:1px solid color-mix(in srgb,var(--board-dark) 65%,#3b3028)!important;
+ border-radius:var(--frame-radius)!important;
+ background:color-mix(in srgb,var(--board-dark) 65%,#3b3028)!important;
+ overflow:hidden!important;
+ box-shadow:0 2px 6px rgba(34,25,20,.12)!important;
+}
+body.iq-sunset .board-stage .board {
+ inset:var(--frame-width)!important;
+ border:0!important;
+ border-radius:calc(var(--frame-radius) - var(--frame-width))!important;
+ overflow:hidden!important;box-shadow:none!important;
+}
+body.iq-sunset .board-stage .move-overlay {border-radius:0!important}
+body.iq-sunset .board-stage .coord {left:6px;bottom:4px}

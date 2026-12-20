@@ -1,0 +1,18 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+body.iq-sunset[data-typeface="manrope"]{--text-font:"Manrope","Segoe UI",sans-serif;--title-font:"Manrope","Segoe UI",sans-serif}
+body.iq-sunset[data-typeface="fraunces"]{--text-font:"DM Sans","Segoe UI",sans-serif;--title-font:"Fraunces",Georgia,serif}
+body.iq-sunset[data-typeface="space"]{--text-font:"Space Grotesk","Segoe UI",sans-serif;--title-font:"Space Grotesk","Segoe UI",sans-serif}
+body.iq-sunset[data-typeface="plex"]{--text-font:"IBM Plex Sans","Segoe UI",sans-serif;--title-font:"IBM Plex Sans","Segoe UI",sans-serif}
+body.iq-sunset[data-typeface]{font-family:var(--text-font)!important}
+body.iq-sunset[data-typeface] :is(button,input,select,textarea){font-family:var(--text-font)!important}
+body.iq-sunset[data-typeface] .topbar .brand,
+body.iq-sunset[data-typeface] .layout .panel :is(h1,h2,h3,h4),
+body.iq-sunset[data-typeface] #home .landing-copy h1{font-family:var(--title-font)!important}
+body.iq-sunset[data-typeface="fraunces"] .layout .panel :is(h1,h2,h3,h4){letter-spacing:-.035em!important}
+.typeface-picker{margin:22px 0 8px;display:grid;gap:10px}
+.typeface-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.typeface-option{display:flex;flex-direction:column;gap:5px;text-align:left;cursor:pointer;padding:14px!important;border:1px solid var(--line)!important;border-radius:12px;background:rgba(255,255,255,.07)!important;color:var(--ink)!important}
+.typeface-option[aria-pressed="true"]{background:rgba(255,255,255,.18)!important;border-color:var(--accent)!important}
+.typeface-option .type-sample{font-size:23px;line-height:1.25;letter-spacing:-.035em}
+.typeface-option small{font-size:12px;color:var(--muted)}

@@ -1,0 +1,61 @@
+/* Meadow theme */
+body.iq-sunset[data-theme][data-palette] {
+  --paper:#203329!important; --surface:#2b4132!important; --surface-2:#39523e!important;
+  --ink:#f2f4e6!important; --muted:#d0decc!important; --quiet:#adbfaa!important;
+  --line:rgba(220,238,209,.24)!important; --accent:#b5d295!important; --accent-strong:#d7e9b9!important;
+  --accent-soft:#3d593e!important; --accent-2:#c7dba9!important; --accent-2-strong:#d7e9b9!important;
+  --on-accent:#233724!important; --board-light:#e9e4cc!important; --board-dark:#748b68!important;
+  --glass-rim:rgba(228,244,215,.37); --glass-light:rgba(244,255,232,.4);
+  --glass-shadow:rgba(17,33,20,.25); --glass-panel:rgba(35,54,38,.63); --glass-control:rgba(94,125,81,.3);
+  background:#203329!important;
+}
+body.iq-sunset:has(#home.active){background:#26372a!important}
+body.iq-sunset:has(#home.active)::before {
+  background:linear-gradient(180deg,rgba(222,239,229,.18),rgba(210,232,210,.08) 45%,rgba(22,42,22,.2)),url('./assets/meadow-landscape.jpg') center / cover no-repeat;
+}
+body.iq-sunset:has(#home.active)::after{border-color:rgba(231,245,220,.48)}
+body.iq-sunset:has(#home.active) .topbar .brand{color:#293f30!important}
+body.iq-sunset:has(#home.active) .brand-mark{color:#35543a!important;border-color:#49664b!important}
+body.iq-sunset:has(#home.active) .brand-mark::after{background:#35543a}
+body.iq-sunset:has(#home.active) .topbar .nav {
+  background:linear-gradient(180deg,rgba(248,255,244,.55),rgba(213,232,211,.29))!important;
+  border-color:rgba(247,255,241,.78)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.86),inset 0 -2px 3px rgba(89,119,80,.21),0 5px 16px rgba(47,72,45,.18)!important;
+}
+body.iq-sunset:has(#home.active) .topbar .nav button{color:#304b35!important}
+body.iq-sunset:has(#home.active) .topbar .nav button.active{
+  background:linear-gradient(180deg,rgba(248,255,242,.72),rgba(170,199,158,.44))!important;
+  color:#203d26!important;box-shadow:inset 0 1px 0 #f8fff1,0 2px 5px rgba(48,75,43,.16)!important;
+}
+body.iq-sunset #home .landing-copy{transform:translateY(-17vh)}
+body.iq-sunset #home .landing-copy h1{color:#263e2c!important;text-shadow:0 1px 12px rgba(243,255,239,.6)}
+body.iq-sunset #home .landing-copy .sunset-action:not(.secondary),
+body.iq-sunset .layout .panel .btn.primary {
+  background:linear-gradient(180deg,#719164,#4d7046 65%,#3b5b36)!important;
+  color:#f6f8e8!important;border-color:#a7c396!important;
+  box-shadow:inset 0 1px 0 #c3dbb2,inset 0 -1px 0 rgba(32,58,29,.3),0 3px 0 #344e2d,0 8px 18px rgba(25,48,22,.2)!important;
+}
+body.iq-sunset[data-theme="dark"]:not(:has(#home.active)) {
+  background:linear-gradient(180deg,rgba(35,54,37,.45),rgba(29,47,31,.68) 45%,rgba(25,40,28,.8)),url('./assets/meadow-landscape.jpg') center / cover fixed #203329!important;
+}
+body.iq-sunset:not(:has(#home.active))::after{border-color:rgba(220,240,211,.3)}
+body.iq-sunset:not(:has(#home.active)) .topbar{background:rgba(34,53,37,.65)!important;border-color:var(--glass-rim)!important}
+body.iq-sunset:not(:has(#home.active)) .topbar .nav button.active{color:#f2f8e9!important}
+body.iq-sunset:not(:has(#home.active)) .topbar .nav{background:linear-gradient(180deg,rgba(224,243,210,.18),rgba(81,113,72,.22) 52%,rgba(205,231,187,.12))!important;border-color:rgba(224,245,210,.4)!important;box-shadow:inset 0 1px 1px rgba(246,255,234,.42),0 5px 14px rgba(21,40,22,.22)!important}
+body.iq-sunset:not(:has(#home.active)) .topbar .nav button.active{background:linear-gradient(180deg,rgba(220,241,201,.32),rgba(125,157,104,.2))!important;box-shadow:inset 0 1px 0 rgba(240,255,222,.5)!important}
+body.iq-sunset:not(:has(#home.active)) .brand-mark{border-color:#91ad7e!important;color:#b9d19e!important}
+body.iq-sunset:not(:has(#home.active)) .brand-mark::after{background:#b9d19e}
+body.iq-sunset[data-theme="dark"] .layout .panel:not(#home) .card{
+  background:linear-gradient(150deg,rgba(230,248,218,.12),rgba(111,143,98,.045) 45%,rgba(213,237,196,.06)),var(--glass-panel)!important;
+  border-color:var(--glass-rim)!important;
+}
+body.iq-sunset[data-theme="dark"] .layout .panel:not(#home) :is(.opponent-card,.opening-note,.puzzle-feedback,.opening-feedback){background:rgba(215,238,198,.08)!important;border-color:rgba(219,240,205,.25)!important}
+body.iq-sunset .layout .panel :is(.btn:not(.primary),.puzzle-level,.puzzle-pack,.opening-choice,.bot-choice,.palette-choice){
+  background:linear-gradient(165deg,rgba(227,247,211,.15),rgba(111,146,96,.09)),var(--glass-control)!important;
+  border-color:rgba(221,240,207,.32)!important;
+}
+body.iq-sunset[data-theme="dark"] .layout .panel :is(.puzzle-level.active,.puzzle-pack.active,.opening-choice.active,.bot-choice.active,.palette-choice.active){
+  background:linear-gradient(180deg,rgba(207,235,181,.3),rgba(103,144,83,.23))!important;border-color:rgba(221,243,203,.6)!important;
+}
+body.iq-sunset[data-theme="light"]:not(:has(#home.active)){--paper:#edf2e6!important;--surface:#f7faef!important;--surface-2:#dce8d3!important;--ink:#293d2b!important;--muted:#50654e!important;--quiet:#63765d!important;--line:rgba(58,85,48,.22)!important;--accent:#547449!important;--accent-strong:#37532e!important;background:var(--paper)!important}
+@media(max-width:600px){body.iq-sunset #home .landing-copy{transform:translateY(-15vh)}}

@@ -1,0 +1,9 @@
+
+body.iq-sunset[data-theme][data-palette]:has(#home.active) .topbar .brand,
+body.iq-sunset[data-theme][data-palette]:has(#home.active) .topbar .brand-word {
+ color:#244b3d!important;
+}
+body.iq-sunset[data-theme][data-palette]:has(#home.active) .topbar .brand-mark {
+ background:transparent!important;border:1.5px solid #244b3d!important;color:#244b3d!important;
+}
+body.iq-sunset[data-theme][data-palette]:has(#home.active) .topbar .brand-mark::after {background:#244b3d!important}

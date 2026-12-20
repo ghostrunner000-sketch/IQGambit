@@ -1,0 +1,11 @@
+
+body.iq-sunset[data-theme][data-palette] .topbar .brand-mark {
+ display:grid!important;place-items:center!important;
+ background:transparent!important;border:1.5px solid currentColor!important;
+ color:var(--ink)!important;border-radius:9px!important;
+ width:34px!important;height:34px!important;clip-path:none!important;
+}
+body.iq-sunset[data-theme][data-palette]:has(#home.active) .topbar .brand-mark {color:#244b3d!important}
+body.iq-sunset[data-theme][data-palette] .topbar .brand-mark::before,
+body.iq-sunset[data-theme][data-palette] .topbar .brand-mark::after {display:none!important}
+body.iq-sunset .topbar .brand-mark svg {width:23px;height:23px;display:block}

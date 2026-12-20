@@ -1,0 +1,72 @@
+/* IQGambit glass materials */
+body.iq-sunset {
+  --glass-rim: rgba(255, 230, 195, .36);
+  --glass-light: rgba(255, 244, 221, .38);
+  --glass-shadow: rgba(27, 16, 10, .23);
+  --glass-panel: rgba(51, 33, 23, .62);
+  --glass-control: rgba(125, 82, 52, .3);
+}
+
+/* Clear navigation with a lit upper edge and a softer lower rim. */
+body.iq-sunset:has(#home.active) .topbar .nav,
+body.iq-sunset:not(:has(#home.active)) .topbar .nav {
+  background: linear-gradient(180deg, rgba(255, 237, 207, .19), rgba(101, 64, 41, .23) 48%, rgba(255, 223, 178, .12)) !important;
+  border: 1px solid var(--glass-rim) !important;
+  box-shadow: inset 0 1px 1px var(--glass-light), inset 0 -2px 3px rgba(255, 221, 176, .16), 0 5px 14px var(--glass-shadow) !important;
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+}
+body.iq-sunset:has(#home.active) .topbar .nav button.active,
+body.iq-sunset:not(:has(#home.active)) .topbar .nav button.active {
+  background: linear-gradient(180deg, rgba(255, 235, 204, .32), rgba(194, 139, 93, .19)) !important;
+  color: #fff3df !important;
+  box-shadow: inset 0 1px 0 rgba(255, 247, 228, .53), inset 0 -1px 0 rgba(255, 223, 183, .2), 0 2px 5px rgba(44, 25, 15, .14) !important;
+}
+
+/* Frosted surfaces keep text readable against the landscape. */
+body.iq-sunset[data-theme="dark"] .layout .panel:not(#home) .card {
+  background: linear-gradient(150deg, rgba(255, 231, 196, .12), rgba(148, 97, 61, .045) 45%, rgba(255, 213, 160, .06)), var(--glass-panel) !important;
+  border: 1px solid var(--glass-rim) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 243, 219, .34), inset 0 -1px 2px rgba(255, 215, 161, .13), 0 10px 26px var(--glass-shadow) !important;
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
+}
+body.iq-sunset[data-theme="dark"] .layout .panel:not(#home) :is(.opponent-card, .opening-note, .puzzle-feedback, .opening-feedback) {
+  background: rgba(255, 221, 180, .08) !important;
+  border: 1px solid rgba(255, 224, 184, .23) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 243, 220, .15);
+}
+
+/* Beveled controls with a clear pressed state. */
+body.iq-sunset .layout .panel .btn:not(.primary),
+body.iq-sunset .layout .panel :is(.puzzle-level, .puzzle-pack, .opening-choice, .bot-choice, .palette-choice) {
+  background: linear-gradient(165deg, rgba(255, 230, 195, .15), rgba(161, 108, 69, .09)), var(--glass-control) !important;
+  border: 1px solid rgba(255, 225, 186, .32) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 243, 220, .25), inset 0 -1px 0 rgba(255, 213, 162, .1), 0 3px 8px rgba(32, 18, 10, .15) !important;
+}
+body.iq-sunset .layout .panel .btn.primary,
+body.iq-sunset #home .landing-copy .sunset-action:not(.secondary) {
+  background: linear-gradient(180deg, #ffe4bc, #efbf89 66%, #d99d63) !important;
+  color: #382317 !important;
+  border: 1px solid #ffe5c2 !important;
+  box-shadow: inset 0 1px 0 #fff3df, inset 0 -1px 0 rgba(132, 76, 36, .28), 0 3px 0 #a87348, 0 8px 18px rgba(43, 22, 13, .22) !important;
+}
+body.iq-sunset .layout .panel :is(.btn, .puzzle-level, .puzzle-pack, .opening-choice, .bot-choice, .palette-choice):active {
+  box-shadow: inset 0 2px 5px rgba(41, 23, 13, .26) !important;
+}
+body.iq-sunset[data-theme="dark"] .layout .panel :is(.puzzle-level.active, .puzzle-pack.active, .opening-choice.active, .bot-choice.active, .palette-choice.active) {
+  background: linear-gradient(180deg, rgba(255, 226, 184, .27), rgba(181, 121, 76, .23)) !important;
+  border-color: rgba(255, 229, 193, .6) !important;
+}
+body.iq-sunset .layout .panel .board-stage { border-radius: 10px; overflow: hidden; }
+body.iq-sunset .dialog-inner { border: 1px solid var(--glass-rim) !important; box-shadow: inset 0 1px 0 var(--glass-light), 0 16px 42px var(--glass-shadow) !important; }
+
+/* Light mode keeps the same material with darker text. */
+body.iq-sunset[data-theme="light"] .layout .panel:not(#home) .btn:not(.primary),
+body.iq-sunset[data-theme="light"] .layout .panel:not(#home) :is(.puzzle-level, .puzzle-pack, .opening-choice, .bot-choice, .palette-choice) {
+  background: linear-gradient(180deg, #fff8ed, #ebd9c4) !important;
+  border-color: rgba(104, 68, 42, .25) !important;
+}
+@media (prefers-reduced-transparency: reduce) {
+  body.iq-sunset[data-theme="dark"] .layout .panel:not(#home) .card { background: #38271e !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

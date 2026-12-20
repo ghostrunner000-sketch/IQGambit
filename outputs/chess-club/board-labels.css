@@ -1,0 +1,34 @@
+
+/* Readable board coordinates */
+body.iq-sunset .board .coord {
+ font:700 clamp(10px,2.15cqw,15px)/1 Arial,Helvetica,sans-serif!important;
+ letter-spacing:0!important;text-shadow:none!important;
+ -webkit-font-smoothing:auto!important;
+}
+body.iq-sunset .board .sq.light .coord {color:#372b22!important}
+body.iq-sunset .board .sq.dark .coord {color:#fff8e9!important}
+body.iq-sunset .board .coord.rank {top:4px!important;left:5px!important;bottom:auto!important;right:auto!important}
+body.iq-sunset .board .coord.file {bottom:4px!important;right:5px!important;top:auto!important;left:auto!important;text-transform:uppercase}
+/* Play board labels */
+body.iq-sunset[data-theme][data-palette] #play .player-line {
+ display:flex;align-items:center;gap:8px;max-width:min(100%,740px);margin:0 auto 10px!important;
+}
+body.iq-sunset[data-theme][data-palette] #play .player-line.bottom {margin:10px auto 0!important}
+body.iq-sunset[data-theme][data-palette] #play .player-meta {display:flex;align-items:baseline;gap:7px}
+body.iq-sunset[data-theme][data-palette] #play .player-meta b {font-size:16px!important;font-weight:600}
+body.iq-sunset[data-theme][data-palette] #play .player-meta .rating {
+ margin:0!important;padding:0!important;background:transparent!important;color:var(--muted)!important;
+ font-size:13px!important;font-weight:500;font-variant-numeric:tabular-nums;
+}
+body.iq-sunset #play .player-meta .rating:empty {display:none}
+body.iq-sunset[data-theme][data-palette] #play .player-line .game-status {
+ display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:5px 9px;
+ border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.08)!important;
+ color:var(--ink)!important;font-size:12px;font-weight:600;line-height:1.2;
+}
+body.iq-sunset #play .game-status::before {
+ content:"";width:12px;height:12px;flex:none;border-radius:3px;
+ background:#fff8e9;border:1px solid #766858;box-sizing:border-box;
+}
+body.iq-sunset #play .game-status[data-turn="b"]::before {background:#332b28;border-color:#b8a897}
+body.iq-sunset #play .game-heading:has(.coach-review-btn[hidden]) {display:none!important}

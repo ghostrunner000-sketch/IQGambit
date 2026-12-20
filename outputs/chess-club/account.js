@@ -203,7 +203,8 @@ function renderUI() {
   if (si) si.hidden = !signedIn;
 
   const displayName = signedIn ? ((userDoc && userDoc.username) || defaultUsername(currentUser)) : "";
-  const initial = (String(displayName).trim()[0] || "♙").toUpperCase();
+  const initial = (String(displayName).trim()[0] || "G").toUpperCase();
+  if (!initial || initial === "?") initial = "G";
 
   const btn = $("accountBtn");
   if (btn) {
@@ -213,7 +214,7 @@ function renderUI() {
 
   // Keep the Settings card in step with the real account state.
   const settingsAvatar = $("settingsAvatar");
-  if (settingsAvatar) settingsAvatar.textContent = signedIn ? initial : "♙";
+  if (settingsAvatar) settingsAvatar.textContent = signedIn ? initial : "G";
   setText("accountName", signedIn ? displayName : "Guest player");
   setText("accountDescription", signedIn
     ? (currentUser.email || "") + (currentUser.emailVerified ? " · synced to the cloud" : " · email not verified")
@@ -474,20 +475,21 @@ async function loadLeaderboard() {
       body.innerHTML = '<p style="color:var(--muted)">No ranked players yet. Create an account, verify your email, and solve a puzzle to appear here.</p>';
       return;
     }
-    let html = '<table style="width:100%;border-collapse:collapse;font-size:14px">' +
-      '<thead><tr style="text-align:left;color:var(--quiet);font-size:11px;text-transform:uppercase;letter-spacing:.08em">' +
-      '<th style="padding:9px 8px">#</th><th style="padding:9px 8px">Player</th>' +
-      '<th style="padding:9px 8px">IQGambit Elo</th><th style="padding:9px 8px">Chess.com Rapid</th>' +
-      '<th style="padding:9px 8px">Puzzles</th></tr></thead><tbody>';
+    let html = '<table class="lb-table">' +
+      '<thead><tr>' +
+      '<th>#</th><th>Player</th><th>IQGambit Elo</th>' +
+      '<th>Chess.com Rapid</th><th>Puzzles</th></tr></thead><tbody>';
     rows.forEach((u, i) => {
-      const rapid = u.chessComRapid != null ? String(u.chessComRapid) + (u.chessComVerified ? " ✓" : "") : "—";
-      const tag = u.chessComUsername ? ` <span style="color:var(--quiet);font-size:12px">@${esc(u.chessComUsername)}</span>` : "";
-      html += '<tr style="border-top:1px solid var(--line)">' +
-        `<td style="padding:9px 8px;font-weight:700">${i + 1}</td>` +
-        `<td style="padding:9px 8px">${esc(u.username)}${tag}</td>` +
-        `<td style="padding:9px 8px;font-weight:700">${num(u.elo) || 800}</td>` +
-        `<td style="padding:9px 8px">${esc(rapid)}</td>` +
-        `<td style="padding:9px 8px">${num(u.puzzlesSolved)}</td></tr>`;
+      const rapid = u.chessComRapid != null
+        ? esc(String(u.chessComRapid)) + (u.chessComVerified ? ' <span class="lb-verified" title="Ownership verified">verified</span>' : "")
+        : "&mdash;";
+      const tag = u.chessComUsername ? ` <span class="lb-handle">@${esc(u.chessComUsername)}</span>` : "";
+      html += "<tr>" +
+        `<td class="lb-rank">${i + 1}</td>` +
+        `<td class="lb-player">${esc(u.username)}${tag}</td>` +
+        `<td class="lb-elo">${num(u.elo) || 800}</td>` +
+        `<td>${rapid}</td>` +
+        `<td>${num(u.puzzlesSolved)}</td></tr>`;
     });
     html += "</tbody></table>";
     body.innerHTML = html;

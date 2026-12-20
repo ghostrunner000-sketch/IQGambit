@@ -1,0 +1,91 @@
+/* Dune theme */
+body.iq-sunset[data-theme][data-palette] {
+  --paper:#342d29!important; --surface:#423933!important; --surface-2:#524840!important;
+  --ink:#ffeace!important; --muted:#ead1b8!important; --quiet:#c7b29d!important;
+  --line:rgba(248,222,195,.24)!important; --accent:#d2bca6!important; --accent-strong:#f0d6bd!important;
+  --accent-soft:#584d44!important; --accent-2:#e0c8b0!important; --accent-2-strong:#f0d6bd!important;
+  --on-accent:#372f2b!important; --board-light:#e9e4cc!important; --board-dark:#8d7d6f!important;
+  --glass-rim:rgba(255,228,201,.37); --glass-light:rgba(255,241,212,.4);
+  --glass-shadow:rgba(34,28,26,.25); --glass-panel:rgba(55,47,42,.63); --glass-control:rgba(122,108,96,.3);
+  background:#342d29!important;
+}
+body.iq-sunset:has(#home.active){background:#39312c!important}
+body.iq-sunset:has(#home.active)::before {
+  background:linear-gradient(180deg,rgba(252,226,199,.18),rgba(242,216,190,.08) 45%,rgba(41,35,32,.2)),url('./assets/dune-landscape.jpg') center / cover no-repeat;
+}
+body.iq-sunset:has(#home.active)::after{border-color:rgba(255,230,203,.48)}
+body.iq-sunset:has(#home.active) .topbar .brand{color:#403731!important}
+body.iq-sunset:has(#home.active) .brand-mark{color:#524740!important;border-color:#65594f!important}
+body.iq-sunset:has(#home.active) .brand-mark::after{background:#524740}
+body.iq-sunset:has(#home.active) .topbar .nav {
+  background:linear-gradient(180deg,rgba(255,244,214,.55),rgba(243,217,191,.29))!important;
+  border-color:rgba(255,243,214,.78)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.86),inset 0 -2px 3px rgba(117,103,92,.21),0 5px 16px rgba(70,61,55,.18)!important;
+}
+body.iq-sunset:has(#home.active) .topbar .nav button{color:#4a403a!important}
+body.iq-sunset:has(#home.active) .topbar .nav button.active{
+  background:linear-gradient(180deg,rgba(255,243,214,.72),rgba(202,180,159,.44))!important;
+  color:#3a322d!important;box-shadow:inset 0 1px 0 #fff3d6,0 2px 5px rgba(72,63,56,.16)!important;
+}
+body.iq-sunset #home .landing-copy{transform:translateY(-17vh)}
+body.iq-sunset #home .landing-copy h1{color:#3d3530!important;text-shadow:0 1px 12px rgba(255,242,213,.6)}
+body.iq-sunset #home .landing-copy .sunset-action:not(.secondary),
+body.iq-sunset .layout .panel .btn.primary {
+  background:linear-gradient(180deg,#8f7f70,#6c5f54 65%,#574c44)!important;
+  color:#ffedd1!important;border-color:#c5b09b!important;
+  box-shadow:inset 0 1px 0 #e0c9b1,inset 0 -1px 0 rgba(55,47,43,.3),0 3px 0 #4c423b,0 8px 18px rgba(46,39,35,.2)!important;
+}
+body.iq-sunset[data-theme="dark"]:not(:has(#home.active)) {
+  background:linear-gradient(180deg,rgba(55,47,42,.45),rgba(48,40,37,.68) 45%,rgba(42,35,32,.8)),url('./assets/dune-landscape.jpg') center / cover fixed #342d29!important;
+}
+body.iq-sunset:not(:has(#home.active))::after{border-color:rgba(249,223,197,.3)}
+body.iq-sunset:not(:has(#home.active)) .topbar{background:rgba(54,46,42,.65)!important;border-color:var(--glass-rim)!important}
+body.iq-sunset:not(:has(#home.active)) .topbar .nav button.active{color:#ffecd0!important}
+body.iq-sunset:not(:has(#home.active)) .topbar .nav{background:linear-gradient(180deg,rgba(252,226,199,.18),rgba(110,97,86,.22) 52%,rgba(236,211,186,.12))!important;border-color:rgba(254,227,200,.4)!important;box-shadow:inset 0 1px 1px rgba(255,242,213,.42),0 5px 14px rgba(40,33,30,.22)!important}
+body.iq-sunset:not(:has(#home.active)) .topbar .nav button.active{background:linear-gradient(180deg,rgba(249,223,196,.32),rgba(155,137,121,.2))!important;box-shadow:inset 0 1px 0 rgba(255,238,210,.5)!important}
+body.iq-sunset:not(:has(#home.active)) .brand-mark{border-color:#ad9b89!important;color:#d4bea7!important}
+body.iq-sunset:not(:has(#home.active)) .brand-mark::after{background:#d4bea7}
+body.iq-sunset[data-theme="dark"] .layout .panel:not(#home) .card{
+  background:linear-gradient(150deg,rgba(255,231,204,.12),rgba(141,125,111,.045) 45%,rgba(243,218,192,.06)),var(--glass-panel)!important;
+  border-color:var(--glass-rim)!important;
+}
+body.iq-sunset[data-theme="dark"] .layout .panel:not(#home) :is(.opponent-card,.opening-note,.puzzle-feedback,.opening-feedback){background:rgba(245,219,193,.08)!important;border-color:rgba(248,222,196,.25)!important}
+body.iq-sunset .layout .panel :is(.btn:not(.primary),.puzzle-level,.puzzle-pack,.opening-choice,.bot-choice,.palette-choice){
+  background:linear-gradient(165deg,rgba(255,229,202,.15),rgba(143,127,112,.09)),var(--glass-control)!important;
+  border-color:rgba(249,223,196,.32)!important;
+}
+body.iq-sunset[data-theme="dark"] .layout .panel :is(.puzzle-level.active,.puzzle-pack.active,.opening-choice.active,.bot-choice.active,.palette-choice.active){
+  background:linear-gradient(180deg,rgba(238,213,188,.3),rgba(137,122,108,.23))!important;border-color:rgba(250,224,197,.6)!important;
+}
+body.iq-sunset[data-theme="light"]:not(:has(#home.active)){--paper:#ffe7cc!important;--surface:#fff0d3!important;--surface-2:#f4dbc1!important;--ink:#3d3530!important;--muted:#675b51!important;--quiet:#796b5f!important;--line:rgba(82,72,64,.22)!important;--accent:#716358!important;--accent-strong:#50463e!important;background:var(--paper)!important}
+@media(max-width:600px){body.iq-sunset #home .landing-copy{transform:translateY(-15vh)}}
+
+body.iq-sunset #home .landing-copy h1{color:#4b382b!important;text-shadow:0 1px 12px rgba(255,247,234,.7)}
+body.iq-sunset:has(#home.active) .topbar .brand,body.iq-sunset:has(#home.active) .topbar .nav button{color:#503d30!important}
+
+/* Clear glass controls */
+body.iq-sunset :is(.sunset-action,.btn,.topbar .nav,.topbar .nav button,.puzzle-level,.puzzle-pack,.opening-choice,.bot-choice,.palette-choice) {
+  background:rgba(255,255,255,.10)!important;
+  backdrop-filter:blur(9px) saturate(110%)!important;
+  -webkit-backdrop-filter:blur(9px) saturate(110%)!important;
+  border:1px solid rgba(255,255,255,.47)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.58),inset 0 -1px 1px rgba(77,60,48,.16),0 3px 9px rgba(55,42,33,.12)!important;
+}
+body.iq-sunset :is(.topbar .nav button,.sunset-action,.btn,.puzzle-level,.puzzle-pack,.opening-choice,.bot-choice,.palette-choice):is(.active,:hover) {
+  background:rgba(255,255,255,.22)!important;
+  border-color:rgba(255,255,255,.67)!important;
+}
+body.iq-sunset :is(.sunset-action,.btn,.topbar .nav button,.puzzle-level,.puzzle-pack,.opening-choice,.bot-choice,.palette-choice):active {
+  box-shadow:inset 0 1px 3px rgba(55,42,33,.22)!important;
+}
+body.iq-sunset :is(.sunset-action,.btn,.topbar .nav button,.puzzle-level,.puzzle-pack,.opening-choice,.bot-choice,.palette-choice):focus-visible {
+  outline:2px solid #92765e!important;outline-offset:3px;
+}
+body.iq-sunset:has(#home.active) #home .landing-copy .sunset-action:not(.secondary),
+body.iq-sunset .layout .panel .btn.primary {
+  color:#44372d!important;
+  background:rgba(255,255,255,.20)!important;
+}
+body.iq-sunset:not(:has(#home.active)) .layout .panel :is(.btn,.puzzle-level,.puzzle-pack,.opening-choice,.bot-choice,.palette-choice) {
+  color:var(--ink)!important;
+}

@@ -1,0 +1,47 @@
+
+/* Clear glass, shared across pages */
+body.iq-sunset[data-theme][data-palette]:has(#home.active) .topbar,
+body.iq-sunset[data-theme][data-palette]:not(:has(#home.active)) .topbar {
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ width:100%!important;margin:0!important;border-radius:0!important;
+}
+body.iq-sunset[data-theme][data-palette]:has(#home.active) .topbar .nav,
+body.iq-sunset[data-theme][data-palette]:not(:has(#home.active)) .topbar .nav {
+ background:rgba(255,255,255,.09)!important;
+ border:1px solid rgba(255,255,255,.32)!important;
+ border-radius:999px!important;
+ backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+ box-shadow:0 2px 6px rgba(35,27,22,.09)!important;
+ padding:5px!important;
+}
+body.iq-sunset[data-theme][data-palette]:has(#home.active) .topbar .nav button,
+body.iq-sunset[data-theme][data-palette]:not(:has(#home.active)) .topbar .nav button {
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body.iq-sunset[data-theme][data-palette]:has(#home.active) .topbar .nav button {color:#473b31!important}
+body.iq-sunset[data-theme][data-palette]:not(:has(#home.active)) .topbar .nav button {color:var(--ink)!important}
+body.iq-sunset[data-theme][data-palette]:has(#home.active) .topbar .nav button:is(.active,:hover),
+body.iq-sunset[data-theme][data-palette]:not(:has(#home.active)) .topbar .nav button:is(.active,:hover) {
+ background:rgba(255,255,255,.18)!important;box-shadow:none!important;
+}
+body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) :is(.side-card,.puzzle-info,.settings-card,.lesson-card,.opening-index,.opening-overview,.opening-board-card,.opening-theory-card,.puzzle-card,.puzzle-packs,.community-welcome,.lesson-sheet,.lesson-practice) {
+ background:rgba(255,255,255,.055)!important;
+ border-color:rgba(255,255,255,.20)!important;
+ box-shadow:none!important;
+ backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+}
+body.iq-sunset[data-theme="light"][data-palette] .layout .panel:not(#home) :is(.side-card,.puzzle-info,.settings-card,.lesson-card,.opening-index,.opening-overview,.opening-board-card,.opening-theory-card,.puzzle-card,.puzzle-packs,.community-welcome,.lesson-sheet,.lesson-practice) {
+ background:rgba(255,255,255,.20)!important;border-color:var(--line)!important;
+}
+body.iq-sunset[data-theme][data-palette] .layout .panel :is(.btn,.puzzle-level,.puzzle-pack,.opening-choice,.bot-choice,.palette-choice),
+body.iq-sunset[data-theme][data-palette]:has(#home.active) #home .landing-copy .sunset-action {
+ background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.30)!important;
+ box-shadow:none!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+}
+body.iq-sunset[data-theme][data-palette] .layout .panel :is(.btn,.puzzle-level,.puzzle-pack,.opening-choice,.bot-choice,.palette-choice):is(.active,:hover) {
+ background:rgba(255,255,255,.17)!important;box-shadow:none!important;
+}
+@media(prefers-reduced-transparency:reduce){
+ body.iq-sunset[data-theme][data-palette] .topbar .nav {backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}

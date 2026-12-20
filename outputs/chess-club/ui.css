@@ -1,0 +1,1319 @@
+/* IQGambit UI layer — loaded after theme.css and overrides it. */
+
+html body,
+html body[data-theme],
+html body[data-theme="light"],
+html body[data-theme="dark"],
+html body[data-palette] {
+  --font-display: "Bricolage Grotesque", sans-serif !important;
+  --font-ui: "Instrument Sans", sans-serif !important;
+  --font-mono: "Instrument Sans", sans-serif !important;
+
+  --paper: #0c0d0e !important;
+  --surface: #141517 !important;
+  --surface-2: #1b1d20 !important;
+  --ink: #f3f1ea !important;
+  --muted: #a3a49f !important;
+  --quiet: #83847f !important;
+  --line: #26282c !important;
+  --line-strong: #3b3e43 !important;
+
+  --accent: #ff5a36 !important;
+  --accent-strong: #ff7a5b !important;
+  --accent-soft: rgba(255, 90, 54, 0.12) !important;
+  --accent-2: #ff5a36 !important;
+  --on-accent: #140a07 !important;
+  --danger: #ff6f6f !important;
+
+  --board-light: #d8d3c6 !important;
+  --board-dark: #4b5a52 !important;
+
+  --radius: 3px !important;
+  --shadow: none !important;
+  --shadow-soft: none !important;
+
+  color-scheme: dark;
+}
+
+html body {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-ui) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+body * {
+  font-family: var(--font-ui) !important;
+}
+
+body h1,
+body h2,
+body h3,
+body h4,
+body .brand,
+body .footer-wordmark {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex: none;
+}
+
+/* ---------- Chrome ------------------------------------------------------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 64px;
+  padding: 0 clamp(16px, 4vw, 40px);
+  border-bottom: 1px solid var(--line) !important;
+  background: var(--paper) !important;
+  backdrop-filter: none !important;
+}
+
+.brand {
+  gap: 10px;
+  font-size: 19px;
+  letter-spacing: -0.03em !important;
+  color: var(--ink) !important;
+}
+
+.brand-mark {
+  width: 27px;
+  height: 27px;
+  border-radius: 2px !important;
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  font-family: var(--font-display) !important;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: none !important;
+}
+
+.nav {
+  gap: 0;
+}
+
+.nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  transition: color 0.15s;
+}
+
+.nav button .icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.75;
+}
+
+.nav button:hover {
+  color: var(--ink);
+  background: transparent;
+}
+
+.nav button.active {
+  color: var(--ink);
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--accent) !important;
+}
+
+.nav button.active .icon {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.nav-abbr {
+  display: none;
+}
+
+.top-actions {
+  gap: 8px;
+}
+
+.streak {
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--quiet) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+
+.profile-button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line) !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+
+.profile-button:hover {
+  border-color: var(--line-strong) !important;
+  background: var(--surface) !important;
+}
+
+.profile-button .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Layout and type --------------------------------------------- */
+
+.layout {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 40px) 72px;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 24px !important;
+  padding: 0 0 16px !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head h1 {
+  margin: 0;
+  font-size: clamp(30px, 4.4vw, 54px) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.045em !important;
+}
+
+.section-head p,
+.setting-footnote,
+.setup-note,
+.hero-sub,
+.home-card-copy,
+.home-section-heading p,
+.learn-banner,
+.learn-openings-callout,
+.start-recent > .empty,
+.puzzle-pack-heading p,
+.settings-card > p,
+.side-card > p,
+.saved-games-card > p,
+.community-welcome > p,
+.eyebrow,
+.section-stat,
+.puzzle-pack-summary,
+.progress-head .progress-copy span {
+  display: none !important;
+}
+
+.empty {
+  color: var(--quiet);
+  font-size: 13px;
+}
+
+/* ---------- Buttons, inputs, surfaces ------------------------------------ */
+
+.btn,
+button.btn {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  border-color: var(--ink) !important;
+  background: var(--surface) !important;
+}
+
+.btn.primary {
+  border-color: var(--accent) !important;
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+
+.btn.primary:hover {
+  border-color: var(--accent-strong) !important;
+  background: var(--accent-strong) !important;
+  color: var(--on-accent) !important;
+}
+
+.btn.small {
+  min-height: 32px;
+  padding: 0 11px;
+  font-size: 12px !important;
+}
+
+.btn .icon {
+  width: 15px;
+  height: 15px;
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 3px !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.text-link:hover {
+  color: var(--ink);
+}
+
+.text-link .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.card {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* ---------- Home start screen ------------------------------------------- */
+
+#home {
+  padding-top: 0;
+}
+
+.start {
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  min-height: min(72vh, 620px);
+  border-bottom: 1px solid var(--line);
+}
+
+.start-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px clamp(24px, 5vw, 64px) 48px 0;
+}
+
+.start h1 {
+  margin: 0 0 clamp(28px, 4vw, 44px);
+  font-size: clamp(76px, 11vw, 158px) !important;
+  font-weight: 600 !important;
+  line-height: 0.8 !important;
+  letter-spacing: -0.06em !important;
+}
+
+.start h1 span {
+  color: var(--accent);
+}
+
+.start-actions {
+  width: min(100%, 470px);
+  border-top: 1px solid var(--line);
+}
+
+.start-action {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display) !important;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.start-action .icon {
+  width: 19px;
+  height: 19px;
+  color: var(--muted);
+}
+
+.start-action > span:first-of-type {
+  flex: 1;
+}
+
+.start-action .meta {
+  font-family: var(--font-ui) !important;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--quiet);
+}
+
+.start-action.primary {
+  padding: 17px 16px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.start-action.primary .icon {
+  color: var(--on-accent);
+}
+
+.start-action.primary .go {
+  width: 18px;
+  height: 18px;
+}
+
+.start-action:not(.primary):hover {
+  color: var(--accent-strong);
+}
+
+.start-figure {
+  margin: 0;
+  min-height: 440px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.start-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08) brightness(0.82);
+}
+
+.start-recent {
+  padding: 28px 0 0;
+}
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.block-head h2 {
+  margin: 0;
+  font-size: 22px !important;
+}
+
+.saved-games-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.saved-games-list > * {
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 14px 0 !important;
+  box-shadow: none !important;
+}
+
+.saved-games-list .empty {
+  border-bottom: 0 !important;
+  padding: 16px 0 !important;
+}
+
+/* ---------- Play -------------------------------------------------------- */
+
+.play-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px !important;
+  gap: clamp(24px, 4vw, 48px) !important;
+  align-items: start !important;
+}
+
+.game-card {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.game-heading h2 {
+  font-size: 22px !important;
+}
+
+.side-stack {
+  gap: 0 !important;
+}
+
+.side-card {
+  border-top: 1px solid var(--line) !important;
+  padding: 18px 0 !important;
+}
+
+.side-card:first-child {
+  border-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.side-card h3,
+.side-title {
+  font-size: 15px !important;
+  letter-spacing: -0.01em !important;
+}
+
+.game-status,
+.rating,
+.lesson-done,
+.puzzle-difficulty,
+.puzzle-level,
+.opening-tag,
+.opening-level,
+.coach-eval-pill,
+.coach-grade,
+.coach-timeline-grade {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  font-family: var(--font-ui) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+}
+
+.game-status,
+.rating,
+.puzzle-difficulty {
+  color: var(--quiet) !important;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 2px !important;
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-ui) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+.player-line,
+.board-meta {
+  border-color: var(--line) !important;
+}
+
+.board {
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+
+.board-meta {
+  color: var(--quiet);
+  font-size: 12px;
+}
+
+.controls {
+  gap: 8px;
+}
+
+/* ---------- Puzzles: task first, level picker after --------------------- */
+
+#puzzles {
+  display: flex;
+  flex-direction: column;
+}
+
+#puzzles > .section-head { order: 0; }
+#puzzles > .puzzle-layout { order: 1; }
+#puzzles > .puzzle-packs { order: 2; }
+
+.puzzle-packs {
+  margin: 32px 0 0 !important;
+  padding: 20px 0 0 !important;
+  border-top: 1px solid var(--line) !important;
+}
+
+.puzzle-pack-heading h2 {
+  font-size: 17px !important;
+}
+
+.puzzle-pack-grid {
+  gap: 6px !important;
+}
+
+.puzzle-pack {
+  border: 1px solid var(--line) !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  min-height: 56px;
+}
+
+.puzzle-pack.active {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+.puzzle-pack:hover {
+  transform: none !important;
+  border-color: var(--line-strong) !important;
+  box-shadow: none !important;
+}
+
+.pack-number {
+  font-size: 15px !important;
+}
+
+.pack-rating,
+.pack-progress {
+  font-size: 10px !important;
+  color: var(--quiet) !important;
+}
+
+.puzzle-card,
+.puzzle-info {
+  padding: 0 !important;
+}
+
+.puzzle-layout {
+  gap: clamp(20px, 3vw, 36px) !important;
+}
+
+.puzzle-feedback {
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  padding: 14px 0 0 !important;
+}
+
+/* ---------- Learn and openings ----------------------------------------- */
+
+.lesson-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 clamp(24px, 4vw, 48px) !important;
+  border-top: 1px solid var(--line);
+}
+
+.lesson-card {
+  min-height: 0 !important;
+  padding: 18px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.lesson-card:hover {
+  transform: none !important;
+  border-color: var(--line) !important;
+}
+
+.lesson-icon {
+  display: none !important;
+}
+
+.lesson-card h3 {
+  font-size: 19px !important;
+}
+
+.lesson-card p {
+  color: var(--muted) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+.opening-choice {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  border-radius: 3px !important;
+  border-color: transparent !important;
+}
+
+.opening-choice-mark {
+  display: none !important;
+}
+
+.opening-choice.active {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+.opening-choice-mark {
+  border-radius: 2px !important;
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-ui) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+.opening-choice.active .opening-choice-mark {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+
+.opening-note,
+.opening-feedback,
+.opening-intro-strip,
+.opening-move-chip {
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+
+.opening-note {
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+}
+
+/* ---------- Community and settings ------------------------------------- */
+
+.community-grid {
+  grid-template-columns: 1fr !important;
+  gap: 0 !important;
+  border: 0 !important;
+}
+
+.community-welcome,
+.community-quick {
+  padding: 20px 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.community-mark {
+  display: none !important;
+}
+
+.community-welcome h2 {
+  font-size: 26px !important;
+}
+
+.community-link {
+  border-radius: 3px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  background: transparent !important;
+  padding: 14px 0 !important;
+}
+
+.community-link:hover {
+  background: transparent !important;
+}
+
+.community-link-icon {
+  display: none !important;
+}
+
+.settings-grid {
+  gap: 0 clamp(24px, 4vw, 48px) !important;
+}
+
+.settings-card {
+  padding: 20px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.settings-card h2 {
+  font-size: 19px !important;
+}
+
+.account-state,
+.palette-choice,
+.theme-toggle,
+.data-actions {
+  border-color: var(--line) !important;
+}
+
+.account-state,
+.palette-choice {
+  border-radius: 3px !important;
+  background: transparent !important;
+}
+
+.palette-choice.active {
+  border-color: var(--accent) !important;
+}
+
+.switch-track {
+  border-radius: 2px !important;
+}
+
+/* The palette picker and light-mode switch no longer describe this design. */
+.theme-toggle:has(#darkModeToggle),
+.settings-card div:has(#paletteList) {
+  display: none !important;
+}
+
+/* Remove decorative glyph blocks; icons are SVG only. */
+.opening-intro-mark,
+.coach-review-mark,
+.community-mark,
+.progress-icon,
+.lesson-icon {
+  display: none !important;
+}
+
+.opening-intro-strip p {
+  display: none !important;
+}
+
+#flipBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#flipBtn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+#flipBtn:hover {
+  color: var(--ink);
+}
+
+.controls .btn .icon {
+  margin-right: 5px;
+}
+
+.promotion-options span {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+}
+
+.promotion-options button {
+  border: 1px solid var(--line) !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+
+.promotion-options button:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+.account-avatar {
+  border-radius: 2px !important;
+  font-family: var(--font-display) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+.coach-audio-details > summary::before {
+  content: none !important;
+}
+
+/* ---------- Leaderboard ------------------------------------------------- */
+
+.leaderboard-table,
+table {
+  border-color: var(--line) !important;
+}
+
+th {
+  color: var(--quiet) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+td,
+th {
+  border-bottom: 1px solid var(--line) !important;
+  padding: 12px 10px !important;
+}
+
+tbody tr:hover {
+  background: var(--surface) !important;
+}
+
+.lb-verified {
+  margin-left: 4px;
+  color: var(--quiet);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Dialogs ----------------------------------------------------- */
+
+.dialog {
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 5px !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72) !important;
+  backdrop-filter: none !important;
+}
+
+.dialog-inner h2,
+.coach-head h2,
+.coach-review-titlecopy h2 {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.bot-choice,
+.bot-choice-mark,
+.coach-audio-details,
+.coach-timeline-row,
+.coach-summary,
+.promotion-options button {
+  border-radius: 3px !important;
+}
+
+.bot-choice.active {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Footer ------------------------------------------------------ */
+
+.site-footer {
+  margin: 64px 0 0 !important;
+  padding: 22px 0 28px !important;
+  border-top: 1px solid var(--line) !important;
+}
+
+.footer-inner {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+}
+
+.footer-wordmark {
+  font-size: 16px !important;
+  color: var(--ink);
+}
+
+.footer-wordmark span {
+  color: var(--muted);
+}
+
+.footer-links,
+.footer-credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-links button,
+.footer-credits a {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.footer-links button:hover,
+.footer-credits a:hover {
+  color: var(--ink);
+}
+
+.footer-credits {
+  gap: 14px;
+}
+
+.footer-credits a {
+  color: var(--quiet);
+  font-size: 11.5px;
+}
+
+/* ---------- Responsive -------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .topbar {
+    height: 56px;
+    grid-template-columns: 1fr auto !important;
+    padding: 0 14px !important;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+
+  .nav {
+    position: fixed;
+    z-index: 40;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    min-height: 58px;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 4px env(safe-area-inset-bottom) !important;
+    border-top: 1px solid var(--line) !important;
+    background: var(--paper) !important;
+    overflow: visible;
+  }
+
+  .nav button {
+    flex: 1 1 0;
+    height: 56px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 0 2px;
+    border-radius: 0;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .nav button .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .nav button.active {
+    box-shadow: inset 0 2px 0 var(--accent) !important;
+  }
+
+  .nav-long {
+    display: none;
+  }
+
+  .nav-abbr {
+    display: inline;
+  }
+
+  .streak {
+    display: none !important;
+  }
+
+  .layout {
+    padding: 24px 16px calc(84px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .start {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .start-main {
+    padding: 20px 0 24px;
+  }
+
+  .start h1 {
+    font-size: clamp(64px, 18vw, 104px) !important;
+    margin-bottom: 26px;
+  }
+
+  .start-actions {
+    width: 100%;
+  }
+
+  .start-action {
+    font-size: 18px;
+    padding: 14px 2px;
+  }
+
+  .start-figure {
+    order: -1;
+    min-height: 200px;
+    margin-bottom: 24px;
+  }
+
+  .start-figure img {
+    height: 200px;
+  }
+
+  .section-head h1 {
+    font-size: clamp(28px, 8vw, 40px) !important;
+  }
+
+  .play-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  .lesson-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .puzzle-pack-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  .footer-inner {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 430px) {
+  .section-head {
+    gap: 12px;
+  }
+
+  .puzzle-pack-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .saved-games-list > * {
+    padding: 12px 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- Refinement: one family, flatter, tighter -------------------- */
+
+html body,
+body * {
+  font-family: var(--font-display) !important;
+  text-shadow: none !important;
+}
+
+html body {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.45;
+  background: #0b0c0d !important;
+}
+
+body p,
+body li,
+body label,
+body td,
+body th,
+body small,
+body span,
+body button,
+body input,
+body select,
+body textarea {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+body h1,
+body h2,
+body h3,
+body h4,
+.section-head h1,
+.start h1 {
+  font-weight: 700 !important;
+  letter-spacing: -0.045em !important;
+}
+
+/* No glow, no depth tricks. */
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.btn,
+.start-action,
+.nav button,
+.profile-button,
+.puzzle-pack,
+.opening-choice,
+.bot-choice,
+.saved-game-row .btn,
+.palette-choice,
+.switch-track,
+.dialog,
+.card,
+.side-card,
+.game-card,
+.puzzle-card,
+.board,
+.account-state {
+  box-shadow: none !important;
+}
+
+.btn.primary,
+.start-action.primary {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: #0b0c0d !important;
+}
+
+.btn.primary:hover,
+.start-action.primary:hover {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: #0b0c0d !important;
+}
+
+.start-action.primary .icon,
+.start-action.primary .go,
+.btn.primary .icon {
+  color: inherit !important;
+}
+
+.btn:focus-visible,
+.nav button:focus-visible,
+.profile-button:focus-visible,
+.start-action:focus-visible,
+.text-link:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px !important;
+}
+
+.nav button { font-size: 14px !important; font-weight: 600 !important; }
+.btn { font-size: 14px !important; font-weight: 650 !important; letter-spacing: 0 !important; }
+
+.start h1 {
+  font-size: clamp(52px, 6.4vw, 88px) !important;
+  line-height: 0.88 !important;
+  margin-bottom: 28px !important;
+}
+.start-action { font-size: 22px !important; font-weight: 600 !important; }
+.start-action .meta { font-size: 13px !important; font-weight: 600 !important; color: var(--muted) !important; }
+
+.section-head h1 {
+  font-size: clamp(34px, 4.2vw, 52px) !important;
+  line-height: 0.94 !important;
+}
+.section-head { margin-bottom: 20px !important; padding-bottom: 14px !important; }
+
+/* Full-width rules, no random stops. */
+.section-head, .start, .start-recent, .start-actions, .saved-games-list, .lesson-grid, .settings-grid, .play-grid, .puzzle-layout, .community-grid, .puzzle-packs, .opening-workspace, .block-head, .footer-inner { width: 100% !important; }
+
+.start-recent { padding-top: 24px; }
+.block-head { padding-bottom: 12px; margin-bottom: 0; border-bottom: 1px solid var(--line); }
+.block-head h2 { font-size: 24px !important; font-weight: 700 !important; }
+.saved-games-list { border-top: 0 !important; }
+.saved-game-row, .saved-games-list > div {
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 14px 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+.saved-game-copy { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.saved-game-copy strong { font-size: 16px !important; font-weight: 650 !important; color: var(--ink) !important; }
+.saved-game-copy small, #moveCount, #savedGamesCount, #openingIndexCount, .section-stat, .puzzle-source, .lesson-meta { font-size: 13px !important; font-weight: 550 !important; color: var(--muted) !important; }
+.saved-game-actions { display: flex !important; gap: 8px !important; justify-content: flex-end !important; flex-wrap: nowrap; }
+.saved-game-actions .btn { min-width: 72px; }
+
+/* Leaderboard full width, clean lines. */
+#leaderboard .card { padding: 0 !important; border: 0 !important; overflow: visible !important; }
+.lb-table { width: 100% !important; table-layout: fixed; border-collapse: collapse; }
+.lb-table th, .lb-table td {
+  padding: 13px 12px !important;
+  border-bottom: 1px solid var(--line) !important;
+  font-size: 14px !important;
+  font-weight: 550 !important;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lb-table th { font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.06em !important; text-transform: uppercase; color: var(--muted) !important; }
+.lb-table th:first-child, .lb-table td:first-child { width: 52px; padding-left: 0 !important; }
+.lb-table th:nth-child(2), .lb-table td:nth-child(2) { width: 34%; }
+.lb-table th:last-child, .lb-table td:last-child { width: 90px; text-align: right; padding-right: 0 !important; }
+
+/* Remove instructional/descriptive clutter. */
+#boardTip, .board-meta > span:first-child, .lesson-board-tip, .opening-board-tip, #lessonPracticePrompt, #puzzleDescription, #puzzleGuideToggle, #openingSummary, .opening-intro-strip strong, .engine-credit, .lesson-card p, .player-meta small, .coach-review-disclaimer, .side-card > p, .settings-card > p, #settingsProfileCopy, .setup-note, .section-head p, .puzzle-pack-heading p, .opening-intro-strip p, .learn-banner, .learn-openings-callout, .community-mark, .opening-intro-mark, .progress-icon, .lesson-icon, .coach-review-mark, .eyebrow, #puzzleTopic, #puzzleBankStat, .section-stat { display: none !important; }
+
+.side-card h3, .side-title { margin-bottom: 10px !important; }
+.opening-index-head h2, .puzzle-pack-heading h2 { margin-bottom: 0 !important; }
+
+/* Smooth, precise interactions. */
+.btn, .nav button, .start-action, .text-link, .profile-button, .puzzle-pack, .opening-choice, .bot-choice, .lesson-card, .community-link, .saved-game-row, .lb-table tbody tr {
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease, opacity .16s ease !important;
+  transform: none !important;
+}
+.board .square, .piece, .move-overlay * { transition: none !important; }
+
+@media (max-width: 900px) {
+  .start h1 { font-size: clamp(46px, 13vw, 72px) !important; }
+  .start-action { font-size: 20px !important; }
+  .section-head h1 { font-size: clamp(30px, 8.5vw, 42px) !important; }
+  .nav button { font-size: 10px !important; font-weight: 600 !important; }
+  .saved-game-row, .saved-games-list > div { grid-template-columns: 1fr !important; gap: 10px !important; }
+  .saved-game-actions { justify-content: flex-start !important; }
+  .lb-table th:nth-child(4), .lb-table td:nth-child(4), .lb-table th:nth-child(5), .lb-table td:nth-child(5) { display: none; }
+}

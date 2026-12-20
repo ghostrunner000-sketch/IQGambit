@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f7f2">
-<title>IQGambit — Play smarter. Learn deeper.</title>
+<meta name="theme-color" content="#0d0e0f">
+<title>IQGambit — a chess club for curious players</title>
+<meta name="description" content="Play a bot at your level, review the game, read focused lessons, and solve 3,607 real puzzles. Free, and no account needed.">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f5f4ef;--muted:#c3c7bd;--quiet:#9aa095;--line:#3a4038;--paper:#171916;--surface:#20231f;--surface-2:#292d28;--accent:#54835d;--accent-strong:#78a77d;--accent-soft:#303e31;--accent-2:#d6b15e;--accent-2-strong:#f0d17a;--board-light:#eee8d5;--board-dark:#77936f;--shadow:0 14px 38px rgba(0,0,0,.2);--shadow-soft:0 5px 16px rgba(0,0,0,.12);--radius:16px}
 body[data-palette="ocean"]{--accent:#316add;--accent-strong:#204eb6;--accent-soft:#e8f0ff;--accent-2:#39c6d0;--accent-2-strong:#1899a4;--board-light:#edf3fa;--board-dark:#b4c9df}
@@ -534,72 +536,79 @@ body{background:var(--paper);letter-spacing:0}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
-</head>
-<body data-theme="light" data-palette="violet">
+<link rel="stylesheet" href="./theme.css">
+<link rel="stylesheet" href="./ui.css">
+<link rel="stylesheet" href="./sunset-app.css">
+<link rel="stylesheet" href="./glass-materials.css">
+<link rel="stylesheet" href="./dune-theme.css"><link rel="stylesheet" href="./reading-rhythm.css"><link rel="stylesheet" href="./type-contrast.css"><link rel="stylesheet" href="./open-layout.css"><link rel="stylesheet" href="./quiet-dividers.css"><link rel="stylesheet" href="./section-grouping.css"><link rel="stylesheet" href="./interaction-feedback.css"><link rel="stylesheet" href="./board-contrast.css"><link rel="stylesheet" href="./page-polish.css"><link rel="stylesheet" href="./clear-glass.css"><link rel="stylesheet" href="./brand-color.css"><link rel="stylesheet" href="./knight-mark.css"><link rel="stylesheet" href="./board-frame.css"><link rel="stylesheet" href="./board-labels.css"></head>
+<body class="iq-sunset" data-theme="dark" data-palette="violet">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></g></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15"/></g></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="1"/><path d="M3.5 9h17M3.5 15h17M9 3.5v17M15 3.5v17"/></g></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 12v4M9 20h6M10 16h4v4h-4z"/></g></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14.5a5 5 0 0 1 3.5 5.5"/></g></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0"/></g></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></g></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/></g></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 7 3 12l4 5M17 7l4 5-4 5"/></g></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 4 10.4c-.8.7-1 1.4-1 2.6H9c0-1.2-.2-1.9-1-2.6A6 6 0 0 1 12 3z"/></g></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+</svg>
 <header class="topbar">
-<button class="brand" id="brandHome" aria-label="IQGambit home"><span class="brand-mark">IQ</span><span>IQ<span>Gambit</span></span></button>
-<div class="top-actions"><span class="streak" id="headerProgress">0 lessons · 0 puzzles</span><button class="profile-button" id="accountBtn" aria-label="Account" title="Account">☺</button><button class="profile-button" id="profileBtn" aria-label="Settings">⚙</button></div>
+  <button class="brand" id="brandHome" type="button" aria-label="IQGambit home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 20h11v2H5v-2h2Zm1-2c.3-2.4 1.5-4.3 3.7-6.1l-2.5.7-2.8 2-3.1-1.3-.4-2.1 3.4-4.4 2.5-2.2.3-3 2.2 2.1 2.1-1.5c4.5 2.2 6.6 6 6.6 10.8 0 1.9-.4 3.5-1.1 5H8Zm1.2-9.6a.95.95 0 1 0 0-1.9.95.95 0 0 0 0 1.9Z"/></svg></span><span class="brand-word">IQGambit</span></button>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" type="button" data-page="home" aria-current="page"><span class="nav-long">Dashboard</span></button>
+    <button type="button" data-page="play"><span class="nav-long">Play</span></button>
+    <button type="button" data-page="puzzles"><span class="nav-long">Puzzles</span></button>
+    <button type="button" data-page="community"><span class="nav-long">Club</span></button>
+  </nav>
 </header>
-<nav class="nav" aria-label="Main navigation">
-<div class="nav-label">YOUR CHESS CLUB</div>
-<button class="active" data-page="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Home</button>
-<button data-page="play"><span class="nav-icon" aria-hidden="true">♟</span>Play</button>
-<button data-page="learn"><span class="nav-icon" aria-hidden="true">▤</span>Learn</button>
-<button data-page="openings"><span class="nav-icon" aria-hidden="true">♘</span>Openings</button>
-<button data-page="puzzles"><span class="nav-icon" aria-hidden="true">✦</span>Puzzles</button>
-<div class="nav-divider"></div><div class="nav-label">EXPLORE</div>
-<button data-page="community"><span class="nav-icon" aria-hidden="true">♙</span>Community</button>
-<button data-page="leaderboard"><span class="nav-icon" aria-hidden="true">♛</span>Leaderboard</button>
-<button data-page="settings"><span class="nav-icon" aria-hidden="true">⚙</span>Settings</button>
-<div class="sidebar-note"><span class="sidebar-note-mark">✦</span><strong>Make your next move count.</strong><span>Play a game or solve a quick puzzle.</span><button type="button" data-page="puzzles">Start training <span aria-hidden="true">→</span></button></div>
-</nav>
 <main class="layout">
 <section class="panel active" id="home">
-<div class="hero"><div class="hero-copy"><div class="eyebrow">IQGAMBIT · CLUB PRACTICE</div><h1>Play a game.<br>Learn from it.</h1><p>Choose a practice opponent, play at your own pace, then review the moments that changed the game.</p><div class="hero-actions"><button class="btn primary" id="heroStartBtn">Choose an opponent <span aria-hidden="true">→</span></button><button class="btn" data-page="puzzles">Try a puzzle</button></div><div class="hero-trust"><span class="trust-check">✓</span> Free practice <span class="trust-dot">·</span> Progress saved in this browser</div></div><div class="hero-badge"><div class="hero-feature-top"><span class="hero-feature-status"><i></i> TRAINING LIBRARY</span><span id="homePuzzleCount">Puzzles</span></div><div class="hero-feature-mark" aria-hidden="true">♘</div><div class="hero-feature-label">TACTICS PRACTICE</div><h2 class="hero-feature-title">Look for the move that changes the position.</h2><p class="hero-feature-copy">Work through real chess puzzles by theme and difficulty. Get a hint when you need one; the answer is explained after you solve it.</p><div class="hero-feature-bottom"><div class="hero-feature-stats"><div><strong>6</strong><span>skill bands</span></div><div><strong>5</strong><span>packs each</span></div></div><button class="hero-feature-link" data-page="puzzles">Choose a puzzle <span aria-hidden="true">→</span></button></div></div></div>
-<div class="home-section-heading"><div><div class="eyebrow">CHOOSE YOUR NEXT MOVE</div><h2>Play, learn, or train.</h2><p>Pick up wherever you are in your chess journey.</p></div></div>
-<div class="home-action-grid">
-<button class="home-action-card" data-page="play"><span class="home-card-icon icon-violet" aria-hidden="true">♞</span><span class="home-card-kicker">PLAY</span><strong>Meet your next opponent</strong><span class="home-card-copy">Choose a bot and play at a pace that feels right.</span><span class="home-card-link">Play a game <b aria-hidden="true">↗</b></span></button>
-<button class="home-action-card" data-page="learn"><span class="home-card-icon icon-yellow" aria-hidden="true">▤</span><span class="home-card-kicker">LEARN</span><strong>Build stronger fundamentals</strong><span class="home-card-copy">Clear lessons, useful examples, and ideas you can use.</span><span class="home-card-link">Browse lessons <b aria-hidden="true">↗</b></span></button>
-<button class="home-action-card" data-page="puzzles"><span class="home-card-icon icon-lilac" aria-hidden="true">✦</span><span class="home-card-kicker">TRAIN</span><strong>Find the winning move</strong><span class="home-card-copy">Solve tactics by theme and difficulty, at your own speed.</span><span class="home-card-link">Solve a puzzle <b aria-hidden="true">↗</b></span></button>
-</div>
-<div class="learn-openings-callout card"><div><div class="eyebrow">OPENING LIBRARY</div><strong>Learn the plans behind the first moves.</strong><p>Study the Italian, London, Sicilian, Caro-Kann, French, and more with interactive boards.</p></div><button class="btn primary" type="button" data-page="openings">Study openings <span aria-hidden="true">→</span></button></div>
-<div class="home-lower-grid"><section class="home-community card"><div class="home-section-heading compact"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Recent games</h2><p>Open a saved review or download the game to study it elsewhere.</p></div><button class="text-link" data-page="play">Go to the board <span aria-hidden="true">→</span></button></div><div class="saved-games-list" id="homeSavedGamesList"><div class="empty">Your finished games will be kept here for your next session.</div></div></section></div>
-</section>
-
-<section class="panel" id="play">
-<div class="section-head"><div><div class="eyebrow">PLAY A GAME</div><h1>Choose an opponent.</h1><p>Start a relaxed practice game, or pick a stronger bot and test your plans.</p></div></div>
+  <div class="landing-copy">
+    <h1>Your next move</h1>
+    <div class="sunset-actions"><button class="sunset-action" type="button" id="heroStartBtn">Play a bot <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+    <div hidden><span id="homePuzzleCount">3,607</span><div id="homeSavedGamesList"></div></div>
+  </div>
+</section><section class="panel" id="play">
+<div class="section-head"><div><div class="eyebrow">PLAY A GAME</div><h1>Play</h1></div></div>
 <div class="play-grid">
 <section class="card game-card">
-<div class="game-heading"><h2>Play a game</h2><span class="game-status" id="gameStatus">Your move · White</span><button class="btn small coach-review-btn" id="coachReviewBtn" type="button" hidden>Review with coach</button></div>
-<div class="player-line"><div class="avatar" id="botAvatar">SA</div><div class="player-meta"><b id="botName">Sam</b><small id="botRating">Easygoing practice opponent</small></div><span class="rating" id="botElo">≈600</span></div>
+<div class="game-heading"><button class="btn small coach-review-btn" id="coachReviewBtn" type="button" hidden>Review with coach</button></div>
+<div class="player-line"><div class="player-meta"><b id="botName">Sam</b><span class="rating" id="botElo">600</span></div><span class="game-status" id="gameStatus" data-turn="w" role="status">White to move</span></div>
 <div class="load-error" id="loadError">Chess rules did not load. Check your internet connection, then refresh IQGambit.</div>
-<div class="board-wrap"><div class="board-stage"><div class="board" id="board" role="grid" aria-label="Chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div>
-<div class="player-line bottom"><div class="avatar">♙</div><div class="player-meta"><b>You</b><small>Playing as White</small></div><span class="rating">YOU</span></div>
-<div class="board-meta"><span id="boardTip">Drag a piece to a highlighted square, or tap to select.</span><button id="flipBtn">⇅ &nbsp;Flip board</button></div>
-<div class="controls"><button class="btn" id="undoBtn">↶ &nbsp;Take back</button><button class="btn" id="hintBtn">✦ &nbsp;Find a move</button><button class="btn" id="resignBtn" type="button" disabled>Resign</button><button class="btn primary" id="newBtn">New game</button><button class="btn max-move" id="botMoveNowBtn" type="button" hidden>Play best move now</button></div>
+<div class="board-wrap"><div class="board-stage"><div class="board" id="board" role="group" aria-label="Chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div>
+<div class="player-line bottom"><div class="player-meta"><b>You</b></div></div>
+<div class="board-meta"><span id="boardTip">Drag a piece to a highlighted square, or tap to select.</span><button id="flipBtn"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg>Flip board</button></div>
+<div class="controls"><button class="btn" id="undoBtn"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>Take back</button><button class="btn" id="hintBtn"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg>Find a move</button><button class="btn" id="resignBtn" type="button" disabled>Resign</button><button class="btn primary" id="newBtn">New game</button><button class="btn max-move" id="botMoveNowBtn" type="button" hidden>Play best move now</button></div>
 </section>
 <aside class="side-stack">
-<section class="card side-card"><h3>Choose your opponent</h3><p>Meet a practice partner at a level that feels right.</p><div class="opponent-card"><div class="opponent-card-top"><div class="opponent-card-mark" id="selectedBotMark" aria-hidden="true">SA</div><div class="opponent-card-copy"><strong id="selectedBotName">Sam</strong><span id="selectedBotDetail">Easygoing practice opponent</span></div><span class="opponent-card-rating" id="selectedBotRating">≈600</span></div><button class="btn primary" type="button" id="exploreBotsBtn">Explore bots <span aria-hidden="true">→</span></button></div><p class="engine-credit">Powered by <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.1" target="_blank" rel="noopener noreferrer">Stockfish.js 19.0.1</a> · <a href="engine/stockfish/Copying.txt" target="_blank" rel="noopener noreferrer">GPL v3 license</a></p></section>
-<section class="card side-card"><div class="moves-head"><h3 class="side-title">Move list</h3><span id="moveCount">0 moves</span></div><div class="move-list" id="moveList"><div class="empty">Your first move starts the game.</div></div><div class="captures-block"><div class="capture-head"><span>Material taken</span><strong id="materialScore">Even</strong></div><div class="capture-line"><span>You captured</span><div class="capture-pieces" id="youCaptured" aria-label="Pieces captured by you">—</div></div><div class="capture-line"><span>Bot captured</span><div class="capture-pieces" id="botCaptured" aria-label="Pieces captured by bot">—</div></div></div></section>
+<section class="card side-card"><h3>Opponent</h3><div class="opponent-card"><div class="opponent-card-top"><div class="opponent-card-mark" id="selectedBotMark" aria-hidden="true">SA</div><div class="opponent-card-copy"><strong id="selectedBotName">Sam</strong><span id="selectedBotDetail">Easygoing practice opponent</span></div><span class="opponent-card-rating" id="selectedBotRating">≈600</span></div><button class="btn primary" type="button" id="exploreBotsBtn">Change opponent <span aria-hidden="true">→</span></button></div></section>
+<section class="card side-card"><div class="moves-head"><h3 class="side-title">Move list</h3><span id="moveCount">0 moves</span></div><div class="move-list" id="moveList"><div class="empty">Your first move starts the game.</div></div></section>
 <section class="card side-card"><div class="progress-head"><div class="progress-icon">✦</div><div class="progress-copy"><strong>Your progress</strong><span id="progressText">A lesson or puzzle is a good place to start.</span></div><div class="progress-count" id="progressCount">0/8</div></div><div class="track"><div class="fill" id="progressFill"></div></div></section>
-<section class="card side-card saved-games-card"><div class="moves-head"><h3>Recent games</h3><span id="savedGamesCount">0 saved</span></div><p>Finished games stay on this device. Reopen a review or download the PGN.</p><div class="saved-games-list" id="savedGamesList"><div class="empty">Finish a game to see it here.</div></div></section>
+<section class="card side-card saved-games-card"><div class="moves-head"><h3>Recent games</h3><span id="savedGamesCount">0 saved</span></div><p>Review or download saved games.</p><div class="saved-games-list" id="savedGamesList"><div class="empty">Finish a game to see it here.</div></div></section>
 </aside>
 </div>
 </section>
 
 <section class="panel" id="learn">
-<div class="section-head"><div><div class="eyebrow">THE IQGAMBIT LIBRARY</div><h1>Learn chess for real.</h1><p>Clear, in-depth guides you can read at your own pace. Each lesson ends with a practical check.</p></div><span class="section-stat" id="learnStat">0 of 8 complete</span></div>
-<div class="learn-banner"><div><strong>Small ideas. Stronger decisions.</strong><p>Start with the basics or jump straight to a topic you want to improve.</p></div><span class="lesson-icon">✎</span></div>
+<div class="section-head"><div><div class="eyebrow">THE IQGAMBIT LIBRARY</div><h1>Chess lessons</h1></div><span class="section-stat" id="learnStat">0 of 8 complete</span></div>
+<div class="learn-banner"><div><strong>Lesson topics</strong></div><span class="lesson-icon" aria-hidden="true">✎</span></div>
 <div class="lesson-grid" id="lessonGrid"></div>
-<div class="learn-openings-callout card"><div><div class="eyebrow">READY FOR YOUR FIRST OPENING?</div><strong>Learn the plans behind the moves.</strong><p>Explore practical repertoires with interactive move-by-move boards.</p></div><button class="btn primary" type="button" data-page="openings">Explore openings <span aria-hidden="true">→</span></button></div>
+<div class="learn-openings-callout card"><div><div class="eyebrow">READY FOR YOUR FIRST OPENING?</div><strong>Opening study</strong></div><button class="btn primary" type="button" data-page="openings">Explore openings <span aria-hidden="true">→</span></button></div>
 </section>
 
 <section class="panel" id="openings">
-<div class="section-head"><div><div class="eyebrow">OPENING REPERTOIRE · LEARN BY PLAYING</div><h1>Know the ideas. Own the opening.</h1><p>Choose a popular opening, understand both sides’ plans, then play through the moves and try the next one yourself.</p></div></div>
-<div class="opening-intro-strip card"><div class="opening-intro-mark" aria-hidden="true">♘</div><div><strong>Don’t memorize a move list. Learn what each move is for.</strong><p>These are practical starting lines, not forced scripts. Your opponent can leave the line at any time; use the plans to make sense of the position.</p></div><div class="opening-intro-actions"><span class="opening-count" id="openingCount">8 opening guides</span><button class="btn small opening-advanced-toggle" id="openingAdvancedToggle" type="button" aria-pressed="false">Show deep study</button></div></div>
+<div class="section-head"><div><div class="eyebrow">OPENING REPERTOIRE · LEARN BY PLAYING</div><h1>Opening study</h1></div></div>
+<div class="opening-intro-strip card"><div class="opening-intro-mark" aria-hidden="true">♘</div><div><strong>Opening plans</strong><p>Practice the plans behind each opening.</p></div><div class="opening-intro-actions"><span class="opening-count" id="openingCount">8 opening guides</span><button class="btn small opening-advanced-toggle" id="openingAdvancedToggle" type="button" aria-pressed="false">Show deep study</button></div></div>
 <div class="opening-workspace"><aside class="opening-index card"><div class="opening-index-head"><div><div class="eyebrow">THE LIBRARY</div><h2>Choose an opening</h2></div><span id="openingIndexCount">8</span></div><div class="opening-list" id="openingList"></div></aside>
 <div class="opening-content"><article class="card opening-overview"><div class="opening-overview-top"><div><div class="eyebrow" id="openingFamily">WHITE REPERTOIRE</div><h2 id="openingTitle">The Italian Game</h2></div><span class="opening-level" id="openingLevel">BEGINNER FRIENDLY</span></div><p id="openingSummary"></p><div class="opening-overview-bottom"><div class="opening-tags" id="openingTags"></div><a class="opening-explorer-link" id="openingExplorerLink" href="https://lichess.org/opening/tree" target="_blank" rel="noopener noreferrer">Explore the opening tree ↗</a></div></article>
-<div class="opening-study-grid" id="openingStudyGrid"><section class="card opening-board-card"><div class="opening-board-head"><div><div class="eyebrow">FOLLOW THE IDEA</div><h3>Watch the idea unfold</h3></div><label class="opening-variation-label" for="openingVariation">Choose a line<select id="openingVariation"></select></label></div><div class="opening-board-layout"><div><div class="opening-board-label"><span id="openingTurnLabel">White to move</span><span id="openingPlyLabel">Starting position</span></div><div class="board-wrap opening-board-wrap"><div class="board-stage"><div class="board" id="openingBoard" role="grid" aria-label="Interactive opening study chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="opening-board-tip" id="openingBoardTip">Use Next move to follow the idea, or Play it yourself to try the move.</div></div><div class="opening-line-side"><div class="opening-note" id="openingNote" aria-live="polite"></div><div class="opening-moves-head"><strong>Move-by-move</strong><span id="openingMoveProgress">0 / 0</span></div><div class="opening-move-list" id="openingMoveList"></div><div class="opening-controls"><button class="btn small" id="openingReset" type="button">↺ Start over</button><button class="btn small" id="openingPrevious" type="button">← Previous</button><button class="btn small primary" id="openingNext" type="button">Next move →</button><button class="btn small" id="openingPractice" type="button">Play it yourself</button><button class="btn small" id="openingHint" type="button">Hint</button></div><div class="opening-feedback" id="openingFeedback" aria-live="polite">Follow along, or try the next move yourself.</div></div></div></section>
+<div class="opening-study-grid" id="openingStudyGrid"><section class="card opening-board-card"><div class="opening-board-head"><div><div class="eyebrow">FOLLOW THE IDEA</div><h3>Watch the idea unfold</h3></div><label class="opening-variation-label" for="openingVariation">Choose a line<select id="openingVariation"></select></label></div><div class="opening-board-layout"><div><div class="opening-board-label"><span id="openingTurnLabel">White to move</span><span id="openingPlyLabel">Starting position</span></div><div class="board-wrap opening-board-wrap"><div class="board-stage"><div class="board" id="openingBoard" role="group" aria-label="Interactive opening study chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="opening-board-tip" id="openingBoardTip">Use Next move to follow the idea, or Play it yourself to try the move.</div></div><div class="opening-line-side"><div class="opening-note" id="openingNote" aria-live="polite"></div><div class="opening-moves-head"><strong>Move-by-move</strong><span id="openingMoveProgress">0 / 0</span></div><div class="opening-move-list" id="openingMoveList"></div><div class="opening-controls"><button class="btn small" id="openingReset" type="button">↺ Start over</button><button class="btn small" id="openingPrevious" type="button">← Previous</button><button class="btn small primary" id="openingNext" type="button">Next move →</button><button class="btn small" id="openingPractice" type="button">Play it yourself</button><button class="btn small" id="openingHint" type="button">Hint</button></div><div class="opening-feedback" id="openingFeedback" aria-live="polite">Follow along, or try the next move yourself.</div></div></div></section>
 <aside class="opening-theory"><section class="card opening-theory-card"><div class="eyebrow">THE POSITION</div><h3>What is the opening trying to do?</h3><p id="openingIdea"></p><div class="opening-structure"><strong>Typical pawn structure</strong><p id="openingStructure"></p></div></section><section class="card opening-plan-card"><div class="eyebrow">YOUR PLAN</div><h3 id="openingWhitePlanTitle">If you play White</h3><ul id="openingWhitePlan"></ul><h3 id="openingBlackPlanTitle">If you play Black</h3><ul id="openingBlackPlan"></ul></section><section class="card opening-watch-card"><div class="eyebrow">COMMON MISTAKES</div><h3>Things to watch for</h3><ul id="openingMistakes"></ul></section></aside></div>
 </div></div>
 </section>
@@ -608,58 +617,67 @@ body{background:var(--paper);letter-spacing:0}
 <div class="lesson-detail">
 <button class="back-link" id="backToLessons">← &nbsp;All lessons</button>
 <article class="card lesson-sheet"><header class="lesson-cover"><div class="lesson-icon" id="articleIcon">♟</div><div class="eyebrow" id="articleLevel">FOUNDATIONS</div><h1 id="articleTitle">Chess lesson</h1><p id="articleIntro"></p><div class="lesson-cover-meta"><span id="articleTime">8 min read</span><span>·</span><span id="articleIndex">Lesson 1 of 8</span></div></header><div class="lesson-article" id="articleBody"></div></article>
-<section class="lesson-practice card" aria-labelledby="lessonPracticeTitle"><div class="lesson-practice-copy"><div class="eyebrow">YOUR TURN · INTERACTIVE PRACTICE</div><h2 id="lessonPracticeTitle">Try the idea on a board.</h2><p id="lessonPracticePrompt">Choose a legal move to put the lesson into practice.</p><div class="lesson-practice-feedback" id="lessonPracticeFeedback" aria-live="polite">Drag a piece to a square, or tap a piece and then its destination.</div><div class="lesson-practice-actions"><button class="btn" id="lessonPracticeReset" type="button">Reset board</button><button class="btn" id="lessonPracticeHint" type="button">Show a hint</button><a class="text-link" id="lessonVideoLink" href="https://www.youtube.com/results?search_query=chess+lesson" target="_blank" rel="noreferrer">Watch a video <span aria-hidden="true">↗</span></a></div></div><div class="lesson-practice-board"><div class="lesson-board-label"><span>Practice board</span><span id="lessonPracticeSide">White to move</span></div><div class="board-wrap"><div class="board-stage"><div class="board" id="lessonPracticeBoard" role="grid" aria-label="Interactive lesson practice chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="lesson-board-tip">Drag to move or tap a piece to select it.</div></div></section>
+<section class="lesson-practice card" aria-labelledby="lessonPracticeTitle"><div class="lesson-practice-copy"><div class="eyebrow">YOUR TURN · INTERACTIVE PRACTICE</div><h2 id="lessonPracticeTitle">Try the idea on a board</h2><p id="lessonPracticePrompt">Choose a legal move to put the lesson into practice.</p><div class="lesson-practice-feedback" id="lessonPracticeFeedback" aria-live="polite">Drag a piece to a square, or tap a piece and then its destination.</div><div class="lesson-practice-actions"><button class="btn" id="lessonPracticeReset" type="button">Reset board</button><button class="btn" id="lessonPracticeHint" type="button">Show a hint</button><a class="text-link" id="lessonVideoLink" href="https://www.youtube.com/results?search_query=chess+lesson" target="_blank" rel="noreferrer">Watch a video <span aria-hidden="true">↗</span></a></div></div><div class="lesson-practice-board"><div class="lesson-board-label"><span>Practice board</span><span id="lessonPracticeSide">White to move</span></div><div class="board-wrap"><div class="board-stage"><div class="board" id="lessonPracticeBoard" role="group" aria-label="Interactive lesson practice chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="lesson-board-tip">Drag to move or tap a piece to select it.</div></div></section>
 <div class="article-quiz"><h2>Quick check</h2><p id="quizQuestion"></p><div class="lesson-options" id="quizOptions"></div><div class="lesson-feedback" id="quizFeedback">Choose the best answer to check your understanding.</div><div class="article-actions"><button class="btn" id="completeLessonBtn">Mark as read</button><button class="btn primary" id="checkLessonBtn">Check answer</button></div></div>
 <div class="article-actions"><button class="btn" id="prevLessonBtn">← &nbsp;Previous lesson</button><button class="btn primary" id="nextLessonBtn">Next lesson &nbsp;→</button></div>
 </div>
 </section>
 
 <section class="panel" id="puzzles">
-<div class="section-head"><div><div class="eyebrow" id="puzzleBankStat">TACTICS TRAINING · 3,607 PUZZLES</div><h1>One good move changes everything.</h1><p>Train with a curated collection from Lichess. Find the idea, then solve the full line as the opponent’s replies play out.</p></div><span class="section-stat" id="puzzleCount">Puzzle 1 of 3,607</span></div>
-<section class="card puzzle-packs" aria-label="Puzzle difficulty packs"><div class="puzzle-pack-heading"><div><h2>Choose your level</h2><p>Start with a difficulty, then choose one of its five packs. Your place is saved on this device.</p></div><div class="puzzle-pack-summary" id="puzzlePackSummary" aria-live="polite"></div></div><div class="puzzle-levels" id="puzzleLevelFilters" role="group" aria-label="Filter puzzles by difficulty"></div><div class="puzzle-pack-grid" id="puzzlePackGrid" role="group" aria-label="Puzzle packs"></div></section>
+<div class="section-head"><div><div class="eyebrow" id="puzzleBankStat">TACTICS TRAINING · 3,607 PUZZLES</div><h1>Tactics practice</h1></div><span class="section-stat" id="puzzleCount">Puzzle 1 of 3,607</span></div>
 <div class="puzzle-layout">
-<section class="card puzzle-card"><div class="puzzle-top"><span id="puzzleTurn">White to move</span><span class="puzzle-difficulty" id="puzzleDifficulty">900 · CLUB</span></div><div class="board-wrap"><div class="board-stage"><div class="board" id="puzzleBoard" role="grid" aria-label="Puzzle chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="board-meta"><span>Drag to move or tap a piece</span><span id="puzzleScore">0 solved</span></div><div class="puzzle-actions"><button class="btn" id="puzzlePrevious">← Previous</button><button class="btn" id="puzzleReset">Reset puzzle</button><button class="btn" id="puzzleHint">Hint</button><button class="btn primary next-puzzle" id="puzzleNext">Skip puzzle &nbsp;→</button></div></section>
+
+<section class="card puzzle-card"><div class="puzzle-top"><span id="puzzleTurn">White to move</span><span class="puzzle-difficulty" id="puzzleDifficulty">900 · CLUB</span></div><div class="board-wrap"><div class="board-stage"><div class="board" id="puzzleBoard" role="group" aria-label="Puzzle chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="board-meta"><span>Drag to move or tap a piece</span><span id="puzzleScore">0 solved</span></div><div class="puzzle-actions"><button class="btn" id="puzzlePrevious">← Previous</button><button class="btn" id="puzzleReset">Reset puzzle</button><button class="btn" id="puzzleHint">Hint</button><button class="btn primary next-puzzle" id="puzzleNext">Skip puzzle &nbsp;→</button></div></section>
+<section class="card puzzle-packs" aria-label="Puzzle difficulty packs"><div class="puzzle-pack-heading"><div><h2>Choose your level</h2></div><div class="puzzle-pack-summary" id="puzzlePackSummary" aria-live="polite"></div></div><div class="puzzle-levels" id="puzzleLevelFilters" role="group" aria-label="Filter puzzles by difficulty"></div><div class="puzzle-pack-grid" id="puzzlePackGrid" role="group" aria-label="Puzzle packs"></div></section>
 <aside class="card puzzle-info" id="puzzleInfo"><div class="puzzle-info-head"><div class="eyebrow" id="puzzleTopic">COACHING · LICHESS PUZZLE</div><button class="btn" id="puzzleGuideToggle" type="button" aria-controls="puzzleInfoContent" aria-expanded="true">Hide guide</button></div><div class="puzzle-info-content" id="puzzleInfoContent"><h2 id="puzzleTitle">What to look for</h2><p id="puzzleDescription">Take a moment to scan the whole board. Look for checks, captures, and threats, then calculate the opponent’s strongest reply.</p><div class="puzzle-feedback" id="puzzleFeedback" aria-live="polite">Take your time. The opponent’s replies will play automatically.</div><a class="puzzle-source" id="puzzleSource" href="https://database.lichess.org/" target="_blank" rel="noreferrer">Lichess puzzle data · CC0 ↗</a></div></aside>
 </div>
 </section>
 
 <section class="panel" id="leaderboard">
-<div class="section-head"><div><div class="eyebrow">CLUB RANKINGS</div><h1>Leaderboard</h1><p>Ranked by IQGambit Elo from solved puzzles. Link your chess.com account to show your official Rapid rating.</p></div></div>
+<div class="section-head"><div><div class="eyebrow">CLUB RANKINGS</div><h1>Leaderboard</h1><p>Rankings are based on solved puzzles.</p></div></div>
 <section class="card" style="padding:18px;overflow-x:auto">
 <div id="leaderboardBody"><p style="color:var(--muted)">Loading rankings…</p></div>
 </section>
 </section>
 
 <section class="panel" id="settings">
-<div class="section-head"><div><div class="eyebrow">YOUR PREFERENCES</div><h1>Settings</h1><p>Make IQGambit comfortable to use, and keep a backup of your club progress.</p></div></div>
+<div class="section-head"><div><div class="eyebrow">YOUR PREFERENCES</div><h1>Settings</h1></div></div>
 <div class="settings-grid">
-<section class="card settings-card"><h2>Player profile</h2><p id="settingsProfileCopy">Sign in to save progress to your account and appear on the leaderboard.</p><div class="account-state"><div class="account-avatar" id="settingsAvatar">♙</div><div class="account-copy"><strong id="accountName">Guest player</strong><span id="accountDescription">Saved in this browser</span></div></div><div class="data-actions" style="margin-top:12px"><button class="btn primary" type="button" id="openAccountFromSettings">Sign in / Account</button></div><div class="setup-note">Without an account, progress stays in this browser. Sign in with Google or email to sync across devices and join the leaderboard.</div></section>
-<section class="card settings-card"><h2>Display</h2><p>Choose a mode and accent palette that is easy to read.</p><div class="theme-toggle"><div><strong>Dark mode</strong><span>Use a darker boardroom at night.</span></div><label class="switch"><input id="darkModeToggle" type="checkbox" aria-label="Dark mode"><span class="switch-track"></span></label></div><div class="theme-toggle"><div><strong>Board sounds</strong><span>Play a quiet sound when pieces are picked up, moved, or captured.</span></div><label class="switch"><input id="boardSoundsToggle" type="checkbox" aria-label="Board sounds"><span class="switch-track"></span></label></div><div style="padding-top:15px"><strong style="font-size:14px">Color schemes</strong><div class="palette-list" id="paletteList">
-<button class="palette-choice active" data-palette-choice="violet"><span class="swatches"><i style="background:#3c7048"></i><i style="background:#d6b15e"></i></span><span>Forest &amp; gold</span><span class="checkmark">✓</span></button>
-<button class="palette-choice" data-palette-choice="ocean"><span class="swatches"><i style="background:#316add"></i><i style="background:#39c6d0"></i></span><span>Blue &amp; aqua</span><span class="checkmark">✓</span></button>
-<button class="palette-choice" data-palette-choice="coral"><span class="swatches"><i style="background:#d34877"></i><i style="background:#ffca55"></i></span><span>Berry &amp; sun</span><span class="checkmark">✓</span></button>
-<button class="palette-choice" data-palette-choice="sunset"><span class="swatches"><i style="background:#e26738"></i><i style="background:#f2cf35"></i></span><span>Sunset &amp; citrus</span><span class="checkmark">✓</span></button>
+<section class="card settings-card"><h2>Player profile</h2><p id="settingsProfileCopy">Sign in to save progress to your account and appear on the leaderboard.</p><div class="account-state"><div class="account-avatar" id="settingsAvatar">G</div><div class="account-copy"><strong id="accountName">Guest player</strong><span id="accountDescription">Saved in this browser</span></div></div><div class="data-actions" style="margin-top:12px"><button class="btn primary" type="button" id="openAccountFromSettings">Sign in / Account</button></div><div class="setup-note">Without an account, progress stays in this browser. Sign in with Google or email to sync across devices and join the leaderboard.</div></section>
+<section class="card settings-card"><h2>Display</h2><div class="theme-toggle"><div><strong>Dark mode</strong><span></span></div><label class="switch"><input id="darkModeToggle" type="checkbox" aria-label="Dark mode"><span class="switch-track"></span></label></div><div class="theme-toggle"><div><strong>Board sounds</strong><span>Play sounds during games.</span></div><label class="switch"><input id="boardSoundsToggle" type="checkbox" aria-label="Board sounds"><span class="switch-track"></span></label></div><div style="padding-top:15px"><strong style="font-size:14px">Color schemes</strong><div class="palette-list" id="paletteList">
+<button class="palette-choice active" data-palette-choice="violet"><span class="swatches"><i style="background:#a57049"></i><i style="background:#e4ae76"></i></span><span>Dune &amp; ivory</span><span class="checkmark">✓</span></button>
+<button class="palette-choice" data-palette-choice="ocean"><span class="swatches"><i style="background:#1d6fe8"></i><i style="background:#39c6d0"></i></span><span>Blue &amp; aqua</span><span class="checkmark">✓</span></button>
+<button class="palette-choice" data-palette-choice="coral"><span class="swatches"><i style="background:#d9376e"></i><i style="background:#ffca55"></i></span><span>Berry &amp; sun</span><span class="checkmark">✓</span></button>
+<button class="palette-choice" data-palette-choice="sunset"><span class="swatches"><i style="background:#d9590b"></i><i style="background:#f2cf35"></i></span><span>Sunset &amp; citrus</span><span class="checkmark">✓</span></button>
 </div></div></section>
-<section class="card settings-card"><h2>Progress &amp; data</h2><p>Your backup includes lessons, puzzles, settings, and up to 20 saved game records.</p><div class="data-actions"><button class="btn primary" id="exportDataBtn">Download progress backup</button><button class="btn" id="importDataBtn">Restore backup</button><input type="file" id="importDataFile" accept="application/json,.json" hidden></div><p class="setting-footnote">Backups stay on your device unless you choose to share the file.</p><button class="danger-link" id="resetDataBtn">Reset local progress</button></section>
+<section class="card settings-card"><h2>Progress &amp; data</h2><div class="data-actions"><button class="btn primary" id="exportDataBtn">Download progress backup</button><button class="btn" id="importDataBtn">Restore backup</button><input type="file" id="importDataFile" accept="application/json,.json" hidden></div><p class="setting-footnote">Backups stay on your device unless you choose to share the file.</p><button class="danger-link" id="resetDataBtn">Reset local progress</button></section>
 </div>
 </section>
 <section class="panel" id="community">
-<div class="section-head"><div><div class="eyebrow">YOUR CHESS CLUB</div><h1>Chess is better together.</h1><p>Invite friends to learn, play, and solve puzzles with you on IQGambit.</p></div></div>
-<div class="community-grid"><section class="community-welcome card"><div class="community-mark" aria-hidden="true">♞</div><div class="eyebrow">CLUB PRACTICE</div><h2>Make room for one more game.</h2><p>Share this practice site. Members can use the same bot levels, lesson library, and puzzle packs; progress is kept separately on each device.</p><button class="btn primary" id="communityInviteBtn">Share IQGambit <span aria-hidden="true">↗</span></button></section><section class="community-quick card"><div class="eyebrow">TRY IT SIDE BY SIDE</div><button class="community-link" data-page="play"><span class="community-link-icon">♟</span><span><strong>Play the same opponent</strong><small>Compare how each game unfolds.</small></span><b>→</b></button><button class="community-link" data-page="learn"><span class="community-link-icon">▤</span><span><strong>Study one idea together</strong><small>Use a lesson and its practice board.</small></span><b>→</b></button><button class="community-link" data-page="puzzles"><span class="community-link-icon">✦</span><span><strong>Try the same puzzle pack</strong><small>Choose a difficulty and compare your approach.</small></span><b>→</b></button></section></div>
+<div class="section-head"><div><div class="eyebrow">YOUR CHESS CLUB</div><h1>Chess club</h1></div></div>
+<section class="card club-account-card">
+  <h2>Account and preferences</h2>
+  <div class="club-account-actions">
+    <button class="btn primary" type="button" id="accountBtn">Account</button>
+    <button class="btn" type="button" id="profileBtn">Settings</button>
+    <button class="btn" type="button" data-page="leaderboard">Rankings</button>
+  </div>
+  <span id="headerProgress" hidden></span>
+</section><div class="community-grid"><section class="community-welcome card"><div class="community-mark" aria-hidden="true">♞</div><div class="eyebrow">CLUB PRACTICE</div><h2>Two boards, one idea</h2><p>Play the same opponent or open the same puzzle pack — then compare what you each found. Nothing is shared or uploaded unless you sign in.</p><button class="btn primary" id="communityInviteBtn">Share IQGambit <span aria-hidden="true">↗</span></button></section><section class="community-quick card"><div class="eyebrow">TRY IT SIDE BY SIDE</div><button class="community-link" data-page="play"><span class="community-link-icon" aria-hidden="true">♟</span><span><strong>Play the same opponent</strong><small>Compare how each game unfolds.</small></span><b aria-hidden="true">→</b></button><button class="community-link" data-page="puzzles"><span class="community-link-icon" aria-hidden="true">✦</span><span><strong>Open the same puzzle pack</strong><small>Same positions, separate attempts.</small></span><b aria-hidden="true">→</b></button></section></div>
 </section>
-<footer>IQGambit · A chess club for curious players.</footer>
+
 </main>
 
-<dialog class="dialog" id="promotionDialog"><div class="dialog-inner"><h2>Choose your new piece</h2><p>Your pawn reached the far side of the board.</p><div class="promotion-options"><button data-promotion="q"><span>♛</span><small>Queen</small></button><button data-promotion="r"><span>♜</span><small>Rook</small></button><button data-promotion="b"><span>♝</span><small>Bishop</small></button><button data-promotion="n"><span>♞</span><small>Knight</small></button></div><button class="btn" id="cancelPromotion">Cancel</button></div></dialog>
-<dialog class="dialog" id="resignDialog" aria-labelledby="resignTitle"><div class="dialog-inner"><div class="eyebrow">END THIS GAME</div><h2 id="resignTitle">Resign this game?</h2><p>Your opponent will be recorded as the winner. You can start a new game whenever you’re ready.</p><div class="dialog-actions"><button class="btn" id="cancelResign" type="button">Keep playing</button><button class="btn primary" id="confirmResign" type="button">Yes, resign</button></div></div></dialog>
-<dialog class="dialog bot-picker-dialog" id="botPickerDialog" aria-labelledby="botPickerTitle"><div class="dialog-inner"><div class="bot-picker-head"><div><div class="eyebrow">CHOOSE A PRACTICE PARTNER</div><h2 id="botPickerTitle">Find your next opponent</h2><p>Pick a style and strength that feels right for your game.</p></div><button class="btn small" type="button" id="closeBotPicker">Close</button></div><div class="bot-picker-grid" id="botPickerGrid"></div><p class="bot-picker-foot">Ratings are approximate practice targets, not verified player ratings. Actual strength varies with the engine and device. Stockfish Max loads a roughly 95 MB engine on first use and analyzes until you ask it to move; no chess engine can guarantee a perfect move in every position.</p></div></dialog>
+<dialog class="dialog" id="promotionDialog"><div class="dialog-inner"><h2>Choose your new piece</h2><p>Your pawn reached the far side of the board.</p><div class="promotion-options"><button data-promotion="q"><span>Q</span><small>Queen</small></button><button data-promotion="r"><span>R</span><small>Rook</small></button><button data-promotion="b"><span>B</span><small>Bishop</small></button><button data-promotion="n"><span>N</span><small>Knight</small></button></div><button class="btn" id="cancelPromotion">Cancel</button></div></dialog>
+<dialog class="dialog" id="resignDialog" aria-labelledby="resignTitle"><div class="dialog-inner"><div class="eyebrow">END THIS GAME</div><h2 id="resignTitle">Resign this game?</h2><p>Your opponent will win this game.</p><div class="dialog-actions"><button class="btn" id="cancelResign" type="button">Keep playing</button><button class="btn primary" id="confirmResign" type="button">Yes, resign</button></div></div></dialog>
+<dialog class="dialog bot-picker-dialog" id="botPickerDialog" aria-labelledby="botPickerTitle"><div class="dialog-inner"><div class="bot-picker-head"><div><div class="eyebrow">CHOOSE A PRACTICE PARTNER</div><h2 id="botPickerTitle">Choose a bot</h2></div><button class="btn small" type="button" id="closeBotPicker">Close</button></div><div class="bot-picker-grid" id="botPickerGrid"></div><p class="bot-picker-foot">Ratings are estimates. The full engine may download about 95 MB.</p></div></dialog>
 <dialog class="dialog coach-dialog coach-review-dialog" id="coachReviewDialog" aria-labelledby="coachReviewTitle"><div class="dialog-inner">
 <div class="coach-head"><div class="coach-review-titleline"><span class="coach-review-mark" aria-hidden="true">♞</span><div class="coach-review-titlecopy"><div class="eyebrow">GAME REVIEW</div><h2 id="coachReviewTitle">Your game, move by move</h2><span class="coach-review-result"><i></i><span id="coachReviewResult">Stockfish coach · local analysis</span></span></div></div><button class="btn small" type="button" id="closeCoachReview" aria-label="Close game review">Close</button></div>
 <details class="coach-audio-details"><summary>Listen to this review <small>Optional · uses a voice available on this device</small></summary><section class="coach-audio-player" aria-label="Coach audio controls"><span class="coach-audio-icon" aria-hidden="true">♫</span><div class="coach-audio-copy"><strong>Move-by-move audio</strong><small id="coachAudioStatus" aria-live="polite">Audio stays off until you choose Listen.</small></div><label class="coach-voice">Voice<select id="coachVoiceSelect" aria-label="Coach voice"><option value="">Device default</option></select></label><div class="coach-audio-actions"><button class="btn primary" type="button" id="coachAudioPlayBtn">▶ Listen</button><button class="btn" type="button" id="coachAudioPauseBtn" disabled>Ⅱ Pause</button><button class="btn" type="button" id="coachAudioStopBtn" disabled>■ Stop</button></div></section></details>
 <div class="coach-review-workspace">
-<section class="coach-board-panel" aria-label="Game replay"><div class="coach-position-head"><div><strong id="coachPositionTitle">Starting position</strong><small id="coachPositionSubtitle">White to move</small></div><span class="coach-eval-pill" id="coachEval">Analyzing</span></div><div class="coach-board-wrap"><div class="coach-eval-rail" aria-label="Position evaluation"><span>♔</span><div class="coach-eval-track"><i id="coachEvalRailFill"></i></div><span>♚</span></div><div class="board-stage"><div class="board" id="coachReviewBoard" role="grid" aria-label="Game review chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="coach-nav"><button class="btn" type="button" id="coachFirstBtn" aria-label="Go to start">|◀</button><button class="btn" type="button" id="coachPrevBtn" aria-label="Previous move">←</button><button class="btn primary coach-play-btn" type="button" id="coachAutoplayBtn">▶ Auto-play</button><button class="btn" type="button" id="coachNextBtn" aria-label="Next move">→</button><button class="btn" type="button" id="coachLastBtn" aria-label="Go to end">▶|</button></div><div class="coach-board-foot"><span id="coachPlyCounter">Starting position</span><span>White at the bottom</span></div><div class="coach-review-progress"><span id="coachReviewProgress">Preparing review…</span><span class="coach-review-progress-track"><i id="coachProgressFill"></i></span></div></section>
+<section class="coach-board-panel" aria-label="Game replay"><div class="coach-position-head"><div><strong id="coachPositionTitle">Starting position</strong><small id="coachPositionSubtitle">White to move</small></div><span class="coach-eval-pill" id="coachEval">Analyzing</span></div><div class="coach-board-wrap"><div class="coach-eval-rail" aria-label="Position evaluation"><span>♔</span><div class="coach-eval-track"><i id="coachEvalRailFill"></i></div><span>♚</span></div><div class="board-stage"><div class="board" id="coachReviewBoard" role="group" aria-label="Game review chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="coach-nav"><button class="btn" type="button" id="coachFirstBtn" aria-label="Go to start">First</button><button class="btn" type="button" id="coachPrevBtn" aria-label="Previous move">Prev</button><button class="btn primary coach-play-btn" type="button" id="coachAutoplayBtn">Auto-play</button><button class="btn" type="button" id="coachNextBtn" aria-label="Next move">Next</button><button class="btn" type="button" id="coachLastBtn" aria-label="Go to end">Last</button></div><div class="coach-board-foot"><span id="coachPlyCounter">Starting position</span><span>White at the bottom</span></div><div class="coach-review-progress"><span id="coachReviewProgress">Preparing review…</span><span class="coach-review-progress-track"><i id="coachProgressFill"></i></span></div></section>
 <aside class="coach-insights-panel" aria-label="Move feedback"><section class="coach-focus-card"><div class="coach-focus-top"><span class="eyebrow">COACH NOTE</span><span class="coach-grade" id="coachFocusGrade">Reviewing</span></div><h3 id="coachFocusTitle">Let’s replay the game</h3><p class="coach-focus-san" id="coachFocusMove"></p><p id="coachFocusNote">Your board will update as you step through each move.</p></section><div class="coach-timeline-head"><strong>Move timeline</strong><span id="coachTimelineCount">0 moves</span><button class="btn small coach-next-key" id="coachNextKeyBtn" type="button" disabled>Next key moment →</button></div><div class="coach-timeline" id="coachMoveTimeline"><div class="coach-loading">Loading game…</div></div><div class="coach-review-legend"><span class="coach-legend-item"><i class="brilliant"></i>Brilliant / great</span><span class="coach-legend-item"><i class="best"></i>Best / good</span><span class="coach-legend-item"><i class="inaccuracy"></i>Inaccuracy</span><span class="coach-legend-item"><i class="blunder"></i>Mistake / blunder</span></div></aside>
-</div><p class="coach-review-disclaimer">Move grades are quick engine estimates. Select any move in the timeline to see it on the board.</p>
+</div><p class="coach-review-disclaimer">Select a move to review it on the board.</p>
 </div></dialog>
 <dialog class="dialog" id="accountDialog" aria-labelledby="accountTitle">
 <div class="dialog-inner">
@@ -682,7 +700,7 @@ body{background:var(--paper);letter-spacing:0}
 <p id="authMessage" style="font-size:13px;color:var(--muted);min-height:18px;margin:8px 0 0"></p>
 </div>
 <div id="accountSignedIn" hidden>
-<div class="account-state"><div class="account-avatar" id="accountAvatar">♙</div><div class="account-copy"><strong id="accountEmail">—</strong><span id="accountStatus">—</span></div></div>
+<div class="account-state"><div class="account-avatar" id="accountAvatar">IQ</div><div class="account-copy"><strong id="accountEmail">—</strong><span id="accountStatus">—</span></div></div>
 <div id="verifyNotice" hidden style="margin:10px 0 0">
 <p style="font-size:13px;color:var(--muted);margin:0 0 8px">Please verify your email before your progress can sync or appear on the leaderboard.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -918,18 +936,19 @@ let puzzleSolutionSan = [];
 let pendingPromotion = null;
 let toastTimer = null;
 let pointerDrag = null;
+let immediateDrop = false;
 let ignoreBoardClickUntil = 0;
 let moveGroups = new Set();
 const botModes = {
-  beginner:{name:"Riley",detail:"A friendly first opponent who keeps things simple.",mark:"RI",rating:"≈400",skill:0,think:180,fallbackDepth:1,searchLimit:180,spread:.7,options:5},
-  casual:{name:"Sam",detail:"Plays at an easygoing pace and gives you room to learn.",mark:"SA",rating:"≈600",skill:2,think:220,fallbackDepth:1,searchLimit:250,spread:.56,options:5},
-  learner:{name:"Jordan",detail:"Develops pieces and starts spotting basic tactics.",mark:"JO",rating:"≈800",skill:4,think:260,fallbackDepth:2,searchLimit:350,spread:.4,options:4},
-  club:{name:"Casey",detail:"A steady club-level test with tactical ideas.",mark:"CA",rating:"≈1000",skill:6,think:300,fallbackDepth:2,searchLimit:500,spread:.3,options:4},
-  challenging:{name:"Morgan",detail:"Watches for forks and punishes loose pieces.",mark:"MO",rating:"≈1200",skill:9,think:350,fallbackDepth:4,searchLimit:700,spread:.2,options:3},
-  advanced:{name:"Avery",detail:"Creates active plans and calculates combinations.",mark:"AV",rating:"≈1500",skill:12,think:400,fallbackDepth:4,searchLimit:900,spread:.1,options:3},
-  expert:{name:"Taylor",detail:"A tough opponent with strong tactical vision.",mark:"TA",rating:"≈1800",skill:16,think:450,fallbackDepth:5,searchLimit:1200,spread:.04,options:2},
-  master:{name:"Alex",detail:"The strongest club challenge, with no deliberate weakening.",mark:"AL",rating:"≈2200",skill:20,think:600,fallbackDepth:6,searchLimit:1600,spread:0,options:2},
-  max:{name:"Stockfish Max",detail:"Full Stockfish, no strength handicap. Requires the site hosted over HTTPS; analyzes until you ask it to move.",mark:"SF",rating:"MAX",skill:20,think:0,fallbackDepth:6,searchLimit:1600,spread:0,infinite:true}
+  beginner:{name:"Riley",detail:"Beginner",mark:"RI",rating:"≈400",skill:0,think:180,fallbackDepth:1,searchLimit:180,spread:.7,options:5},
+  casual:{name:"Sam",detail:"Easy",mark:"SA",rating:"≈600",skill:2,think:220,fallbackDepth:1,searchLimit:250,spread:.56,options:5},
+  learner:{name:"Jordan",detail:"Developing",mark:"JO",rating:"≈800",skill:4,think:260,fallbackDepth:2,searchLimit:350,spread:.4,options:4},
+  club:{name:"Casey",detail:"Club level",mark:"CA",rating:"≈1000",skill:6,think:300,fallbackDepth:2,searchLimit:500,spread:.3,options:4},
+  challenging:{name:"Morgan",detail:"Intermediate",mark:"MO",rating:"≈1200",skill:9,think:350,fallbackDepth:4,searchLimit:700,spread:.2,options:3},
+  advanced:{name:"Avery",detail:"Advanced",mark:"AV",rating:"≈1500",skill:12,think:400,fallbackDepth:4,searchLimit:900,spread:.1,options:3},
+  expert:{name:"Taylor",detail:"Expert",mark:"TA",rating:"≈1800",skill:16,think:450,fallbackDepth:5,searchLimit:1200,spread:.04,options:2},
+  master:{name:"Alex",detail:"Master",mark:"AL",rating:"≈2200",skill:20,think:600,fallbackDepth:6,searchLimit:1600,spread:0,options:2},
+  max:{name:"Stockfish Max",detail:"Strongest engine",mark:"SF",rating:"",skill:20,think:0,fallbackDepth:6,searchLimit:1600,spread:0,infinite:true}
 };
 function renderBotPicker(){
   const grid=el("botPickerGrid");if(!grid)return;
@@ -945,7 +964,7 @@ function selectBot(key,announce=false){
   document.querySelectorAll("[data-level]").forEach(item=>{
     const active=item.dataset.level===level;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))
   });
-  el("botName").textContent=mode.name;el("botRating").textContent=mode.detail;el("botElo").textContent=mode.rating;el("botAvatar").textContent=mode.mark;
+  el("botName").textContent=mode.name;el("botElo").textContent=mode.rating.replace(/^≈/,"");
   el("selectedBotMark").textContent=mode.mark;el("selectedBotName").textContent=mode.name;el("selectedBotDetail").textContent=mode.detail;el("selectedBotRating").textContent=mode.rating;
   save();if(announce)toast("Opponent changed · "+mode.name)
 }
@@ -959,7 +978,7 @@ function renderPuzzlePacks(){
   grid.innerHTML=visiblePacks.map(pack=>{
     const solved=puzzles.slice(pack.start,pack.end).reduce((count,item)=>count+(stats.solvedPuzzles.includes(item.id)?1:0),0);
     const active=pack.index===puzzlePackIndex;
-    return '<button class="puzzle-pack'+(active?' active':'')+(solved===pack.count?' complete':'')+'" type="button" data-puzzle-pack="'+pack.index+'" aria-label="'+pack.tier+' pack '+pack.number+', rating '+pack.min+' to '+pack.max+', '+solved+' of '+pack.count+' solved" aria-pressed="'+active+'"><span class="pack-number">'+String(pack.number).padStart(2,'0')+'</span><span class="pack-rating">'+pack.min+'–'+pack.max+' rating</span><span class="pack-progress">'+solved+'/'+pack.count+' solved</span></button>'
+    return '<button class="puzzle-pack'+(active?' active':'')+(solved===pack.count?' complete':'')+'" type="button" data-puzzle-pack="'+pack.index+'" aria-pressed="'+active+'"><span class="pack-number">'+String(pack.number).padStart(2,'0')+'</span><span class="pack-rating">'+pack.min+'–'+pack.max+' rating</span><span class="pack-progress">'+solved+'/'+pack.count+' solved</span></button>'
   }).join("");
   const selected=puzzlePacks[puzzlePackIndex];
   const solved=selected?puzzles.slice(selected.start,selected.end).reduce((count,item)=>count+(stats.solvedPuzzles.includes(item.id)?1:0),0):0;
@@ -1032,13 +1051,14 @@ function applyPreferences(){
 function showPanel(id,navId=id){
   document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));
   document.querySelectorAll("[data-page]").forEach(b=>{const active=b.dataset.page===navId;b.classList.toggle("active",active);if(b.closest(".nav")){if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}});
-  window.scrollTo({top:0,behavior:"smooth"})
+  window.scrollTo({top:0,behavior:"instant"})
 }
 function nav(id){showPanel(id,id);if(id==="puzzles")drawPuzzle();if(id==="openings")drawOpeningPage()}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>nav(b.dataset.page)));
-el("heroStartBtn").onclick=()=>nav("play");
+
 el("profileBtn").onclick=()=>nav("settings");
 el("brandHome").onclick=()=>nav("home");
+el("heroStartBtn").onclick=()=>nav("play");
 async function inviteFriend(){
   const shareData={title:"IQGambit",text:"Play chess, learn, and solve puzzles with me on IQGambit.",url:location.href};
   try{if(navigator.share){await navigator.share(shareData);return}if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(location.href);toast("IQGambit link copied. Send it to a friend!");return}}catch(error){if(error&&error.name==="AbortError")return}
@@ -1057,6 +1077,7 @@ function cancelPointerDrag(){if(pointerDrag){const d=pointerDrag;pointerDrag=nul
 window.addEventListener("blur",cancelPointerDrag);
 function renderBoard(board,ch,opts){
   board.innerHTML="";
+  const pieceNames={p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
   const orientation=opts.orientation||"white";
   const recent=opts.last||null;
   const active=opts.active||[];
@@ -1065,10 +1086,12 @@ function renderBoard(board,ch,opts){
     const rankIndex=orientation==="white"?row:7-row;
     const square=files[fileIndex]+String(8-rankIndex);
     const piece=ch.get(square);
+    const coords=[];
+    if(opts.showCoords!==false&&col===0)coords.push(String(8-rankIndex));
+    if(opts.showCoords!==false&&row===7)coords.push(files[fileIndex]);
     const button=document.createElement("button");
     button.type="button";button.className="sq "+((row+col)%2?"dark":"light");button.dataset.sq=square;
-    button.setAttribute("role","gridcell");
-    button.setAttribute("aria-label",square+(piece?" "+(piece.color==="w"?"white ":"black ")+piece.type:" empty"));
+    button.setAttribute("aria-label",square+(piece?" "+(piece.color==="w"?"white ":"black ")+pieceNames[piece.type]:" empty")+(coords.length?", "+coords.join(""):""));
     if(opts.selected===square)button.classList.add("sel");
     if(active.includes(square))button.classList.add("legal");
     if(piece&&piece.type==="k"&&piece.color===ch.turn()&&ch.isCheck())button.classList.add("check");
@@ -1076,8 +1099,8 @@ function renderBoard(board,ch,opts){
     if(recent&&(recent.from===square||recent.to===square))button.classList.add("last");
     if(opts.hints&&opts.hints.includes(square))button.classList.add("hint");
     if(piece){const node=document.createElement("span");node.className="piece";node.dataset.color=piece.color;node.dataset.type=piece.type;node.setAttribute("aria-hidden","true");node.textContent=pieceGlyphs[piece.type];button.append(node)}
-    if(opts.showCoords!==false&&col===0){const coordinate=document.createElement("span");coordinate.className="coord";coordinate.textContent=String(8-rankIndex);button.append(coordinate)}
-    if(opts.showCoords!==false&&row===7){const coordinate=document.createElement("span");coordinate.className="coord";coordinate.textContent=files[fileIndex];button.append(coordinate)}
+    if(opts.showCoords!==false&&col===0){const coordinate=document.createElement("span");coordinate.className="coord rank";coordinate.setAttribute("aria-hidden","true");coordinate.textContent=String(8-rankIndex);button.append(coordinate)}
+    if(opts.showCoords!==false&&row===7){const coordinate=document.createElement("span");coordinate.className="coord file";coordinate.setAttribute("aria-hidden","true");coordinate.textContent=files[fileIndex];button.append(coordinate)}
     const moves=opts.dragMoves&&piece?opts.dragMoves(square):[];
     button.onpointerdown=event=>{
       if(!piece||!moves.length||!event.isPrimary||event.button!==0)return;
@@ -1213,7 +1236,10 @@ document.addEventListener("pointerup",event=>{
   ignoreBoardClickUntil=performance.now()+140;
   const target=document.elementFromPoint(event.clientX,event.clientY)?.closest(".sq");
   const to=target&&target.closest(".board")===d.board?target.dataset.sq:null;
-  if(to&&to!==d.from&&d.moves.includes(to))d.drop(d.from,to)
+  if(to&&to!==d.from&&d.moves.includes(to)){
+    immediateDrop=true;
+    try{d.drop(d.from,to)}finally{immediateDrop=false}
+  }
 });
 document.addEventListener("pointercancel",event=>{if(pointerDrag&&event.pointerId===pointerDrag.pointerId)cancelPointerDrag()});
 document.addEventListener("click",event=>{
@@ -1223,7 +1249,7 @@ document.addEventListener("click",event=>{
 },true);
 function draw(){renderBoard(boardEl,game,{orientation:flipped?"black":"white",selected:selected,active:legal,last:lastMove(game),hints:game.hints||[],dragMoves:sq=>!busy&&!gameResigned&&!gameCounted&&game.turn()==="w"?game.moves({square:sq,verbose:true}).map(m=>m.to):[],drop:doHuman,click:playSquare});updateGamePanel()}
 function updateGamePanel(){
-  const status=el("gameStatus"),history=moveHistory(game);
+  const status=el("gameStatus"),history=moveHistory(game);status.dataset.turn=game.turn();
   el("coachReviewBtn").hidden=!(coachReviewAvailable&&history.length>0);
   el("moveCount").textContent=history.length+" "+(history.length===1?"move":"moves");
   el("resignBtn").disabled=gameCounted||gameResigned||history.length===0;
@@ -1231,25 +1257,18 @@ function updateGamePanel(){
   else if(game.isCheckmate()){status.textContent=game.turn()==="w"?"Checkmate · bot wins":"Checkmate · you win";status.className="game-status"}
   else if(game.isDraw()){status.textContent="Drawn game";status.className="game-status"}
   else if(busy){status.textContent="Bot is thinking…";status.className="game-status"}
-  else{status.textContent=(game.isCheck()?"Check · ":"Your move · ")+(game.turn()==="w"?"White":"Black");status.className="game-status"}
+  else{status.textContent=(game.turn()==="w"?"White":"Black")+" to move"+(game.isCheck()?" · Check":"");status.className="game-status"}
   let rows="";
   for(let i=0;i<history.length;i+=2){const active=i+2>=history.length;rows+='<div class="move-row'+(active?" current":"")+'"><span>'+(Math.floor(i/2)+1)+'.</span><span>'+escapeHTML(history[i].san)+'</span><span>'+escapeHTML(history[i+1]?.san||"")+'</span></div>'}
   el("moveList").innerHTML=rows||'<div class="empty">Your first move starts the game.</div>';
   el("moveList").scrollTop=el("moveList").scrollHeight;
-  updateCaptures(history)
-}
-function updateCaptures(history){
-  const you=[],bot=[];let youValue=0,botValue=0;
-  history.forEach(move=>{if(!move.captured)return;const capture={type:move.captured,color:move.color==="w"?"b":"w"};if(move.color==="w"){you.push(capture);youValue+=values[move.captured]}else{bot.push(capture);botValue+=values[move.captured]}});
-  const line=(pieces)=>pieces.length?pieces.map(p=>'<span class="capture-glyph '+p.color+'" title="'+(p.color==="w"?"White":"Black")+' '+p.type+'">'+pieceGlyphs[p.type]+'</span>').join(""):"—";
-  el("youCaptured").innerHTML=line(you);el("botCaptured").innerHTML=line(bot);
-  const advantage=youValue-botValue;el("materialScore").textContent=advantage===0?"Even":(advantage>0?"+":"−")+Math.abs(advantage)
+  
 }
 function hasMoveAnimation(board){return [...moveGroups].some(group=>!group.finished&&(!board||group.board===board))}
 function cancelMoveAnimations(){
   [...moveGroups].forEach(group=>{group.discard=true;group.animations.forEach(animation=>animation.cancel());if(!group.animations.length)group.settle()})
 }
-function animatePiece(board,ch,move,apply,after,duration=205){
+function animatePiece(board,ch,move,apply,after,duration=105){
   playBoardSound("move",move);
   const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const stage=board.parentElement;
@@ -1262,7 +1281,7 @@ function animatePiece(board,ch,move,apply,after,duration=205){
   }
   const overlayStart=overlay&&overlay.getBoundingClientRect();
   const tracks=[];
-  if(!reduced&&overlay&&overlay.animate)for(const step of moves){
+  if(!immediateDrop&&!reduced&&overlay&&overlay.animate)for(const step of moves){
     const sourceSquare=board.querySelector('[data-sq="'+step.from+'"]');
     const source=sourceSquare&&sourceSquare.querySelector(".piece");
     if(!source)continue;
@@ -1484,7 +1503,7 @@ async function getStockfishMove(){
     const timeout=setup.infinite?null:setTimeout(()=>{if(stockfishWaitMove){stockfishWaitMove=null;reject(new Error("Stockfish search timed out"))}},1800);
     stockfishWaitMove={resolve:value=>{clearTimeout(timeout);resolve(value)},reject:error=>{clearTimeout(timeout);reject(error)}};
     worker.postMessage("position fen "+fen);
-    if(setup.infinite){maxBotAnalyzing=true;el("botMoveNowBtn").hidden=false;el("botMoveNowBtn").disabled=false;el("gameStatus").textContent="Stockfish Max is analyzing…";el("boardTip").textContent="Full engine analysis · choose when to play its current best move.";worker.postMessage("go infinite")}
+    if(setup.infinite){maxBotAnalyzing=true;el("botMoveNowBtn").hidden=false;el("botMoveNowBtn").disabled=false;el("gameStatus").textContent="Thinking…";el("boardTip").textContent="Choose when the engine should move.";worker.postMessage("go infinite")}
     else worker.postMessage("go movetime "+setup.think)
   });
   if(!token)return null;
@@ -1496,7 +1515,7 @@ async function botMove(){
   if(game.isGameOver()){busy=false;draw();finishGame();return}
   const turnVersion=gameEpoch;
   const setup=botModes[level]||botModes.casual,depth=setup.fallbackDepth;
-  if(setup.infinite){el("gameStatus").textContent="Loading Stockfish Max…";el("boardTip").textContent="Loading the full engine for this device. First load is about 95 MB."}
+  if(setup.infinite){el("gameStatus").textContent="Loading engine…";el("boardTip").textContent="First load may take a moment."}
   let move=null;
   try{move=await getStockfishMove()}catch(error){if(turnVersion===gameEpoch){stockfishUnavailable=true;stopStockfish();if(setup.infinite)toast("Full Stockfish could not load here; using the local practice engine instead.")}}
   if(turnVersion!==gameEpoch||game.turn()!=="b"||game.isGameOver())return;
@@ -1629,7 +1648,7 @@ function coachEvalLabel(score){
 }
 function stopCoachAutoplay(){
   clearInterval(coachPlaybackTimer);coachPlaybackTimer=null;
-  const button=el("coachAutoplayBtn");if(button){button.textContent="▶ Auto-play";button.setAttribute("aria-pressed","false")}
+  const button=el("coachAutoplayBtn");if(button){button.textContent="Auto-play";button.setAttribute("aria-pressed","false")}
 }
 function refreshCoachVoices(){
   const select=el("coachVoiceSelect");if(!select||!window.speechSynthesis)return;
@@ -1683,7 +1702,7 @@ function stopCoachAudio(message="Audio stopped"){
   const wasActive=coachAudioActive||("speechSynthesis" in window&&(window.speechSynthesis.speaking||window.speechSynthesis.paused));
   coachAudioGeneration++;coachAudioActive=false;clearTimeout(coachAudioTimer);coachAudioTimer=null;
   if("speechSynthesis" in window)window.speechSynthesis.cancel();
-  el("coachAudioPlayBtn").textContent="▶ Listen";el("coachAudioPauseBtn").textContent="Ⅱ Pause";
+  el("coachAudioPlayBtn").textContent="Listen";el("coachAudioPauseBtn").textContent="Pause";
   coachAudioButtons();if(message&&wasActive)el("coachAudioStatus").textContent=message
 }
 let coachAudioTimer=null;
@@ -1838,7 +1857,7 @@ function renderSavedGames(){
     const result=record.resigned?"Resigned":record.result==="1-0"?"Win":record.result==="0-1"?"Loss":"Draw",date=new Date(record.date).toLocaleDateString(undefined,{month:"short",day:"numeric"});
     return '<div class="saved-game-row"><div class="saved-game-copy"><strong>'+escapeHTML(result+" vs "+record.bot)+'</strong><small>'+escapeHTML(date)+" · "+(record.pgn.match(/\d+\./g)||[]).length+" moves"+'</small></div><div class="saved-game-actions"><button class="btn" type="button" data-open-saved-game="'+index+'">Review</button><button class="btn" type="button" data-download-saved-game="'+index+'" aria-label="Download PGN">PGN</button></div></div>'
   }).join(""):'<div class="empty">Finish a game to see it here.</div>';
-  list.innerHTML=markup;if(homeList)homeList.innerHTML=savedGames.length?markup:'<div class="empty">Your finished games will be kept here for your next session.</div>'
+  list.innerHTML=markup;if(homeList)homeList.innerHTML=savedGames.length?markup:'<div class="empty">No games yet.</div>'
 }
 function downloadSavedGame(index){
   const record=savedGames[index];if(!record)return;
@@ -2115,7 +2134,7 @@ function loadPuzzle(index){
   puzzlePackIndex=puzzlePackForIndex(puzzleIndex);
   puzzlePackProgress[puzzlePackIndex]=puzzleIndex;
   puzzleSide=puzzle.turn();puzzleStep=1;puzzleSolutionSan=[];puzzleSelected=null;puzzleSolved=false;puzzleAnimating=false;puzzle.hints=[];
-  el("puzzleBankStat").textContent="TACTICS TRAINING · "+puzzles.length.toLocaleString()+" PUZZLES";el("homePuzzleCount").textContent=puzzles.length.toLocaleString()+" positions";
+  el("puzzleBankStat").textContent="TACTICS TRAINING · "+puzzles.length.toLocaleString()+" PUZZLES";el("homePuzzleCount").textContent=puzzles.length.toLocaleString();
   el("puzzleCount").textContent="Puzzle "+(puzzleIndex+1).toLocaleString()+" of "+puzzles.length.toLocaleString();
   el("puzzleTopic").textContent=chosen.difficulty+" · PUZZLE "+(puzzleIndex+1).toLocaleString();
   el("puzzleDifficulty").textContent=chosen.rating+" · "+chosen.difficulty;
@@ -2159,7 +2178,7 @@ function playPuzzlePly(uci,after){
     const played=puzzle.move({from:move.from,to:move.to,promotion:move.promotion});
     if(played)puzzleSolutionSan.push(played.san);
     puzzleStep++;puzzleSelected=null;drawPuzzle()
-  },after,opponentReply?360:240);
+  },after,opponentReply?160:105);
   return true
 }
 function continuePuzzleLine(){
@@ -2261,14 +2280,14 @@ el("importDataFile").onchange=async event=>{
     }
     if(typeof p.puzzleCoachHidden==="boolean")puzzleCoachHidden=p.puzzleCoachHidden;
     setPuzzleCoachHidden(puzzleCoachHidden);
-    applyPreferences();document.querySelector('[data-level="'+level+'"]').click();rebuildOpeningPosition();drawOpeningPage();updateProgress();loadPuzzle(puzzleIndex);save();toast("Progress restored")
+    applyPreferences();selectBot(level,false);rebuildOpeningPosition();drawOpeningPage();updateProgress();loadPuzzle(puzzleIndex);save();toast("Progress restored")
   }catch(error){toast("That file is not a valid IQGambit progress backup.")}
   event.currentTarget.value=""
 };
 el("resetDataBtn").onclick=()=>{
   if(!window.confirm("Reset this device’s IQGambit progress and settings?"))return;
   stats.lessons=[];stats.solvedPuzzles=[];stats.puzzles=0;stats.games=0;stats.wins=0;stats.losses=0;stats.draws=0;elo=800;savedGames=[];level="casual";theme="light";palette="violet";boardSoundsOn=true;puzzleCoachHidden=false;setPuzzleCoachHidden(false);puzzlePackIndex=0;puzzlePacks.forEach(pack=>puzzlePackProgress[pack.index]=pack.start);puzzleIndex=0;openingIndex=0;openingVariationIndex=0;openingPly=0;openingAdvanced=false;openingPractice=false;
-  applyPreferences();document.querySelector('[data-level="casual"]').click();rebuildOpeningPosition();drawOpeningPage();updateProgress();loadPuzzle(0);save();toast("Local progress reset")
+  applyPreferences();selectBot("casual",false);rebuildOpeningPosition();drawOpeningPage();updateProgress();loadPuzzle(0);save();toast("Local progress reset")
 };
 document.querySelectorAll("[data-promotion]").forEach(button=>button.onclick=()=>{
   const pending=pendingPromotion,choice=button.dataset.promotion;pendingPromotion=null;el("promotionDialog").close();
@@ -2279,7 +2298,7 @@ el("promotionDialog").addEventListener("close",()=>{pendingPromotion=null});
 window.addEventListener("beforeunload",save);
 applyPreferences();
 setPuzzleCoachHidden(puzzleCoachHidden);
-document.querySelector('[data-level="'+level+'"]').click();
+selectBot(level,false);
 rebuildOpeningPosition();drawOpeningPage();updateProgress();draw();loadPuzzle(puzzleIndex);
 
 </script>
