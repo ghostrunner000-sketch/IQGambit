@@ -558,6 +558,7 @@ async function waitForApp() {
     const isFirst = firstAuthEvent;
     firstAuthEvent = false;
     currentUser = user;
+    window.dispatchEvent(new CustomEvent("iqgambit:auth-state", { detail: { signedIn: !!user } }));
     if (!user) {
       userDoc = null;
       pulledForUid = null;
