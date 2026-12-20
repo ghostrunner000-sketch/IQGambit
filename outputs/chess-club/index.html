@@ -540,7 +540,7 @@ body{background:var(--paper);letter-spacing:0}
 <link rel="stylesheet" href="./ui.css">
 <link rel="stylesheet" href="./sunset-app.css">
 <link rel="stylesheet" href="./glass-materials.css">
-<link rel="stylesheet" href="./dune-theme.css"><link rel="stylesheet" href="./reading-rhythm.css"><link rel="stylesheet" href="./type-contrast.css"><link rel="stylesheet" href="./open-layout.css"><link rel="stylesheet" href="./quiet-dividers.css"><link rel="stylesheet" href="./section-grouping.css"><link rel="stylesheet" href="./interaction-feedback.css"><link rel="stylesheet" href="./board-contrast.css"><link rel="stylesheet" href="./page-polish.css"><link rel="stylesheet" href="./clear-glass.css"><link rel="stylesheet" href="./brand-color.css"><link rel="stylesheet" href="./knight-mark.css"><link rel="stylesheet" href="./board-frame.css"><link rel="stylesheet" href="./board-labels.css"><link rel="stylesheet" href="./puzzle-library.css"><link rel="stylesheet" href="./navigation-settings.css"><link rel="stylesheet" href="./page-background.css"><link rel="stylesheet" href="./game-result.css"><link rel="stylesheet" href="./recent-games.css"><link rel="stylesheet" href="./split-screen.css"></head>
+<link rel="stylesheet" href="./dune-theme.css"><link rel="stylesheet" href="./reading-rhythm.css"><link rel="stylesheet" href="./type-contrast.css"><link rel="stylesheet" href="./open-layout.css"><link rel="stylesheet" href="./quiet-dividers.css"><link rel="stylesheet" href="./section-grouping.css"><link rel="stylesheet" href="./interaction-feedback.css"><link rel="stylesheet" href="./board-contrast.css"><link rel="stylesheet" href="./page-polish.css"><link rel="stylesheet" href="./clear-glass.css"><link rel="stylesheet" href="./brand-color.css"><link rel="stylesheet" href="./knight-mark.css"><link rel="stylesheet" href="./board-frame.css"><link rel="stylesheet" href="./board-labels.css"><link rel="stylesheet" href="./puzzle-library.css"><link rel="stylesheet" href="./navigation-settings.css"><link rel="stylesheet" href="./page-background.css"><link rel="stylesheet" href="./game-result.css"><link rel="stylesheet" href="./recent-games.css"><link rel="stylesheet" href="./split-screen.css"><link rel="stylesheet" href="./puzzle-review.css"></head>
 <body class="iq-sunset" data-view="home" data-theme="dark" data-palette="violet">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></g></symbol>
@@ -633,9 +633,13 @@ body{background:var(--paper);letter-spacing:0}
 <div class="section-head"><div><div class="eyebrow" id="puzzleBankStat">TACTICS TRAINING · 3,607 PUZZLES</div><h1>Tactics practice</h1></div><span class="section-stat" id="puzzleCount">Puzzle 1 of 3,607</span></div>
 <div class="puzzle-layout">
 
-<section class="card puzzle-card"><div class="puzzle-top"><span class="puzzle-turn-pill" id="puzzleTurn" data-turn="w">White to move</span><span class="puzzle-difficulty" id="puzzleDifficulty">900 · CLUB</span></div><div class="board-wrap"><div class="board-stage"><div class="board" id="puzzleBoard" role="group" aria-label="Puzzle chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="board-meta"><span>Drag to move or tap a piece</span><span id="puzzleScore">0 solved</span></div><div class="puzzle-actions"><button class="btn" id="puzzlePrevious">← Previous</button><button class="btn" id="puzzleReset">Reset puzzle</button><button class="btn" id="puzzleHint">Hint</button><button class="btn primary next-puzzle" id="puzzleNext">Skip puzzle &nbsp;→</button></div></section>
+<section class="card puzzle-card"><div class="puzzle-top"><span class="puzzle-turn-pill" id="puzzleTurn" data-turn="w">White to move</span><span class="puzzle-difficulty" id="puzzleDifficulty">900 · CLUB</span></div><div class="board-wrap"><div class="board-stage"><div class="board" id="puzzleBoard" role="group" aria-label="Puzzle chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="board-meta"><span>Drag to move or tap a piece</span><span id="puzzleScore">0 solved</span></div><section class="puzzle-review" id="puzzleReview" aria-label="Puzzle move review" hidden>
+<div class="puzzle-review-head"><strong>Puzzle solved</strong><span id="puzzleReviewCount"></span></div>
+<div class="puzzle-review-nav"><button class="btn" type="button" id="puzzleReviewBack" aria-label="Previous move">←</button><span id="puzzleReviewMove"></span><button class="btn" type="button" id="puzzleReviewForward" aria-label="Next move">→</button></div>
+<p id="puzzleReviewExplanation" aria-live="polite"></p>
+</section><div class="puzzle-actions"><button class="btn" id="puzzlePrevious">← Previous</button><button class="btn" id="puzzleReset">Reset puzzle</button><button class="btn" id="puzzleHint">Hint</button><button class="btn primary next-puzzle" id="puzzleNext">Skip puzzle &nbsp;→</button></div></section>
 <section class="card puzzle-packs" aria-label="Puzzle difficulty packs"><div class="puzzle-pack-heading"><div><h2>Choose your level</h2></div></div><div class="puzzle-levels" id="puzzleLevelFilters" role="group" aria-label="Filter puzzles by difficulty"></div><div class="puzzle-pack-grid" id="puzzlePackGrid" role="group" aria-label="Numbered puzzles"></div><div class="puzzle-number-pager" id="puzzleNumberPager"></div></section>
-<aside class="card puzzle-info" id="puzzleInfo"><div class="puzzle-info-head"><div class="eyebrow" id="puzzleTopic">COACHING · LICHESS PUZZLE</div><button class="btn" id="puzzleGuideToggle" type="button" aria-controls="puzzleInfoContent" aria-expanded="true">Hide guide</button></div><div class="puzzle-info-content" id="puzzleInfoContent"><h2 id="puzzleTitle">What to look for</h2><p id="puzzleDescription">Take a moment to scan the whole board. Look for checks, captures, and threats, then calculate the opponent’s strongest reply.</p><div class="puzzle-feedback" id="puzzleFeedback" aria-live="polite">Take your time. The opponent’s replies will play automatically.</div><a class="puzzle-source" id="puzzleSource" href="https://database.lichess.org/" target="_blank" rel="noreferrer">Lichess puzzle data · CC0 ↗</a></div></aside>
+<aside class="card puzzle-info" id="puzzleInfo"><div class="puzzle-info-head"><div class="eyebrow" id="puzzleTopic">COACHING · LICHESS PUZZLE</div><button class="btn" id="puzzleGuideToggle" type="button" aria-controls="puzzleInfoContent" aria-expanded="true">Hide guide</button></div><div class="puzzle-info-content" id="puzzleInfoContent"><h2 id="puzzleTitle">What to look for</h2><p id="puzzleDescription">Take a moment to scan the whole board. Look for checks, captures, and threats, then calculate the opponent’s strongest reply.</p><div class="puzzle-feedback" id="puzzleFeedback" aria-live="polite">Take your time. The opponent’s replies will play automatically.</div></div></aside>
 </div>
 </section>
 
@@ -869,7 +873,7 @@ const stats = {
 let savedGames=cleanSavedGames(bootData.savedGames);
 let elo=Math.max(100,Math.round(Number(bootData.elo)||800));
 if(Array.isArray(bootData.solvedPuzzles))stats.puzzles=stats.solvedPuzzles.length;
-let theme = bootData.visualVersion===2&&bootData.theme==="dark" ? "dark" : "light";
+let theme = bootData.visualVersion===2&&bootData.theme==="light" ? "light" : "dark";
 let palette = ["violet","ocean","coral","sunset"].includes(bootData.palette) ? bootData.palette : "violet";
 let boardSoundsOn = bootData.boardSoundsOn!==false;
 let boardSoundContext = null;
@@ -947,6 +951,9 @@ let puzzleSide = "w";
 let puzzleAnimating = false;
 let puzzleReplyTimer = null;
 let puzzleSolutionSan = [];
+let puzzleExpandedLevel = null;
+let puzzleReviewFrames = [];
+let puzzleReviewIndex = 0;
 let pendingPromotion = null;
 let toastTimer = null;
 let pointerDrag = null;
@@ -997,11 +1004,20 @@ function nextUnsolvedInLevel(index,levelIndex=puzzlePackIndex){
 function renderPuzzlePacks(){
   const grid=el("puzzlePackGrid"),filters=el("puzzleLevelFilters");if(!grid||!filters)return;
   const solved=new Set(stats.solvedPuzzles);
+  const pager=el("puzzleNumberPager");
   filters.innerHTML=puzzlePacks.map(pack=>{
     const done=puzzles.slice(pack.start,pack.end).filter(item=>solved.has(item.id)).length;
-    return '<button class="puzzle-level'+(pack.index===puzzleDifficultyIndex?' active':'')+'" type="button" data-puzzle-level="'+pack.index+'" aria-pressed="'+(pack.index===puzzleDifficultyIndex)+'"><strong>'+pack.tier+'</strong><small>'+done.toLocaleString()+' done</small></button>';
+    const open=pack.index===puzzleExpandedLevel;
+    return '<div class="puzzle-level-group"><button class="puzzle-level'+(pack.index===puzzleDifficultyIndex?' active':'')+'" type="button" data-puzzle-level="'+pack.index+'" aria-expanded="'+open+'"><strong>'+pack.tier+'</strong><small>'+done.toLocaleString()+' done</small><span aria-hidden="true">'+(open?'⌃':'⌄')+'</span></button><div class="puzzle-level-content" '+(open?'':'hidden')+'></div></div>';
   }).join("");
-  filters.querySelectorAll("[data-puzzle-level]").forEach(button=>button.addEventListener("click",()=>selectPuzzleLevel(Number(button.dataset.puzzleLevel))));
+  filters.querySelectorAll("[data-puzzle-level]").forEach(button=>button.addEventListener("click",()=>{
+    const index=Number(button.dataset.puzzleLevel);
+    puzzleExpandedLevel=puzzleExpandedLevel===index?null:index;
+    if(index!==puzzleDifficultyIndex&&puzzleExpandedLevel!==null)selectPuzzleLevel(index);
+    else renderPuzzlePacks();
+  }));
+  const activeGroup=filters.querySelector('[data-puzzle-level="'+puzzleDifficultyIndex+'"]').parentElement;
+  activeGroup.querySelector(".puzzle-level-content").append(grid,pager);
   const pack=puzzlePacks[puzzleDifficultyIndex];if(!pack)return;
   const pages=Math.max(1,Math.ceil(pack.count/PUZZLES_PER_PAGE));
   puzzleNumberPage=Math.max(0,Math.min(pages-1,puzzleNumberPage));
@@ -1012,7 +1028,6 @@ function renderPuzzlePacks(){
   }).join("");
   grid.querySelectorAll("[data-puzzle-index]").forEach(button=>button.addEventListener("click",()=>loadPuzzle(Number(button.dataset.puzzleIndex))));
 
-  const pager=el("puzzleNumberPager");
   pager.innerHTML=pages>1?'<button class="btn" type="button" data-page-step="-1" '+(puzzleNumberPage===0?'disabled':'')+' aria-label="Previous page">←</button><span>Page '+(puzzleNumberPage+1)+' of '+pages+'</span><button class="btn" type="button" data-page-step="1" '+(puzzleNumberPage===pages-1?'disabled':'')+' aria-label="Next page">→</button>':"";
   pager.querySelectorAll("[data-page-step]").forEach(button=>button.addEventListener("click",()=>{puzzleNumberPage+=Number(button.dataset.pageStep);renderPuzzlePacks()}));
 }
@@ -2161,6 +2176,7 @@ function loadPuzzle(index){
   puzzleDifficultyIndex=puzzlePackIndex;
   puzzleNumberPage=Math.floor((puzzleIndex-puzzlePacks[puzzlePackIndex].start)/PUZZLES_PER_PAGE);
   puzzlePackProgress[puzzlePackIndex]=puzzleIndex;
+  puzzleReviewFrames=[];puzzleReviewIndex=0;el("puzzleReview").hidden=true;el("puzzleInfo").hidden=false;
   puzzleSide=puzzle.turn();puzzleStep=1;puzzleSolutionSan=[];puzzleSelected=null;puzzleSolved=false;puzzleAnimating=false;puzzle.hints=[];
   el("puzzleBankStat").textContent="TACTICS TRAINING · "+puzzles.length.toLocaleString()+" PUZZLES";el("homePuzzleCount").textContent=puzzles.length.toLocaleString();
   el("puzzleCount").textContent="";
@@ -2169,20 +2185,79 @@ function loadPuzzle(index){
   el("puzzleTitle").textContent="What to look for";
   el("puzzleDescription").textContent=puzzleCoachingText(chosen);
   el("puzzleTurn").textContent=(puzzleSide==="w"?"White":"Black")+" to move";
-  el("puzzleSource").href=chosen.url;
-  el("puzzleSource").textContent="Lichess source · "+chosen.id+" ↗";
+
   el("puzzleFeedback").className="puzzle-feedback";
   el("puzzleFeedback").textContent="Take your time. The opponent’s replies will play automatically.";
   el("puzzlePrevious").disabled=puzzleIndex===0;
   el("puzzleNext").textContent="Skip puzzle  →";el("puzzleNext").classList.remove("show");renderPuzzlePacks();drawPuzzle();save()
 }
 function drawPuzzle(){
+  if(puzzleSolved&&puzzleReviewFrames.length){renderPuzzleReview();return}
   const active=puzzleSelected?puzzle.moves({square:puzzleSelected,verbose:true}).map(move=>move.to):[];
   renderBoard(puzzleBoard,puzzle,{orientation:puzzleSide==="w"?"white":"black",selected:puzzleSelected,active,last:lastMove(puzzle),hints:puzzle.hints||[],dragMoves:square=>!puzzleAnimating&&!puzzleSolved&&puzzle.turn()===puzzleSide?puzzle.moves({square:square,verbose:true}).map(move=>move.to):[],drop:puzzleDrop,click:puzzleClick});
   el("puzzleTurn").dataset.turn=puzzle.turn();
   el("puzzleTurn").textContent=puzzleAnimating?"Playing the line…":(puzzleSide==="w"?"White":"Black")+" to move";
   el("puzzleScore").textContent=stats.puzzles+" solved";
 }
+
+// Build review positions from the moves actually played in this puzzle.
+function reviewAttacks(position,move,square,piece){
+  const dx=square.charCodeAt(0)-move.to.charCodeAt(0),dy=Number(square[1])-Number(move.to[1]);
+  if(!dx&&!dy)return false;
+  if(piece.type==="p")return Math.abs(dx)===1&&dy===(piece.color==="w"?1:-1);
+  if(piece.type==="n")return Math.abs(dx)*Math.abs(dy)===2;
+  if(piece.type==="k")return Math.max(Math.abs(dx),Math.abs(dy))===1;
+  const diagonal=Math.abs(dx)===Math.abs(dy),straight=dx===0||dy===0;
+  if(!(piece.type==="q"&&(diagonal||straight)||piece.type==="r"&&straight||piece.type==="b"&&diagonal))return false;
+  const sx=Math.sign(dx),sy=Math.sign(dy);
+  for(let x=move.to.charCodeAt(0)+sx,y=Number(move.to[1])+sy;x!==square.charCodeAt(0)||y!==Number(square[1]);x+=sx,y+=sy){
+    if(position.get(String.fromCharCode(x)+y))return false;
+  }
+  return true;
+}
+function buildPuzzleReview(item){
+  const names={p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
+  const frames=[];
+  try{
+    const position=new Chess(item.fen);
+    item.moves.forEach((uci,index)=>{
+      const candidate=moveFromUciOn(position,uci);
+      if(!candidate)return;
+      const move=position.move({from:candidate.from,to:candidate.to,promotion:candidate.promotion});
+      if(!move||index===0)return; // The first move sets up the puzzle.
+      const moved=position.get(move.to),targets=[];
+      for(const row of position.board())for(const target of row){
+        if(target&&target.color!==move.color&&moved&&reviewAttacks(position,move,target.square,moved))targets.push(target);
+      }
+      const actor=move.color===puzzleSide?"Your":"The other side’s";
+      const piece=names[move.piece],valuable=targets.filter(t=>t.type!=="p");
+      let explanation;
+      if(move.san.includes("#"))explanation=actor+" "+piece+" delivers checkmate.";
+      else if(valuable.length>=2){
+        const first=valuable[0],second=valuable[1];
+        explanation=actor+" "+piece+" forks the "+names[first.type]+" and "+names[second.type]+" by attacking both.";
+      }else if(move.san.includes("+"))explanation=actor+" "+piece+" gives check, so the king must be protected.";
+      else if(move.promotion)explanation=actor+" pawn reaches the last rank and becomes a "+names[move.promotion]+".";
+      else if(move.captured)explanation=actor+" "+piece+" captures a "+names[move.captured]+".";
+      else if(valuable.length)explanation=actor+" "+piece+" moves to "+move.to+" and attacks the "+names[valuable[0].type]+".";
+      else explanation=actor+" "+piece+" moves to "+move.to+".";
+      frames.push({fen:position.fen(),move:{from:move.from,to:move.to},san:move.san,color:move.color,explanation});
+    });
+  }catch(error){}
+  return frames;
+}
+function renderPuzzleReview(){
+  const frame=puzzleReviewFrames[puzzleReviewIndex];if(!frame)return;
+  const position=new Chess(frame.fen);
+  renderBoard(puzzleBoard,position,{orientation:puzzleSide==="w"?"white":"black",last:frame.move,click:()=>{}});
+  el("puzzleReviewCount").textContent=(puzzleReviewIndex+1)+" of "+puzzleReviewFrames.length;
+  el("puzzleReviewMove").textContent=(frame.color==="w"?"White":"Black")+" · "+frame.san;
+  el("puzzleReviewExplanation").textContent=frame.explanation;
+  el("puzzleReviewBack").disabled=puzzleReviewIndex===0;
+  el("puzzleReviewForward").disabled=puzzleReviewIndex===puzzleReviewFrames.length-1;
+  el("puzzleTurn").textContent="Puzzle solved";
+}
+
 function puzzleDrop(from,to){attemptPuzzleMove(from,to)}
 function puzzleClick(square){
   if(puzzleSolved||puzzleAnimating||puzzle.turn()!==puzzleSide)return;
@@ -2212,7 +2287,9 @@ function playPuzzlePly(uci,after){
 }
 function continuePuzzleLine(){
   if(puzzleStep>=puzzleLine.length){
-    puzzleSolved=true;puzzleAnimating=false;puzzleSelected=null;drawPuzzle();
+    puzzleSolved=true;puzzleAnimating=false;puzzleSelected=null;
+    puzzleReviewFrames=buildPuzzleReview(puzzles[puzzleIndex]);puzzleReviewIndex=Math.max(0,puzzleReviewFrames.length-1);
+    el("puzzleInfo").hidden=true;el("puzzleReview").hidden=false;drawPuzzle();
     const target=puzzles[puzzleIndex];
     if(!stats.solvedPuzzles.includes(target.id)){
       stats.solvedPuzzles.push(target.id);stats.puzzles=stats.solvedPuzzles.length;
@@ -2224,11 +2301,7 @@ function continuePuzzleLine(){
 
     const nextInPack=nextUnsolvedInLevel(puzzleIndex);
     puzzlePackProgress[puzzlePackIndex]=nextInPack>=0?nextInPack:puzzleIndex;
-    renderPuzzlePacks();save();updateProgress();el("puzzleTopic").textContent="PUZZLE COMPLETE · "+target.topic;
-    el("puzzleTitle").textContent="Why it worked";
-    el("puzzleDescription").textContent=puzzleTakeaway(target);
-    el("puzzleFeedback").className="puzzle-feedback good";
-    el("puzzleFeedback").textContent="Solution line · "+puzzleSolutionSan.join(" ");
+    renderPuzzlePacks();save();updateProgress();
     el("puzzleNext").textContent="Next puzzle  →";el("puzzleNext").classList.add("show");return
   }
   if(puzzle.turn()===puzzleSide){
@@ -2263,6 +2336,8 @@ function attemptPuzzleMove(from,to){
 el("puzzlePrevious").onclick=()=>{const start=puzzlePacks[puzzlePackIndex].start;if(puzzleIndex>start)loadPuzzle(puzzleIndex-1);else toast("First puzzle in this level.")};
 el("puzzleNext").onclick=()=>{const next=nextUnsolvedInLevel(puzzleIndex);if(next>=0)loadPuzzle(next);else if(puzzlePackIndex<PUZZLE_PACK_COUNT-1)selectPuzzleLevel(puzzlePackIndex+1);else loadPuzzle(puzzlePacks[puzzlePackIndex].start)};
 el("puzzleReset").onclick=()=>loadPuzzle(puzzleIndex);
+el("puzzleReviewBack").onclick=()=>{if(puzzleReviewIndex>0){puzzleReviewIndex--;renderPuzzleReview()}};
+el("puzzleReviewForward").onclick=()=>{if(puzzleReviewIndex<puzzleReviewFrames.length-1){puzzleReviewIndex++;renderPuzzleReview()}};
 el("puzzleGuideToggle").onclick=()=>{setPuzzleCoachHidden(!puzzleCoachHidden);save()};
 el("puzzleHint").onclick=()=>{
   if(puzzleSolved)return toast("Solved · continue to the next puzzle or reset to try again.");
@@ -2317,7 +2392,7 @@ el("importDataFile").onchange=async event=>{
 };
 el("resetDataBtn").onclick=()=>{
   if(!window.confirm("Reset this device’s IQGambit progress and settings?"))return;
-  stats.lessons=[];stats.solvedPuzzles=[];stats.puzzles=0;stats.games=0;stats.wins=0;stats.losses=0;stats.draws=0;elo=800;savedGames=[];level="casual";theme="light";palette="violet";boardSoundsOn=true;puzzleCoachHidden=false;setPuzzleCoachHidden(false);puzzlePackIndex=0;puzzlePacks.forEach(pack=>puzzlePackProgress[pack.index]=pack.start);puzzleIndex=0;openingIndex=0;openingVariationIndex=0;openingPly=0;openingAdvanced=false;openingPractice=false;
+  stats.lessons=[];stats.solvedPuzzles=[];stats.puzzles=0;stats.games=0;stats.wins=0;stats.losses=0;stats.draws=0;elo=800;savedGames=[];level="casual";theme="dark";palette="violet";boardSoundsOn=true;puzzleCoachHidden=false;setPuzzleCoachHidden(false);puzzlePackIndex=0;puzzlePacks.forEach(pack=>puzzlePackProgress[pack.index]=pack.start);puzzleIndex=0;openingIndex=0;openingVariationIndex=0;openingPly=0;openingAdvanced=false;openingPractice=false;
   applyPreferences();selectBot("casual",false);rebuildOpeningPosition();drawOpeningPage();updateProgress();loadPuzzle(0);save();toast("Local progress reset")
 };
 document.querySelectorAll("[data-promotion]").forEach(button=>button.onclick=()=>{

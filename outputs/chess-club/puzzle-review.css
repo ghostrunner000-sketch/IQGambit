@@ -1,0 +1,69 @@
+/* Expand a level to browse its puzzles. */
+body.iq-sunset[data-theme][data-palette] #puzzles .puzzle-levels {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px !important;
+}
+body.iq-sunset #puzzles .puzzle-level-group {
+  min-width: 0;
+}
+body.iq-sunset[data-theme][data-palette] #puzzles .puzzle-level-group .puzzle-level {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 8px !important;
+  padding: 10px 12px !important;
+  border-radius: 12px;
+}
+body.iq-sunset #puzzles .puzzle-level-group .puzzle-level small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+body.iq-sunset #puzzles .puzzle-level-content[hidden],
+body.iq-sunset #puzzles .puzzle-review[hidden],
+body.iq-sunset #puzzles .puzzle-info[hidden] {
+  display: none !important;
+}
+body.iq-sunset #puzzles .puzzle-level-content {
+  padding: 2px 0 8px;
+  min-width: 0;
+}
+body.iq-sunset #puzzles .puzzle-level-content .puzzle-pack-grid {
+  max-height: 240px;
+  overflow-y: auto;
+}
+body.iq-sunset #puzzles .puzzle-review:not([hidden]) {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,.08);
+}
+body.iq-sunset #puzzles .puzzle-review-head,
+body.iq-sunset #puzzles .puzzle-review-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+body.iq-sunset #puzzles .puzzle-review-head span {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+body.iq-sunset #puzzles .puzzle-review-nav .btn {
+  min-width: 36px;
+  min-height: 34px;
+  padding: 5px 10px;
+}
+body.iq-sunset #puzzles .puzzle-review p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
