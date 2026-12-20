@@ -99,3 +99,15 @@ body.iq-sunset[data-theme][data-palette] .topbar .settings-trigger svg {
     justify-self: center;
   }
 }
+
+body.iq-sunset .topbar .settings-trigger {
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+}
+body.iq-sunset .topbar .settings-trigger svg {
+  display: block;
+  margin: 0;
+  width: 21px;
+  height: 21px;
+}
