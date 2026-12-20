@@ -1,0 +1,38 @@
+body.iq-sunset #play .recent-games {
+  margin-top: 16px;
+}
+body.iq-sunset #play .recent-games > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 14px;
+  color: var(--ink);
+  background: rgba(255,255,255,.09);
+  font-size: 14px;
+  font-weight: 600;
+}
+body.iq-sunset #play .recent-games > summary::-webkit-details-marker {
+  display: none;
+}
+body.iq-sunset #play .recent-games > summary:hover {
+  background: rgba(255,255,255,.17);
+}
+body.iq-sunset #play .recent-games-count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+body.iq-sunset #play .recent-games-chevron {
+  transition: transform .15s;
+}
+body.iq-sunset #play .recent-games[open] .recent-games-chevron {
+  transform: rotate(180deg);
+}
+body.iq-sunset #play .recent-games .saved-games-list {
+  margin-top: 12px;
+}
