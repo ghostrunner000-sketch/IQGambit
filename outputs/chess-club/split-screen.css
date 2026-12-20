@@ -1,0 +1,79 @@
+/* Narrow windows, including desktop split-screen. */
+body.iq-sunset .layout,
+body.iq-sunset .layout .panel,
+body.iq-sunset :is(.play-grid,.puzzle-layout,.side-stack,.settings-grid,.opening-workspace,.opening-study-grid) > * {
+  min-width: 0;
+}
+body.iq-sunset :is(.player-meta,.opponent-card-copy,.progress-copy,.saved-game-copy) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.iq-sunset :is(.controls,.puzzle-actions,.opening-controls,.saved-game-actions) {
+  flex-wrap: wrap;
+}
+@media (max-width: 1050px) {
+  body.iq-sunset[data-theme][data-palette] .topbar {
+    grid-template-columns: minmax(0,1fr) auto !important;
+    height: auto !important;
+    min-height: 0;
+    gap: 10px;
+    padding: 12px clamp(14px,3vw,30px) !important;
+  }
+  body.iq-sunset[data-theme][data-palette] .topbar .brand {
+    grid-column: 1; grid-row: 1;
+  }
+  body.iq-sunset[data-theme][data-palette] .topbar .settings-trigger {
+    grid-column: 2; grid-row: 1;
+  }
+  body.iq-sunset[data-theme][data-palette] .topbar .nav {
+    grid-column: 1 / -1; grid-row: 2;
+    justify-self: center;
+    width: max-content !important;
+    max-width: 100%;
+    overflow-x: auto !important;
+  }
+  body.iq-sunset[data-theme][data-palette] .topbar .nav button {
+    flex: 0 0 auto;
+  }
+  body.iq-sunset[data-theme][data-palette] #play .play-grid,
+  body.iq-sunset[data-theme][data-palette] #puzzles .puzzle-layout {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 26px !important;
+  }
+  body.iq-sunset[data-theme][data-palette] #puzzles :is(.puzzle-card,.puzzle-packs,.puzzle-info) {
+    grid-column: 1; grid-row: auto;
+  }
+  body.iq-sunset[data-theme][data-palette] #play .side-stack {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 24px !important;
+  }
+  body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) .settings-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 24px !important;
+  }
+  body.iq-sunset[data-view="home"] .layout {
+    height: auto !important;
+    min-height: calc(100dvh - 120px) !important;
+    overflow: visible !important;
+  }
+}
+@media (max-width: 760px) {
+  body.iq-sunset[data-theme][data-palette] #play .side-stack,
+  body.iq-sunset[data-theme][data-palette] .layout .panel:not(#home) .settings-grid {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+  body.iq-sunset:not(:has(#home.active)) .layout {
+    padding: 24px clamp(14px,3vw,24px) 36px !important;
+  }
+  body.iq-sunset .layout .section-head {
+    flex-wrap: wrap;
+  }
+  body.iq-sunset .dialog {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+  }
+  body.iq-sunset :is(.player-line,.opponent-card-top,.board-meta) {
+    flex-wrap: wrap;
+  }
+}
