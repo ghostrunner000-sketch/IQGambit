@@ -540,7 +540,7 @@ body{background:var(--paper);letter-spacing:0}
 <link rel="stylesheet" href="./ui.css">
 <link rel="stylesheet" href="./sunset-app.css">
 <link rel="stylesheet" href="./glass-materials.css">
-<link rel="stylesheet" href="./dune-theme.css"><link rel="stylesheet" href="./reading-rhythm.css"><link rel="stylesheet" href="./type-contrast.css"><link rel="stylesheet" href="./open-layout.css"><link rel="stylesheet" href="./quiet-dividers.css"><link rel="stylesheet" href="./section-grouping.css"><link rel="stylesheet" href="./interaction-feedback.css"><link rel="stylesheet" href="./board-contrast.css"><link rel="stylesheet" href="./page-polish.css"><link rel="stylesheet" href="./clear-glass.css"><link rel="stylesheet" href="./brand-color.css"><link rel="stylesheet" href="./knight-mark.css"><link rel="stylesheet" href="./board-frame.css"><link rel="stylesheet" href="./board-labels.css"><link rel="stylesheet" href="./puzzle-library.css"><link rel="stylesheet" href="./navigation-settings.css"><link rel="stylesheet" href="./page-background.css"></head>
+<link rel="stylesheet" href="./dune-theme.css"><link rel="stylesheet" href="./reading-rhythm.css"><link rel="stylesheet" href="./type-contrast.css"><link rel="stylesheet" href="./open-layout.css"><link rel="stylesheet" href="./quiet-dividers.css"><link rel="stylesheet" href="./section-grouping.css"><link rel="stylesheet" href="./interaction-feedback.css"><link rel="stylesheet" href="./board-contrast.css"><link rel="stylesheet" href="./page-polish.css"><link rel="stylesheet" href="./clear-glass.css"><link rel="stylesheet" href="./brand-color.css"><link rel="stylesheet" href="./knight-mark.css"><link rel="stylesheet" href="./board-frame.css"><link rel="stylesheet" href="./board-labels.css"><link rel="stylesheet" href="./puzzle-library.css"><link rel="stylesheet" href="./navigation-settings.css"><link rel="stylesheet" href="./page-background.css"><link rel="stylesheet" href="./game-result.css"></head>
 <body class="iq-sunset" data-view="home" data-theme="dark" data-palette="violet">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></g></symbol>
@@ -586,7 +586,7 @@ body{background:var(--paper);letter-spacing:0}
 <div class="play-grid">
 <section class="card game-card">
 <div class="game-heading"><button class="btn small coach-review-btn" id="coachReviewBtn" type="button" hidden>Review with coach</button></div>
-<div class="player-line"><div class="player-meta"><b id="botName">Sam</b><span class="rating" id="botElo">600</span></div><span class="game-status" id="gameStatus" data-turn="w" role="status">White to move</span></div>
+<div class="player-line"><div class="player-meta"><b id="botName">Sam</b><span class="rating" id="botElo">600</span></div><span class="game-status" id="gameStatus" data-turn="w" role="status">White to move</span><span class="game-result-bubble" id="gameResultBubble" role="status" hidden></span></div>
 <div class="load-error" id="loadError">Chess rules did not load. Check your internet connection, then refresh IQGambit.</div>
 <div class="board-wrap"><div class="board-stage"><div class="board" id="board" role="group" aria-label="Chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div>
 <div class="player-line bottom"><div class="player-meta"><b>You</b></div></div>
@@ -1270,6 +1270,9 @@ document.addEventListener("click",event=>{
 },true);
 function draw(){renderBoard(boardEl,game,{orientation:flipped?"black":"white",selected:selected,active:legal,last:lastMove(game),hints:game.hints||[],dragMoves:sq=>!busy&&!gameResigned&&!gameCounted&&game.turn()==="w"?game.moves({square:sq,verbose:true}).map(m=>m.to):[],drop:doHuman,click:playSquare});updateGamePanel()}
 function updateGamePanel(){
+  const resultBubble=el("gameResultBubble"),ended=gameResigned||game.isGameOver();
+  resultBubble.hidden=!ended;el("gameStatus").hidden=ended;
+  resultBubble.textContent=!ended?"":gameResigned?"You resigned":game.isCheckmate()?(game.turn()==="b"?"You won · Checkmate":"Bot won · Checkmate"):"Draw";
   const status=el("gameStatus"),history=moveHistory(game);status.dataset.turn=game.turn();
   el("coachReviewBtn").hidden=!(coachReviewAvailable&&history.length>0);
   el("moveCount").textContent=history.length+" "+(history.length===1?"move":"moves");

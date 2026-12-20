@@ -1,0 +1,42 @@
+/* Center the final result above the play board. */
+body.iq-sunset #play .game-card .player-line:not(.bottom) {
+  position: relative;
+  min-height: 42px;
+}
+body.iq-sunset #play .game-result-bubble:not([hidden]) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 22px;
+  border: 1px solid rgba(255, 238, 218, .45);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .15);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+body.iq-sunset #play :is(.game-result-bubble,.game-status)[hidden] {
+  display: none !important;
+}
+@media (max-width: 480px) {
+  body.iq-sunset #play .game-card .player-line:not(.bottom):has(.game-result-bubble:not([hidden])) {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  body.iq-sunset #play .game-result-bubble:not([hidden]) {
+    position: static;
+    transform: none;
+    margin: 0 auto;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+}
