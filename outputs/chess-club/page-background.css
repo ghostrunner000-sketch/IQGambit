@@ -1,0 +1,28 @@
+/* Keep the landscape visible behind every workspace, including light mode. */
+body.iq-sunset[data-view]:not([data-view="home"]) {
+  min-height: 100vh;
+  background: #342d29 !important;
+  isolation: isolate;
+}
+body.iq-sunset[data-view]:not([data-view="home"])::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(53,44,39,.40), rgba(48,40,37,.58) 48%, rgba(42,35,32,.70)),
+    url("./assets/dune-landscape.jpg") center / cover no-repeat;
+}
+body.iq-sunset[data-theme="light"][data-view]:not([data-view="home"])::before {
+  background: linear-gradient(180deg, rgba(255,240,222,.35), rgba(255,237,216,.59)),
+    url("./assets/dune-landscape.jpg") center / cover no-repeat;
+}
+body.iq-sunset[data-view]:not([data-view="home"]) .layout {
+  position: relative;
+  z-index: 2;
+}
+body.iq-sunset[data-view]:not([data-view="home"]) .topbar {
+  position: sticky;
+  z-index: 20;
+}
