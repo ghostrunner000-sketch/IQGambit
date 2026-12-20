@@ -596,7 +596,7 @@ body{background:var(--paper);letter-spacing:0}
 <aside class="side-stack">
 <section class="card side-card"><h3>Opponent</h3><div class="opponent-card"><div class="opponent-card-top"><div class="opponent-card-mark" id="selectedBotMark" aria-hidden="true">SA</div><div class="opponent-card-copy"><strong id="selectedBotName">Sam</strong><span id="selectedBotDetail">Easygoing practice opponent</span></div><span class="opponent-card-rating" id="selectedBotRating">≈600</span></div><button class="btn primary" type="button" id="exploreBotsBtn">Change opponent <span aria-hidden="true">→</span></button></div></section>
 <section class="card side-card"><div class="moves-head"><h3 class="side-title">Move list</h3><span id="moveCount">0 moves</span></div><div class="move-list" id="moveList"><div class="empty">Your first move starts the game.</div></div></section>
-<section class="card side-card"><div class="progress-head"><div class="progress-icon">✦</div><div class="progress-copy"><strong>Your progress</strong><span id="progressText">A lesson or puzzle is a good place to start.</span></div><div class="progress-count" id="progressCount">0/8</div></div><div class="track"><div class="fill" id="progressFill"></div></div><details class="recent-games"><summary><span>Recent games</span><span class="recent-games-count" id="savedGamesCount">0 saved</span><span class="recent-games-chevron" aria-hidden="true">⌄</span></summary><div class="saved-games-list" id="savedGamesList"><div class="empty">Finish a game to see it here.</div></div></details></section>
+<section class="card side-card"><div class="progress-head"><div class="progress-icon">✦</div><div class="progress-copy"><strong>Your progress</strong><span id="progressText">A lesson or puzzle is a good place to start.</span></div><div class="progress-count" id="progressCount">0/8</div></div><div class="track"><div class="fill" id="progressFill"></div></div><div class="recent-games"><button class="recent-games-toggle" id="recentGamesToggle" type="button" aria-expanded="false" aria-controls="recentGamesPanel"><span>Recent games</span><span class="recent-games-count" id="savedGamesCount">0 saved</span><span class="recent-games-chevron" aria-hidden="true">⌄</span></button><div class="recent-games-panel" id="recentGamesPanel" hidden><div class="saved-games-list" id="savedGamesList"><div class="empty">Finish a game to see it here.</div></div></div></div></section>
 
 </aside>
 </div>
@@ -1911,6 +1911,7 @@ function undoTurn(){
   game.undo();if(game.turn()==="b"&&game.history().length)game.undo();
   selected=null;legal=[];gameCounted=false;gameResigned=false;coachReviewAvailable=false;coachReviewEpoch++;save();draw();toast("Turn taken back")
 }
+el("recentGamesToggle").onclick=()=>{const panel=el("recentGamesPanel"),button=el("recentGamesToggle");panel.hidden=!panel.hidden;button.setAttribute("aria-expanded",String(!panel.hidden))};
 el("coachReviewBtn").onclick=()=>reviewGame();
 for(const savedList of [el("savedGamesList"),el("homeSavedGamesList")])savedList.addEventListener("click",event=>{
   const reviewButton=event.target.closest("[data-open-saved-game]"),downloadButton=event.target.closest("[data-download-saved-game]");
