@@ -1,48 +1,17 @@
+/* Recent games adapts to its own width, including the narrow Play sidebar. */
 body.iq-sunset #play .recent-games {
   margin-top: 16px;
-}
-body.iq-sunset #play .recent-games > summary {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  list-style: none;
-  cursor: pointer;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 9px 14px;
-  color: var(--ink);
-  background: rgba(255,255,255,.09);
-  font-size: 14px;
-  font-weight: 600;
-}
-body.iq-sunset #play .recent-games > summary::-webkit-details-marker {
-  display: none;
-}
-body.iq-sunset #play .recent-games > summary:hover {
-  background: rgba(255,255,255,.17);
-}
-body.iq-sunset #play .recent-games-count {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
-}
-body.iq-sunset #play .recent-games-chevron {
-  transition: transform .15s;
-}
-body.iq-sunset #play .recent-games[open] .recent-games-chevron {
-  transform: rotate(180deg);
-}
-body.iq-sunset #play .recent-games .saved-games-list {
-  margin-top: 12px;
-}
-
-body.iq-sunset #play .recent-games > .recent-games-toggle {
-  display: flex !important;
-  align-items: center;
-  gap: 9px;
+  min-width: 0;
   width: 100%;
-  min-height: 38px;
+  container-type: inline-size;
+}
+body.iq-sunset #play .recent-games .recent-games-toggle {
+  display: flex !important;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
   padding: 9px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -51,17 +20,78 @@ body.iq-sunset #play .recent-games > .recent-games-toggle {
   font: 600 14px/1.3 "Segoe UI", Arial, sans-serif;
   cursor: pointer;
 }
-body.iq-sunset #play .recent-games > .recent-games-toggle:hover {
+body.iq-sunset #play .recent-games .recent-games-toggle:hover {
   background: rgba(255,255,255,.17);
+}
+body.iq-sunset #play .recent-games-count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px !important;
+  font-weight: 500;
+  white-space: nowrap;
+}
+body.iq-sunset #play .recent-games-chevron {
+  flex: none;
+  transition: transform .15s;
+}
+body.iq-sunset #play .recent-games-toggle[aria-expanded="true"] .recent-games-chevron {
+  transform: rotate(180deg);
 }
 body.iq-sunset #play .recent-games-panel[hidden] {
   display: none !important;
 }
 body.iq-sunset #play .recent-games-panel:not([hidden]) {
   display: block;
-  max-height: 280px;
-  overflow-y: auto;
+  margin-top: 10px;
 }
-body.iq-sunset #play .recent-games-toggle[aria-expanded="true"] .recent-games-chevron {
-  transform: rotate(180deg);
+body.iq-sunset #play .recent-games .saved-games-list {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-height: 340px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+body.iq-sunset #play .recent-games .saved-game-row {
+  display: grid !important;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0,1fr) auto !important;
+  gap: 10px !important;
+  align-items: center !important;
+  padding: 12px 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+body.iq-sunset #play .recent-games .saved-game-copy {
+  min-width: 0;
+}
+body.iq-sunset #play .recent-games .saved-game-copy strong,
+body.iq-sunset #play .recent-games .saved-game-copy small {
+  white-space: normal !important;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  line-height: 1.4;
+}
+body.iq-sunset #play .recent-games .saved-game-actions {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+}
+body.iq-sunset #play .recent-games .saved-game-actions .btn {
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+@container (max-width: 420px) {
+  body.iq-sunset #play .recent-games .saved-game-row {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 8px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.iq-sunset #play .recent-games-chevron { transition: none; }
 }
