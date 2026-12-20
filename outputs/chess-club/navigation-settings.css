@@ -54,3 +54,48 @@ body.iq-sunset #puzzles .puzzle-turn-pill[data-turn="b"]::before {background:#33
  body.iq-sunset[data-theme][data-palette] .topbar .settings-trigger {grid-column:2;grid-row:1;width:36px;height:36px;padding:7px}
  body.iq-sunset[data-theme][data-palette] .topbar .nav {grid-column:1/-1;grid-row:2;max-width:100%}
 }
+
+/* Align all three header elements to the same center line. */
+body.iq-sunset[data-theme][data-palette] .topbar {
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) !important;
+  align-items: center !important;
+  column-gap: 12px;
+}
+body.iq-sunset[data-theme][data-palette] .topbar .settings-trigger {
+  box-sizing: border-box;
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  justify-self: end;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  line-height: 1;
+  transform: none;
+}
+body.iq-sunset[data-theme][data-palette] .topbar .settings-trigger svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+@media (max-width: 700px) {
+  body.iq-sunset[data-theme][data-palette] .topbar {
+    grid-template-columns: minmax(0,1fr) auto !important;
+    row-gap: 8px;
+  }
+  body.iq-sunset[data-theme][data-palette] .topbar .settings-trigger {
+    grid-column: 2;
+    grid-row: 1;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+  body.iq-sunset[data-theme][data-palette] .topbar .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+}
