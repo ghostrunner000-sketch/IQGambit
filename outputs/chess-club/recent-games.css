@@ -95,3 +95,60 @@ body.iq-sunset #play .recent-games .saved-game-actions .btn {
 @media (prefers-reduced-motion: reduce) {
   body.iq-sunset #play .recent-games-chevron { transition: none; }
 }
+/* The dropdown uses one scroll area and full-width rows at every sidebar size. */
+body.iq-sunset #play .recent-games {
+  container-type: normal;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+body.iq-sunset #play .recent-games .recent-games-panel:not([hidden]) {
+  display: block;
+  max-height: 340px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 10px;
+}
+body.iq-sunset #play .recent-games .saved-games-list {
+  display: block !important;
+  width: 100% !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  margin: 0;
+  padding: 0;
+}
+body.iq-sunset #play .recent-games .saved-games-list > .saved-game-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+  padding: 12px 0 !important;
+}
+body.iq-sunset #play .recent-games .saved-game-copy {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+body.iq-sunset #play .recent-games .saved-game-copy :is(strong,small) {
+  display: block;
+  width: auto !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  text-overflow: clip !important;
+}
+body.iq-sunset #play .recent-games .saved-game-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+}
+body.iq-sunset #play .recent-games .saved-game-actions .btn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
