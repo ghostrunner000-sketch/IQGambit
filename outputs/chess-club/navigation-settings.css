@@ -67,14 +67,39 @@ body.iq-sunset[data-theme][data-palette] #puzzles .puzzle-turn-pill {
  box-shadow:none!important;font-size:12px;font-weight:600;
 }
 body.iq-sunset #puzzles .puzzle-turn-pill::before {
- content:"";width:11px;height:11px;border-radius:3px;box-sizing:border-box;
- background:#fff8e9;border:1px solid #766858;
+ content:none!important;display:none!important;
 }
-body.iq-sunset #puzzles .puzzle-turn-pill[data-turn="b"]::before {background:#332b28;border-color:#b8a897}
+body.iq-sunset[data-theme][data-palette] #play .player-line .game-status {gap:0!important}
+body.iq-sunset[data-theme][data-palette] #puzzles .puzzle-turn-pill {gap:0!important}
 @media(max-width:700px){
  body.iq-sunset[data-theme][data-palette] .topbar {grid-template-columns:1fr auto!important;height:auto!important;gap:8px}
  body.iq-sunset[data-theme][data-palette] .topbar .settings-trigger {grid-column:2;grid-row:1;width:36px;height:36px;padding:7px}
  body.iq-sunset[data-theme][data-palette] .topbar .nav {grid-column:1/-1;grid-row:2;max-width:100%}
+}
+
+/* Let the nav pill breathe around its tabs, while staying inside the viewport. */
+body.iq-sunset[data-theme][data-palette] .topbar .nav {
+ box-sizing:border-box;max-width:calc(100vw - 40px);transform:none!important;
+}
+body.iq-sunset[data-theme][data-palette] .topbar .nav:has(button:hover) {
+ padding:8px 12px!important;gap:8px!important;
+}
+body.iq-sunset[data-theme][data-palette] .topbar .nav button {
+ min-width:0;box-sizing:border-box;transform:none!important;
+ transition:padding .18s ease,background-color .18s ease,color .18s ease!important;
+}
+@media(max-width:700px) {
+ body.iq-sunset[data-theme][data-palette] .topbar .nav {
+  width:max-content!important;max-width:calc(100vw - 32px)!important;
+  padding:5px!important;gap:2px!important;
+ }
+ body.iq-sunset[data-theme][data-palette] .topbar .nav:has(button:hover) {
+  padding:5px!important;gap:2px!important;
+ }
+ body.iq-sunset[data-theme][data-palette] .topbar .nav button {
+  flex:0 1 auto;padding-left:clamp(5px,2vw,10px)!important;padding-right:clamp(5px,2vw,10px)!important;
+  font-size:clamp(10px,2.9vw,12px)!important;
+ }
 }
 
 /* Align all three header elements to the same center line. */
