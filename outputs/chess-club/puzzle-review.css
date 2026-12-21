@@ -67,3 +67,20 @@ body.iq-sunset #puzzles .puzzle-review p {
   font-size: 15px;
   line-height: 1.5;
 }
+
+/* Completed puzzles remain visible at a glance. */
+body.iq-sunset[data-theme][data-palette] #puzzles .puzzle-number.complete {
+  background: #31553e !important;
+  border: 1px solid #648b6d !important;
+  color: #e1f4de !important;
+  font-weight: 700;
+}
+body.iq-sunset[data-theme][data-palette] #puzzles .puzzle-number.complete.active {
+  outline: 2px solid #a9d4a2;
+  outline-offset: 1px;
+}
+body.iq-sunset[data-theme="light"][data-palette] #puzzles .puzzle-number.complete {
+  background: #467451 !important;
+  border-color: #31553e !important;
+  color: #f2ffef !important;
+}
