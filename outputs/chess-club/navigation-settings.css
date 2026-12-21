@@ -66,8 +66,9 @@ body.iq-sunset[data-theme][data-palette] #puzzles .puzzle-turn-pill {
  color:var(--ink)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
  box-shadow:none!important;font-size:12px;font-weight:600;
 }
-body.iq-sunset #puzzles .puzzle-turn-pill::before {
- content:none!important;display:none!important;
+body.iq-sunset[data-theme][data-palette] #puzzles .puzzle-turn-pill::before {
+ content:none!important;display:none!important;width:0!important;height:0!important;margin:0!important;padding:0!important;
+ background:none!important;border:0!important;
 }
 body.iq-sunset[data-theme][data-palette] #play .player-line .game-status {gap:0!important}
 body.iq-sunset[data-theme][data-palette] #puzzles .puzzle-turn-pill {gap:0!important}

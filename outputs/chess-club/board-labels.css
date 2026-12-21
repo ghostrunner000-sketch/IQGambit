@@ -27,5 +27,8 @@ body.iq-sunset[data-theme][data-palette] #play .player-line .game-status {
  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 2px 8px rgba(35,27,22,.13);
  color:var(--ink)!important;font-size:14px;font-weight:650;line-height:1.2;white-space:nowrap;
 }
-body.iq-sunset #play .game-status::before {content:none!important;display:none!important}
+body.iq-sunset[data-theme][data-palette] #play .player-line .game-status::before {
+ content:none!important;display:none!important;width:0!important;height:0!important;margin:0!important;padding:0!important;
+ background:none!important;border:0!important;
+}
 body.iq-sunset #play .game-heading:has(.coach-review-btn[hidden]) {display:none!important}
