@@ -64,3 +64,8 @@ body.iq-sunset:has(#home.active) #home .sunset-actions {
   width: max-content;
   max-width: calc(100% - 32px);
 }
+
+body.iq-sunset:has(#home.active) #home.active {
+  position: relative !important;
+  height: 100% !important;
+}
