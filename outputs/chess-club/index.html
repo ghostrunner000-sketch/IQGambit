@@ -656,7 +656,7 @@ body{background:var(--paper);letter-spacing:0}
 <div class="section-head"><div><h1>Settings</h1></div></div>
 <div class="settings-grid">
 <section class="card settings-card"><h2>Player profile</h2><p id="settingsProfileCopy">Manage your IQGambit account.</p><div class="account-state"><div class="account-avatar" id="settingsAvatar">G</div><div class="account-copy"><strong id="accountName">Guest player</strong><span id="accountDescription">Saved in this browser</span></div></div><div class="data-actions" style="margin-top:12px"><button class="btn primary" type="button" id="openAccountFromSettings">Sign in / Account</button></div></section>
-<section class="card settings-card"><h2>Display</h2><div class="theme-toggle"><div><strong>Dark mode</strong><span></span></div><label class="switch"><input id="darkModeToggle" type="checkbox" aria-label="Dark mode"><span class="switch-track"></span></label></div><div class="theme-toggle"><div><strong>Board sounds</strong><span>Play sounds during games.</span></div><label class="switch"><input id="boardSoundsToggle" type="checkbox" aria-label="Board sounds"><span class="switch-track"></span></label></div><div style="padding-top:15px"><strong style="font-size:14px">Color schemes</strong><div class="palette-list" id="paletteList">
+<section class="card settings-card"><h2>Display</h2><div class="theme-toggle"><div><strong>Board sounds</strong><span>Play sounds during games.</span></div><label class="switch"><input id="boardSoundsToggle" type="checkbox" aria-label="Board sounds"><span class="switch-track"></span></label></div><div style="padding-top:15px"><strong style="font-size:14px">Color schemes</strong><div class="palette-list" id="paletteList">
 <button class="palette-choice active" data-palette-choice="violet"><span class="swatches"><i style="background:#a57049"></i><i style="background:#e4ae76"></i></span><span>Dune &amp; ivory</span><span class="checkmark">✓</span></button>
 <button class="palette-choice" data-palette-choice="ocean"><span class="swatches"><i style="background:#1d6fe8"></i><i style="background:#39c6d0"></i></span><span>Blue &amp; aqua</span><span class="checkmark">✓</span></button>
 <button class="palette-choice" data-palette-choice="coral"><span class="swatches"><i style="background:#d9376e"></i><i style="background:#ffca55"></i></span><span>Berry &amp; sun</span><span class="checkmark">✓</span></button>
@@ -875,7 +875,7 @@ const stats = {
 let savedGames=cleanSavedGames(bootData.savedGames);
 let elo=Math.max(100,Math.round(Number(bootData.elo)||800));
 if(Array.isArray(bootData.solvedPuzzles))stats.puzzles=stats.solvedPuzzles.length;
-let theme = bootData.visualVersion===2&&bootData.theme==="light" ? "light" : "dark";
+const theme = "dark";
 let palette = ["violet","ocean","coral","sunset"].includes(bootData.palette) ? bootData.palette : "violet";
 let boardSoundsOn = bootData.boardSoundsOn!==false;
 let boardSoundContext = null;
@@ -1081,7 +1081,6 @@ function playBoardSound(kind,move){
 }
 function applyPreferences(){
   document.body.dataset.theme=theme;document.body.dataset.palette=palette;
-  el("darkModeToggle").checked=theme==="dark";
   el("boardSoundsToggle").checked=boardSoundsOn;
   document.querySelectorAll("[data-palette-choice]").forEach(b=>b.classList.toggle("active",b.dataset.paletteChoice===palette))
 }
@@ -2383,7 +2382,6 @@ el("puzzleHint").onclick=()=>{
   const frames=buildPuzzleReview(puzzles[puzzleIndex]),frame=frames[puzzleStep-1];
   if(frame){openPuzzleCoach();displayPuzzleCoachFrame(frame,false,true)}
 };
-el("darkModeToggle").onchange=event=>{theme=event.currentTarget.checked?"dark":"light";applyPreferences();save()};
 el("boardSoundsToggle").onchange=event=>{boardSoundsOn=event.currentTarget.checked;save()};
 document.querySelectorAll("[data-palette-choice]").forEach(button=>button.onclick=()=>{
   palette=button.dataset.paletteChoice;applyPreferences();save()
@@ -2405,7 +2403,6 @@ el("importDataFile").onchange=async event=>{
     stats.puzzles=stats.solvedPuzzles.length;stats.games=Math.max(0,Number(p.games)||0);savedGames=cleanSavedGames(p.savedGames);
     stats.wins=Math.max(0,Number(p.wins)||0);stats.losses=Math.max(0,Number(p.losses)||0);stats.draws=Math.max(0,Number(p.draws)||0);elo=Math.max(100,Math.round(Number(p.elo)||800));
     if(["casual","club","expert"].includes(p.level))level=p.level;
-    if(["light","dark"].includes(p.theme))theme=p.theme;
     if(["violet","ocean","coral","sunset"].includes(p.palette))palette=p.palette;
     if(typeof p.boardSoundsOn==="boolean")boardSoundsOn=p.boardSoundsOn;
     if(Number.isInteger(Number(p.openingIndex)))openingIndex=Math.max(0,Math.min(openingGuides.length-1,Number(p.openingIndex)));
@@ -2427,7 +2424,7 @@ el("importDataFile").onchange=async event=>{
 };
 el("resetDataBtn").onclick=()=>{
   if(!window.confirm("Reset this device’s IQGambit progress and settings?"))return;
-  stats.lessons=[];stats.solvedPuzzles=[];stats.puzzles=0;stats.games=0;stats.wins=0;stats.losses=0;stats.draws=0;elo=800;savedGames=[];level="casual";theme="dark";palette="violet";boardSoundsOn=true;puzzleCoachHidden=false;setPuzzleCoachHidden(false);puzzlePackIndex=0;puzzlePacks.forEach(pack=>puzzlePackProgress[pack.index]=pack.start);puzzleIndex=0;openingIndex=0;openingVariationIndex=0;openingPly=0;openingAdvanced=false;openingPractice=false;
+  stats.lessons=[];stats.solvedPuzzles=[];stats.puzzles=0;stats.games=0;stats.wins=0;stats.losses=0;stats.draws=0;elo=800;savedGames=[];level="casual";palette="violet";boardSoundsOn=true;puzzleCoachHidden=false;setPuzzleCoachHidden(false);puzzlePackIndex=0;puzzlePacks.forEach(pack=>puzzlePackProgress[pack.index]=pack.start);puzzleIndex=0;openingIndex=0;openingVariationIndex=0;openingPly=0;openingAdvanced=false;openingPractice=false;
   applyPreferences();selectBot("casual",false);rebuildOpeningPosition();drawOpeningPage();updateProgress();loadPuzzle(0);save();toast("Local progress reset")
 };
 document.querySelectorAll("[data-promotion]").forEach(button=>button.onclick=()=>{
