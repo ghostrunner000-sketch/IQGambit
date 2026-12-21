@@ -1,0 +1,33 @@
+/* Legacy account controls stay out of the visible interface. */
+body.iq-sunset #accountDialog :is(#profileChessCom,#syncChessCom,#verifyChessCom,#syncNow,#verifyNotice),
+body.iq-sunset #accountDialog #profileForm > label[hidden] {
+  display: none !important;
+}
+/* Save profile shares the same finish as the other account actions. */
+body.iq-sunset #accountDialog #saveProfile {
+  background: rgba(255,255,255,.10) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+}
+
+/* Give primary controls a little lift without moving the layout. */
+body.iq-sunset :is(.btn,.sunset-action,.palette-choice,.puzzle-level,.bot-choice,.opening-choice,.settings-trigger,.topbar .nav button):not(:disabled) {
+  transition: transform .18s ease, filter .18s ease, background-color .18s ease, border-color .18s ease !important;
+  transform-origin: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.iq-sunset :is(.btn,.sunset-action,.palette-choice,.puzzle-level,.bot-choice,.opening-choice,.settings-trigger,.topbar .nav button):not(:disabled):hover {
+    transform: translateY(-2px) scale(1.025) !important;
+    filter: brightness(1.13);
+  }
+}
+body.iq-sunset :is(.btn,.sunset-action,.palette-choice,.puzzle-level,.bot-choice,.opening-choice,.settings-trigger,.topbar .nav button):not(:disabled):active {
+  transform: translateY(0) scale(.975) !important;
+  filter: brightness(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  body.iq-sunset :is(.btn,.sunset-action,.palette-choice,.puzzle-level,.bot-choice,.opening-choice,.settings-trigger,.topbar .nav button):not(:disabled) {
+    transition: none !important;
+    transform: none !important;
+  }
+}

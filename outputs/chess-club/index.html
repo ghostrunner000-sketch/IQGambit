@@ -540,7 +540,7 @@ body{background:var(--paper);letter-spacing:0}
 <link rel="stylesheet" href="./ui.css">
 <link rel="stylesheet" href="./sunset-app.css">
 <link rel="stylesheet" href="./glass-materials.css">
-<link rel="stylesheet" href="./dune-theme.css"><link rel="stylesheet" href="./reading-rhythm.css"><link rel="stylesheet" href="./type-contrast.css"><link rel="stylesheet" href="./open-layout.css"><link rel="stylesheet" href="./quiet-dividers.css"><link rel="stylesheet" href="./section-grouping.css"><link rel="stylesheet" href="./interaction-feedback.css"><link rel="stylesheet" href="./board-contrast.css"><link rel="stylesheet" href="./page-polish.css"><link rel="stylesheet" href="./clear-glass.css"><link rel="stylesheet" href="./brand-color.css"><link rel="stylesheet" href="./knight-mark.css"><link rel="stylesheet" href="./board-frame.css"><link rel="stylesheet" href="./board-labels.css"><link rel="stylesheet" href="./puzzle-library.css"><link rel="stylesheet" href="./navigation-settings.css"><link rel="stylesheet" href="./page-background.css"><link rel="stylesheet" href="./game-result.css"><link rel="stylesheet" href="./recent-games.css"><link rel="stylesheet" href="./split-screen.css"><link rel="stylesheet" href="./puzzle-review.css"><link rel="stylesheet" href="./home-centering.css"></head>
+<link rel="stylesheet" href="./dune-theme.css"><link rel="stylesheet" href="./reading-rhythm.css"><link rel="stylesheet" href="./type-contrast.css"><link rel="stylesheet" href="./open-layout.css"><link rel="stylesheet" href="./quiet-dividers.css"><link rel="stylesheet" href="./section-grouping.css"><link rel="stylesheet" href="./interaction-feedback.css"><link rel="stylesheet" href="./board-contrast.css"><link rel="stylesheet" href="./page-polish.css"><link rel="stylesheet" href="./clear-glass.css"><link rel="stylesheet" href="./brand-color.css"><link rel="stylesheet" href="./knight-mark.css"><link rel="stylesheet" href="./board-frame.css"><link rel="stylesheet" href="./board-labels.css"><link rel="stylesheet" href="./puzzle-library.css"><link rel="stylesheet" href="./navigation-settings.css"><link rel="stylesheet" href="./page-background.css"><link rel="stylesheet" href="./game-result.css"><link rel="stylesheet" href="./recent-games.css"><link rel="stylesheet" href="./split-screen.css"><link rel="stylesheet" href="./puzzle-review.css"><link rel="stylesheet" href="./home-centering.css"><link rel="stylesheet" href="./button-motion.css"></head>
 <body class="iq-sunset" data-view="home" data-theme="dark" data-palette="violet">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></g></symbol>
@@ -653,7 +653,7 @@ body{background:var(--paper);letter-spacing:0}
 <section class="panel" id="settings">
 <div class="section-head"><div><h1>Settings</h1></div></div>
 <div class="settings-grid">
-<section class="card settings-card"><h2>Player profile</h2><p id="settingsProfileCopy">Sign in to save progress to your account and appear on the leaderboard.</p><div class="account-state"><div class="account-avatar" id="settingsAvatar">G</div><div class="account-copy"><strong id="accountName">Guest player</strong><span id="accountDescription">Saved in this browser</span></div></div><div class="data-actions" style="margin-top:12px"><button class="btn primary" type="button" id="openAccountFromSettings">Sign in / Account</button></div><div class="setup-note">Without an account, progress stays in this browser. Sign in with Google or email to sync across devices and join the leaderboard.</div></section>
+<section class="card settings-card"><h2>Player profile</h2><p id="settingsProfileCopy">Manage your IQGambit account.</p><div class="account-state"><div class="account-avatar" id="settingsAvatar">G</div><div class="account-copy"><strong id="accountName">Guest player</strong><span id="accountDescription">Saved in this browser</span></div></div><div class="data-actions" style="margin-top:12px"><button class="btn primary" type="button" id="openAccountFromSettings">Sign in / Account</button></div></section>
 <section class="card settings-card"><h2>Display</h2><div class="theme-toggle"><div><strong>Dark mode</strong><span></span></div><label class="switch"><input id="darkModeToggle" type="checkbox" aria-label="Dark mode"><span class="switch-track"></span></label></div><div class="theme-toggle"><div><strong>Board sounds</strong><span>Play sounds during games.</span></div><label class="switch"><input id="boardSoundsToggle" type="checkbox" aria-label="Board sounds"><span class="switch-track"></span></label></div><div style="padding-top:15px"><strong style="font-size:14px">Color schemes</strong><div class="palette-list" id="paletteList">
 <button class="palette-choice active" data-palette-choice="violet"><span class="swatches"><i style="background:#a57049"></i><i style="background:#e4ae76"></i></span><span>Dune &amp; ivory</span><span class="checkmark">✓</span></button>
 <button class="palette-choice" data-palette-choice="ocean"><span class="swatches"><i style="background:#1d6fe8"></i><i style="background:#39c6d0"></i></span><span>Blue &amp; aqua</span><span class="checkmark">✓</span></button>
@@ -721,17 +721,17 @@ body{background:var(--paper);letter-spacing:0}
 <form id="profileForm" style="display:grid;gap:10px;margin-top:12px">
 <label style="font-size:12px;color:var(--quiet)">Leaderboard username</label>
 <input id="profileUsername" maxlength="20" placeholder="Your display name" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink)">
-<label style="font-size:12px;color:var(--quiet)">Chess.com username</label>
-<input id="profileChessCom" maxlength="50" placeholder="e.g. hikaru" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink)">
+<label hidden style="font-size:12px;color:var(--quiet)">Chess.com username</label>
+<input hidden id="profileChessCom" maxlength="50" placeholder="e.g. hikaru" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink)">
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<button class="btn primary" type="submit" id="saveProfile">Save profile</button>
-<button class="btn" type="button" id="syncChessCom">Sync chess.com rating</button>
-<button class="btn" type="button" id="verifyChessCom">Verify ownership</button>
+<button class="btn" type="submit" id="saveProfile">Save profile</button>
+<button class="btn" type="button" hidden id="syncChessCom">Sync chess.com rating</button>
+<button class="btn" type="button" hidden id="verifyChessCom">Verify ownership</button>
 </div>
 <p id="profileMessage" style="font-size:13px;color:var(--muted);min-height:18px;margin:0"></p>
 </form>
 <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-<button class="btn" type="button" id="syncNow">Sync progress now</button>
+<button class="btn" type="button" hidden id="syncNow">Sync progress now</button>
 <button class="btn" type="button" id="signOut">Sign out</button>
 </div>
 </div>

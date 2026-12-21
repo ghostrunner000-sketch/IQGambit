@@ -216,14 +216,11 @@ function renderUI() {
   const settingsAvatar = $("settingsAvatar");
   if (settingsAvatar) settingsAvatar.textContent = signedIn ? initial : "G";
   setText("accountName", signedIn ? displayName : "Guest player");
-  setText("accountDescription", signedIn
-    ? (currentUser.email || "") + (currentUser.emailVerified ? " · synced to the cloud" : " · email not verified")
-    : "Saved in this browser only");
+  setText("accountDescription", signedIn ? (currentUser.email || "") : "Local profile");
+
   const manageBtn = $("openAccountFromSettings");
   if (manageBtn) manageBtn.textContent = signedIn ? "Manage account" : "Sign in / Create account";
-  setText("settingsProfileCopy", signedIn
-    ? "Your progress is saved to your account and follows you to any device."
-    : "Sign in to save progress to your account and appear on the leaderboard.");
+  setText("settingsProfileCopy", "Manage your IQGambit account.");
 
   if (!CONFIGURED) {
     setText("authMessage", "Accounts aren't connected yet. See SETUP.md to plug in Firebase.");
@@ -237,7 +234,7 @@ function renderUI() {
   setText("accountTitle", "Your account");
   setText("accountEmail", currentUser.email || "");
   const verified = !!currentUser.emailVerified;
-  setText("accountStatus", verified ? "Signed in · progress syncing" : "Signed in · email not verified");
+  setText("accountStatus", "Signed in");
   const vn = $("verifyNotice");
   if (vn) vn.hidden = verified;
 
@@ -294,8 +291,8 @@ async function handleEmailSignUp() {
   try {
     const cred = await createUserWithEmailAndPassword(auth, email, pw);
     await sendEmailVerification(cred.user);
-    setText("profileMessage", "Account created. Check your inbox for the verification link, then reload.", true);
-    bridge()?.toast?.("Account created — verify your email to start syncing.");
+    setText("profileMessage", "Account created.", true);
+    bridge()?.toast?.("Account created.");
   } catch (e) {
     setText("authMessage", friendlyError(e));
   }
@@ -472,23 +469,18 @@ async function loadLeaderboard() {
     const snap = await getDocs(query(collection(db, "users"), orderBy("elo", "desc"), limit(100)));
     const rows = snap.docs.map((d) => d.data()).filter((u) => u && u.username);
     if (!rows.length) {
-      body.innerHTML = '<p style="color:var(--muted)">No ranked players yet. Create an account, verify your email, and solve a puzzle to appear here.</p>';
+      body.innerHTML = '<p style="color:var(--muted)">No ranked players yet. Solve a puzzle to get started.</p>';
       return;
     }
     let html = '<table class="lb-table">' +
       '<thead><tr>' +
       '<th>#</th><th>Player</th><th>IQGambit Elo</th>' +
-      '<th>Chess.com Rapid</th><th>Puzzles</th></tr></thead><tbody>';
+      '<th>Puzzles</th></tr></thead><tbody>';
     rows.forEach((u, i) => {
-      const rapid = u.chessComRapid != null
-        ? esc(String(u.chessComRapid)) + (u.chessComVerified ? ' <span class="lb-verified" title="Ownership verified">verified</span>' : "")
-        : "&mdash;";
-      const tag = u.chessComUsername ? ` <span class="lb-handle">@${esc(u.chessComUsername)}</span>` : "";
       html += "<tr>" +
         `<td class="lb-rank">${i + 1}</td>` +
-        `<td class="lb-player">${esc(u.username)}${tag}</td>` +
+        `<td class="lb-player">${esc(u.username)}</td>` +
         `<td class="lb-elo">${num(u.elo) || 800}</td>` +
-        `<td>${rapid}</td>` +
         `<td>${num(u.puzzlesSolved)}</td></tr>`;
     });
     html += "</tbody></table>";
