@@ -23,8 +23,9 @@ body.iq-sunset[data-theme][data-palette] #play .player-meta .rating {
 body.iq-sunset #play .player-meta .rating:empty {display:none}
 body.iq-sunset[data-theme][data-palette] #play .player-line .game-status {
  display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-height:34px;padding:7px 13px;
- border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(48,42,37,.32)!important;
- color:var(--ink)!important;font-size:13px;font-weight:650;line-height:1.2;
+ border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.09)!important;
+ backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 2px 6px rgba(35,27,22,.09);
+ color:var(--ink)!important;font-size:13px;font-weight:650;line-height:1.2;white-space:nowrap;
 }
 body.iq-sunset #play .game-status::before {
  content:"";width:12px;height:12px;flex:none;border-radius:50%;
