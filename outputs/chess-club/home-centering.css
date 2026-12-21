@@ -51,3 +51,16 @@ body.iq-sunset:has(#home.active) #home .sunset-actions {
     margin-bottom: 12px !important;
   }
 }
+
+/* Keep the title centered and place the action lower in the hero. */
+body.iq-sunset:has(#home.active) .layout {
+  position: relative !important;
+}
+body.iq-sunset:has(#home.active) #home .sunset-actions {
+  position: absolute !important;
+  top: 75%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+}
