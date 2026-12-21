@@ -30,7 +30,8 @@ body.iq-sunset :is(.controls,.puzzle-actions,.opening-controls,.saved-game-actio
     justify-self: center;
     width: max-content !important;
     max-width: 100%;
-    overflow-x: auto !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
   }
   body.iq-sunset[data-theme][data-palette] .topbar .nav button {
     flex: 0 0 auto;
