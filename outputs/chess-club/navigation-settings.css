@@ -23,6 +23,17 @@ body.iq-sunset[data-theme][data-palette] .topbar .settings-trigger {
  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:none;
  transition:background-color .15s,border-color .15s;
 }
+/* Small screens use a content-sized pill so hover never creates a scrollbar. */
+@media (max-width:700px) {
+ body.iq-sunset[data-theme][data-palette] .topbar .nav {
+  width:max-content!important;max-width:calc(100vw - 36px)!important;
+  overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;
+  justify-content:center!important;gap:7px!important;
+ }
+ body.iq-sunset[data-theme][data-palette] .topbar .nav:has(button:hover) {
+  padding:9px 14px!important;gap:9px!important;
+ }
+}
 body.iq-sunset[data-theme][data-palette]:has(#home.active) .topbar .settings-trigger {color:#244b3d;border-color:rgba(36,75,61,.4)}
 body.iq-sunset .settings-trigger svg {width:22px;height:22px}
 body.iq-sunset .settings-trigger:is(:hover,.active) {background:rgba(255,255,255,.22)!important}
