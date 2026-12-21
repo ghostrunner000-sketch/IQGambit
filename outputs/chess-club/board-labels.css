@@ -22,10 +22,11 @@ body.iq-sunset[data-theme][data-palette] #play .player-meta .rating {
 }
 body.iq-sunset #play .player-meta .rating:empty {display:none}
 body.iq-sunset[data-theme][data-palette] #play .player-line .game-status {
- display:inline-flex;align-items:center;gap:9px;margin-left:auto;min-height:40px;padding:9px 16px;
+ display:inline-flex;align-items:center;justify-content:center;gap:0;margin-left:auto;min-height:40px;padding:8px 14px!important;box-sizing:border-box;
  border:1px solid rgba(255,255,255,.42)!important;border-radius:999px!important;background:rgba(255,255,255,.14)!important;
  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 2px 8px rgba(35,27,22,.13);
- color:var(--ink)!important;font-size:14px;font-weight:650;line-height:1.2;white-space:nowrap;
+ color:var(--ink)!important;font-family:'Segoe UI',Arial,sans-serif!important;font-size:12px!important;font-weight:500!important;
+ letter-spacing:normal!important;line-height:1.2!important;white-space:nowrap;
 }
 body.iq-sunset[data-theme][data-palette] #play .player-line .game-status::before {
  content:none!important;display:none!important;width:0!important;height:0!important;margin:0!important;padding:0!important;
