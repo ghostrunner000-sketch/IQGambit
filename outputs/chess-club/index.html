@@ -540,7 +540,7 @@ body{background:var(--paper);letter-spacing:0}
 <link rel="stylesheet" href="./ui.css">
 <link rel="stylesheet" href="./sunset-app.css">
 <link rel="stylesheet" href="./glass-materials.css">
-<link rel="stylesheet" href="./dune-theme.css"><link rel="stylesheet" href="./reading-rhythm.css"><link rel="stylesheet" href="./type-contrast.css"><link rel="stylesheet" href="./open-layout.css"><link rel="stylesheet" href="./quiet-dividers.css"><link rel="stylesheet" href="./section-grouping.css"><link rel="stylesheet" href="./interaction-feedback.css"><link rel="stylesheet" href="./board-contrast.css"><link rel="stylesheet" href="./page-polish.css"><link rel="stylesheet" href="./clear-glass.css"><link rel="stylesheet" href="./brand-color.css"><link rel="stylesheet" href="./knight-mark.css"><link rel="stylesheet" href="./board-frame.css"><link rel="stylesheet" href="./board-labels.css"><link rel="stylesheet" href="./puzzle-library.css"><link rel="stylesheet" href="./navigation-settings.css"><link rel="stylesheet" href="./page-background.css"><link rel="stylesheet" href="./game-result.css"><link rel="stylesheet" href="./recent-games.css"><link rel="stylesheet" href="./split-screen.css"><link rel="stylesheet" href="./puzzle-review.css"><link rel="stylesheet" href="./home-centering.css"><link rel="stylesheet" href="./button-motion.css"></head>
+<link rel="stylesheet" href="./dune-theme.css"><link rel="stylesheet" href="./reading-rhythm.css"><link rel="stylesheet" href="./type-contrast.css"><link rel="stylesheet" href="./open-layout.css"><link rel="stylesheet" href="./quiet-dividers.css"><link rel="stylesheet" href="./section-grouping.css"><link rel="stylesheet" href="./interaction-feedback.css"><link rel="stylesheet" href="./board-contrast.css"><link rel="stylesheet" href="./page-polish.css"><link rel="stylesheet" href="./clear-glass.css"><link rel="stylesheet" href="./brand-color.css"><link rel="stylesheet" href="./knight-mark.css"><link rel="stylesheet" href="./board-frame.css"><link rel="stylesheet" href="./board-labels.css"><link rel="stylesheet" href="./puzzle-library.css"><link rel="stylesheet" href="./navigation-settings.css"><link rel="stylesheet" href="./page-background.css"><link rel="stylesheet" href="./game-result.css"><link rel="stylesheet" href="./recent-games.css"><link rel="stylesheet" href="./split-screen.css"><link rel="stylesheet" href="./puzzle-review.css"><link rel="stylesheet" href="./home-centering.css"><link rel="stylesheet" href="./button-motion.css"><script src="./puzzle-coach.js"></script><link rel="stylesheet" href="./coach-panel.css"></head>
 <body class="iq-sunset" data-view="home" data-theme="dark" data-palette="violet">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></g></symbol>
@@ -633,11 +633,13 @@ body{background:var(--paper);letter-spacing:0}
 <div class="section-head"><div><div class="eyebrow" id="puzzleBankStat">TACTICS TRAINING · 3,607 PUZZLES</div><h1>Tactics practice</h1></div><span class="section-stat" id="puzzleCount">Puzzle 1 of 3,607</span></div>
 <div class="puzzle-layout">
 
-<section class="card puzzle-card"><div class="puzzle-top"><span class="puzzle-turn-pill" id="puzzleTurn" data-turn="w">White to move</span><span class="puzzle-difficulty" id="puzzleDifficulty">900 · CLUB</span></div><div class="board-wrap"><div class="board-stage"><div class="board" id="puzzleBoard" role="group" aria-label="Puzzle chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="board-meta"><span>Drag to move or tap a piece</span><span id="puzzleScore">0 solved</span></div><section class="puzzle-review" id="puzzleReview" aria-label="Puzzle move review" hidden>
-<div class="puzzle-review-head"><strong>Puzzle solved</strong><span id="puzzleReviewCount"></span></div>
-<div class="puzzle-review-nav"><button class="btn" type="button" id="puzzleReviewBack" aria-label="Previous move">←</button><span id="puzzleReviewMove"></span><button class="btn" type="button" id="puzzleReviewForward" aria-label="Next move">→</button></div>
+<section class="card puzzle-card"><div class="puzzle-top"><span class="puzzle-turn-pill" id="puzzleTurn" data-turn="w">White to move</span><span class="puzzle-difficulty" id="puzzleDifficulty">900 · CLUB</span></div><div class="board-wrap"><div class="board-stage"><div class="board" id="puzzleBoard" role="group" aria-label="Puzzle chess board"></div><div class="move-overlay" aria-hidden="true"></div></div></div><div class="board-meta"><span>Drag to move or tap a piece</span><span id="puzzleScore">0 solved</span></div><p class="puzzle-status" id="puzzleStatus" role="status"></p><section class="puzzle-coach" id="puzzleReview" aria-label="Move coach">
+<button class="puzzle-coach-toggle" type="button" id="puzzleCoachToggle" aria-expanded="false" aria-controls="puzzleCoachPanel"><span>Move coach</span><span class="coach-chevron" aria-hidden="true">⌄</span></button>
+<div class="puzzle-coach-panel" id="puzzleCoachPanel" hidden>
+<div class="puzzle-review-head"><strong id="puzzleReviewMove">Move hint</strong><span id="puzzleReviewCount"></span></div>
+<div class="puzzle-review-nav" id="puzzleReviewNav" hidden><button class="btn" type="button" id="puzzleReviewBack" aria-label="Previous move">←</button><span>Browse moves</span><button class="btn" type="button" id="puzzleReviewForward" aria-label="Next move">→</button></div>
 <p id="puzzleReviewExplanation" aria-live="polite"></p>
-</section><div class="puzzle-actions"><button class="btn" id="puzzlePrevious">← Previous</button><button class="btn" id="puzzleReset">Reset puzzle</button><button class="btn" id="puzzleHint">Hint</button><button class="btn primary next-puzzle" id="puzzleNext">Skip puzzle &nbsp;→</button></div></section>
+</div></section><div class="puzzle-actions"><button class="btn" id="puzzlePrevious">← Previous</button><button class="btn" id="puzzleReset">Reset puzzle</button><button class="btn" id="puzzleHint">Hint</button><button class="btn primary next-puzzle" id="puzzleNext">Skip puzzle &nbsp;→</button></div></section>
 <section class="card puzzle-packs" aria-label="Puzzle difficulty packs"><div class="puzzle-pack-heading"><div><h2>Choose your level</h2></div></div><div class="puzzle-levels" id="puzzleLevelFilters" role="group" aria-label="Filter puzzles by difficulty"></div><div class="puzzle-pack-grid" id="puzzlePackGrid" role="group" aria-label="Numbered puzzles"></div><div class="puzzle-number-pager" id="puzzleNumberPager"></div></section>
 <aside class="card puzzle-info" id="puzzleInfo"><div class="puzzle-info-head"><div class="eyebrow" id="puzzleTopic">COACHING · LICHESS PUZZLE</div><button class="btn" id="puzzleGuideToggle" type="button" aria-controls="puzzleInfoContent" aria-expanded="true">Hide guide</button></div><div class="puzzle-info-content" id="puzzleInfoContent"><h2 id="puzzleTitle">What to look for</h2><p id="puzzleDescription">Take a moment to scan the whole board. Look for checks, captures, and threats, then calculate the opponent’s strongest reply.</p><div class="puzzle-feedback" id="puzzleFeedback" aria-live="polite">Take your time. The opponent’s replies will play automatically.</div></div></aside>
 </div>
@@ -2176,7 +2178,7 @@ function loadPuzzle(index){
   puzzleDifficultyIndex=puzzlePackIndex;
   puzzleNumberPage=Math.floor((puzzleIndex-puzzlePacks[puzzlePackIndex].start)/PUZZLES_PER_PAGE);
   puzzlePackProgress[puzzlePackIndex]=puzzleIndex;
-  puzzleReviewFrames=[];puzzleReviewIndex=0;el("puzzleReview").hidden=true;el("puzzleInfo").hidden=false;
+  puzzleReviewFrames=[];puzzleReviewIndex=0;el("puzzleStatus").textContent="";resetPuzzleCoach();el("puzzleInfo").hidden=false;
   puzzleSide=puzzle.turn();puzzleStep=1;puzzleSolutionSan=[];puzzleSelected=null;puzzleSolved=false;puzzleAnimating=false;puzzle.hints=[];
   el("puzzleBankStat").textContent="TACTICS TRAINING · "+puzzles.length.toLocaleString()+" PUZZLES";el("homePuzzleCount").textContent=puzzles.length.toLocaleString();
   el("puzzleCount").textContent="";
@@ -2241,7 +2243,7 @@ function buildPuzzleReview(item){
       else if(move.captured)explanation=actor+" "+piece+" captures a "+names[move.captured]+".";
       else if(valuable.length)explanation=actor+" "+piece+" moves to "+move.to+" and attacks the "+names[valuable[0].type]+".";
       else explanation=actor+" "+piece+" moves to "+move.to+".";
-      frames.push({fen:position.fen(),move:{from:move.from,to:move.to},san:move.san,color:move.color,explanation});
+      frames.push({fen:position.fen(),move:{from:move.from,to:move.to},san:move.san,color:move.color,lineIndex:index,explanation});
     });
   }catch(error){}
   return frames;
@@ -2252,10 +2254,10 @@ function renderPuzzleReview(){
   renderBoard(puzzleBoard,position,{orientation:puzzleSide==="w"?"white":"black",last:frame.move,click:()=>{}});
   el("puzzleReviewCount").textContent=(puzzleReviewIndex+1)+" of "+puzzleReviewFrames.length;
   el("puzzleReviewMove").textContent=(frame.color==="w"?"White":"Black")+" · "+frame.san;
-  el("puzzleReviewExplanation").textContent=frame.explanation;
+  displayPuzzleCoachFrame(frame,true);
   el("puzzleReviewBack").disabled=puzzleReviewIndex===0;
   el("puzzleReviewForward").disabled=puzzleReviewIndex===puzzleReviewFrames.length-1;
-  el("puzzleTurn").textContent="Puzzle solved";
+  el("puzzleTurn").textContent="Reviewing moves";
 }
 
 function puzzleDrop(from,to){attemptPuzzleMove(from,to)}
@@ -2270,6 +2272,7 @@ function puzzleClick(square){
   puzzleSelected=piece&&piece.color===puzzleSide?square:null;drawPuzzle()
 }
 function puzzleBadMove(message){
+  el("puzzleStatus").textContent="Try another move, or use Hint.";
   el("puzzleFeedback").className="puzzle-feedback bad";
   el("puzzleFeedback").textContent=message;
   puzzleSelected=null;drawPuzzle()
@@ -2281,7 +2284,9 @@ function playPuzzlePly(uci,after){
   animatePiece(puzzleBoard,puzzle,move,()=>{
     const played=puzzle.move({from:move.from,to:move.to,promotion:move.promotion});
     if(played)puzzleSolutionSan.push(played.san);
-    puzzleStep++;puzzleSelected=null;drawPuzzle()
+    puzzleStep++;puzzleSelected=null;el("puzzleStatus").textContent="";drawPuzzle();
+    const frame=buildPuzzleReview(puzzles[puzzleIndex])[puzzleStep-2];
+    if(frame){openPuzzleCoach();displayPuzzleCoachFrame(frame,false)}
   },after,opponentReply?160:105);
   return true
 }
@@ -2289,7 +2294,7 @@ function continuePuzzleLine(){
   if(puzzleStep>=puzzleLine.length){
     puzzleSolved=true;puzzleAnimating=false;puzzleSelected=null;
     puzzleReviewFrames=buildPuzzleReview(puzzles[puzzleIndex]);puzzleReviewIndex=Math.max(0,puzzleReviewFrames.length-1);
-    el("puzzleInfo").hidden=true;el("puzzleReview").hidden=false;drawPuzzle();
+    el("puzzleInfo").hidden=true;openPuzzleCoach();drawPuzzle();
     const target=puzzles[puzzleIndex];
     if(!stats.solvedPuzzles.includes(target.id)){
       stats.solvedPuzzles.push(target.id);stats.puzzles=stats.solvedPuzzles.length;
@@ -2336,17 +2341,47 @@ function attemptPuzzleMove(from,to){
 el("puzzlePrevious").onclick=()=>{const start=puzzlePacks[puzzlePackIndex].start;if(puzzleIndex>start)loadPuzzle(puzzleIndex-1);else toast("First puzzle in this level.")};
 el("puzzleNext").onclick=()=>{const next=nextUnsolvedInLevel(puzzleIndex);if(next>=0)loadPuzzle(next);else if(puzzlePackIndex<PUZZLE_PACK_COUNT-1)selectPuzzleLevel(puzzlePackIndex+1);else loadPuzzle(puzzlePacks[puzzlePackIndex].start)};
 el("puzzleReset").onclick=()=>loadPuzzle(puzzleIndex);
+let puzzleCoachVersion=0;
+function openPuzzleCoach(){
+  el("puzzleCoachPanel").hidden=false;
+  el("puzzleCoachToggle").setAttribute("aria-expanded","true");
+}
+function resetPuzzleCoach(){
+  puzzleCoachVersion++;window.IQPuzzleCoach.cancel();
+  el("puzzleCoachPanel").hidden=true;
+  el("puzzleCoachToggle").setAttribute("aria-expanded","false");
+  el("puzzleReviewExplanation").textContent="";
+}
+function displayPuzzleCoachFrame(frame,review,hint=false){
+  const version=++puzzleCoachVersion, fallback=puzzleLine.slice(frame.lineIndex+1);
+  const explain=pv=>window.IQPuzzleCoach.explain(frame,pv,Chess,moveFromUciOn);
+  el("puzzleReviewNav").hidden=!review;
+  if(!review){el("puzzleReviewMove").textContent=hint?"Move hint":"Move insight";el("puzzleReviewCount").textContent=""}
+  el("puzzleReviewExplanation").textContent=explain(fallback);
+  window.IQPuzzleCoach.analyze(frame.fen).then(pv=>{
+    if(version===puzzleCoachVersion&&pv?.length)el("puzzleReviewExplanation").textContent=explain(pv);
+  });
+}
+el("puzzleCoachToggle").onclick=()=>{
+  const panel=el("puzzleCoachPanel");
+  if(!panel.hidden){panel.hidden=true;el("puzzleCoachToggle").setAttribute("aria-expanded","false");return}
+  openPuzzleCoach();
+  if(puzzleSolved)renderPuzzleReview();
+  else {
+    const frame=buildPuzzleReview(puzzles[puzzleIndex])[puzzleStep-1];
+    if(frame)displayPuzzleCoachFrame(frame,false);
+  }
+};
 el("puzzleReviewBack").onclick=()=>{if(puzzleReviewIndex>0){puzzleReviewIndex--;renderPuzzleReview()}};
 el("puzzleReviewForward").onclick=()=>{if(puzzleReviewIndex<puzzleReviewFrames.length-1){puzzleReviewIndex++;renderPuzzleReview()}};
 el("puzzleGuideToggle").onclick=()=>{setPuzzleCoachHidden(!puzzleCoachHidden);save()};
 el("puzzleHint").onclick=()=>{
-  if(puzzleSolved)return toast("Solved · continue to the next puzzle or reset to try again.");
+  if(puzzleSolved){openPuzzleCoach();return}
   if(puzzleAnimating)return;
-  const expected=moveFromUci(puzzleLine[puzzleStep]);
-  if(!expected)return toast("This puzzle line could not be replayed.");
-  if(puzzleCoachHidden){setPuzzleCoachHidden(false);save()}
-  puzzleSelected=null;puzzle.hints=[expected.from,expected.to];
-  el("puzzleFeedback").className="puzzle-feedback";el("puzzleFeedback").textContent="Hint · "+expected.san+" · move from "+expected.from+" to "+expected.to+". The highlighted squares mark the start and destination.";drawPuzzle()
+  const expected=moveFromUci(puzzleLine[puzzleStep]);if(!expected)return;
+  puzzleSelected=null;puzzle.hints=[expected.from,expected.to];drawPuzzle();
+  const frames=buildPuzzleReview(puzzles[puzzleIndex]),frame=frames[puzzleStep-1];
+  if(frame){openPuzzleCoach();displayPuzzleCoachFrame(frame,false,true)}
 };
 el("darkModeToggle").onchange=event=>{theme=event.currentTarget.checked?"dark":"light";applyPreferences();save()};
 el("boardSoundsToggle").onchange=event=>{boardSoundsOn=event.currentTarget.checked;save()};

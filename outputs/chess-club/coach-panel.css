@@ -1,0 +1,67 @@
+/* Move coach sits directly beneath the puzzle board. */
+body.iq-sunset #puzzles #puzzleInfo { display: none !important; }
+body.iq-sunset #puzzles .puzzle-status:empty { display: none; }
+body.iq-sunset #puzzles .puzzle-status {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+body.iq-sunset #puzzles .puzzle-coach {
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: rgba(255,255,255,.07);
+  overflow: hidden;
+}
+body.iq-sunset #puzzles .puzzle-coach-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 15px/1.3 "Segoe UI",Arial,sans-serif;
+  cursor: pointer;
+}
+body.iq-sunset #puzzles .puzzle-coach-toggle:hover { background: rgba(255,255,255,.09); }
+body.iq-sunset #puzzles .coach-chevron { transition: transform .18s ease; }
+body.iq-sunset #puzzles .puzzle-coach-toggle[aria-expanded="true"] .coach-chevron { transform: rotate(180deg); }
+body.iq-sunset #puzzles .puzzle-coach-panel {
+  padding: 0 16px 15px;
+  color: var(--ink);
+}
+body.iq-sunset #puzzles :is(.puzzle-coach-panel,.puzzle-review-nav)[hidden] { display: none !important; }
+body.iq-sunset #puzzles .puzzle-coach .puzzle-review-head,
+body.iq-sunset #puzzles .puzzle-coach .puzzle-review-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+body.iq-sunset #puzzles .puzzle-coach .puzzle-review-head {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 14px;
+}
+body.iq-sunset #puzzles .puzzle-coach .puzzle-review-head span,
+body.iq-sunset #puzzles .puzzle-coach .puzzle-review-nav span {
+  color: var(--muted);
+  font-size: 12px;
+}
+body.iq-sunset #puzzles .puzzle-coach .puzzle-review-nav { margin-top: 10px; }
+body.iq-sunset #puzzles .puzzle-coach .puzzle-review-nav .btn {
+  min-width: 36px;
+  min-height: 34px;
+  padding: 5px 10px;
+}
+body.iq-sunset #puzzles .puzzle-coach p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.iq-sunset #puzzles .coach-chevron { transition: none; }
+}
